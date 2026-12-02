@@ -1,0 +1,60 @@
+{
+  "server": {
+    "http_port": 8765,
+    "lan_port": 8765,
+    "loopback_port": 8766,
+    "stream_port": 9000,
+    "ip": "172.20.10.6",
+    "hostname": "Sgrxxvi",
+    "started_at": 1796116529.8429418,
+    "uptime_s": 5.1,
+    "started_local": "2026-12-01 17:15:29"
+  },
+  "simulated": true,
+  "device": {
+    "connected": true,
+    "port": "simulator",
+    "error": "",
+    "reconnects": 0,
+    "boots": 1
+  },
+  "sample": {
+    "seq": 4,
+    "t": 26.3,
+    "h": 57.7,
+    "device_clock": "17:15:31",
+    "recv_ts": 1796116533.9050045,
+    "recv_time": "17:15:33"
+  },
+  "history": [
+    {
+      "t": 26.2,
+      "h": 57.7,
+      "ts": 1796116531.8955784
+    },
+    {
+      "t": 26.3,
+      "h": 57.7,
+      "ts": 1796116533.9050045
+    }
+  ],
+  "history_max": 180,
+  "status": {
+    "state": "OK",
+    "age_s": 1.03,
+    "stale_after_s": 7.0,
+    "error": null
+  },
+  "sync": {
+    "request_id": 1,
+    "state": "confirmed",
+    "detail": "TIME confirmed by the board",
+    "ack": 8,
+    "probe_retries": 0,
+    "started_at": 1796116531.0842004,
+    "finished_at": 1796116531.0846193,
+    "queue": 0,
+    "auto_sync_s": 60.0,
+    "rotation": 0
+  }
+}

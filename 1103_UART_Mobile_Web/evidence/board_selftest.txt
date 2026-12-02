@@ -1,0 +1,27 @@
+﻿Hardware self-test  (COM3, 115200 8N1)   recorded 2026-12-01 17:26
+command: python tools\board_selftest.py --port COM3
+
+1) waiting for BOOT / ENV ...
+   BOOT: MISSING          <- board was already running before the port opened
+   ROT : MISSING          <- ROT is only sent once, at power-up
+   ENV : ENV,42,240,430,172630
+   clock before: 172630
+2) sending an impossible date (month 13), expecting INVALID ...
+   <- TIME,9,INVALID,PROBE
+   <- TIME,16,INVALID,BAD_MONTH
+   clock after reject: 172634
+   OK: clock did not follow the rejected date
+3) sending the PC time, expecting OK/APPLIED ...
+   frame: 26 12 01 02 17 26 37
+   <- TIME,17,INVALID,PROBE
+   <- TIME,24,OK,APPLIED
+   LCD clock now 172641, PC 172643, drift 2 s
+
+PASS: ENV, probe, rejection and apply all behave as specified
+exit code 0
+
+Notes
+- TIME,<n>,INVALID,PROBE is the 1-byte 0xFF marker being acknowledged.
+- TIME,16,... after BAD_MONTH proves the frame is validated as a whole.
+- The rejected frame left the clock running normally (172630 -> 172634), i.e. no
+  partial write; this is the T6 requirement.

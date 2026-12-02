@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+
+# Build intermediates (keep the final elf/hex/bin/map in build/)
+build/obj/
+
+# Editor / OS noise
+.vscode/
+*.bak
+Thumbs.db

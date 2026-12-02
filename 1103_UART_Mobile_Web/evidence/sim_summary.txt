@@ -1,0 +1,8 @@
+MODE: software simulation (SimulatedDevice), NOT hardware
+gateway: 8765 LAN, 8766 loopback, 9000 raw lines
+health : {"ok": true, "state": "NO_DATA", "connected": true, "simulated": true, "uptime_s": 0.1}
+state  : OK
+sample : {"seq": 4, "t": 26.3, "h": 57.7, "device_clock": "17:15:31", "recv_ts": 1796116533.9050045, "recv_time": "17:15:33"}
+history: 2 points
+sync   : {"request_id": 2, "state": "confirmed", "detail": "TIME confirmed by the board", "ack": 16, "probe_retries": 0, "started_at": 1796116537.5539334, "finished_at": 1796116537.55461, "queue": 0, "auto_sync_s": 60.0, "rotation": 0}
+stream : 13 lines captured on 9000

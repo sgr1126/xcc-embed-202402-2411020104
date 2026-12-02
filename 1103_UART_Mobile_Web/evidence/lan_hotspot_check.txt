@@ -1,0 +1,13 @@
+﻿LAN / hotspot check  2026-12-01 16:54:33
+hotspot SSID : ㅎ.ㅎ   category: Public
+host address : 172.20.10.6/28 on WLAN, gateway 172.20.10.1 (= the phone running the hotspot)
+
+PASS page      http://172.20.10.6:8765/  HTTP 200  19122 bytes  title=温室监测 · 1103_UART_Mobile_Web
+PASS api/data  state=OK reported_ip=172.20.10.6 loopback=8766 simulated=True history=15
+PASS isolation 8766 is loopback-only: connecting to 172.20.10.6:8766 was refused
+PORT 9000      TcpTestSucceeded=True
+listeners      0.0.0.0:9000, 127.0.0.1:8766, 0.0.0.0:8765
+firewall       python.exe Public inbound allow rules: 2  -> phone path permitted without changes
+
+NOTE: data source is the built-in simulator; this file proves the network path,
+      not the DHT11. Phone-side access is still to be confirmed on the handset.

@@ -1,0 +1,16 @@
+== before sync ==
+# Spark_DHT11_Web raw stream, lines are read only
+ENV,6,263,577,171531
+
+== after sync ==
+ACK,9
+TIME,9,INVALID,PROBE
+ACK,10
+ACK,11
+ACK,12
+ACK,13
+ACK,14
+ACK,15
+ACK,16
+TIME,16,OK,APPLIED
+ENV,8,265,582,171537

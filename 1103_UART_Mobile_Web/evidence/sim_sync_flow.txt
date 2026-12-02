@@ -1,0 +1,12 @@
+POST /api/sync -> HTTP 202
+{
+  "request_id": 2,
+  "state": "queued",
+  "accepted_at": 1796116537.4921849,
+  "note": "queued; success requires a TIME,<n>,OK,APPLIED line from the board"
+}
+
+final sync state: confirmed
+detail          : TIME confirmed by the board
+ack             : 16
+HTTP 202 alone   : not treated as success

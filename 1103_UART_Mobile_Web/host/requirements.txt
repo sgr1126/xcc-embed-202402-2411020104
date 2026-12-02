@@ -1,0 +1,3 @@
+# Optional: the gateway works without pyserial (built-in Win32 backend).
+# Install it to use the same code path as the course reference scripts.
+pyserial>=3.5

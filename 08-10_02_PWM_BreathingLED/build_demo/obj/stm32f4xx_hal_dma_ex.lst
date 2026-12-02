@@ -1,0 +1,3826 @@
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"stm32f4xx_hal_dma_ex.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c"
+  20              		.section	.text.HAL_DMAEx_MultiBufferStart,"ax",%progbits
+  21              		.align	1
+  22              		.global	HAL_DMAEx_MultiBufferStart
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	HAL_DMAEx_MultiBufferStart:
+  28              	.LFB134:
+   1:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /**
+   2:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   ******************************************************************************
+   3:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @file    stm32f4xx_hal_dma_ex.c
+   4:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @author  MCD Application Team
+   5:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @brief   DMA Extension HAL module driver
+   6:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *         This file provides firmware functions to manage the following 
+   7:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *         functionalities of the DMA Extension peripheral:
+   8:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *           + Extended features functions
+   9:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *
+  10:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   @verbatim
+  11:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   ==============================================================================
+  12:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****                         ##### How to use this driver #####
+  13:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   ==============================================================================
+  14:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   [..]
+  15:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   The DMA Extension HAL driver can be used as follows:
+  16:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****    (#) Start a multi buffer transfer using the HAL_DMA_MultiBufferStart() function
+  17:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****        for polling mode or HAL_DMA_MultiBufferStart_IT() for interrupt mode.
+  18:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****                    
+  19:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****      -@-  In Memory-to-Memory transfer mode, Multi (Double) Buffer mode is not allowed.
+  20:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****      -@-  When Multi (Double) Buffer mode is enabled the, transfer is circular by default.
+  21:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****      -@-  In Multi (Double) buffer mode, it is possible to update the base address for 
+  22:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****           the AHB memory port on the fly (DMA_SxM0AR or DMA_SxM1AR) when the stream is enabled. 
+  23:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   
+  24:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   @endverbatim
+  25:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   ******************************************************************************
+  26:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @attention
+  27:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *
+  28:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * Copyright (c) 2017 STMicroelectronics.
+  29:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * All rights reserved.
+  30:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 2
+
+
+  31:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * This software is licensed under terms that can be found in the LICENSE file in
+  32:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * the root directory of this software component.
+  33:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  34:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *
+  35:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   ******************************************************************************
+  36:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+  37:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+  38:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /* Includes ------------------------------------------------------------------*/
+  39:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** #include "stm32f4xx_hal.h"
+  40:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+  41:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /** @addtogroup STM32F4xx_HAL_Driver
+  42:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @{
+  43:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+  44:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+  45:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /** @defgroup DMAEx DMAEx
+  46:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @brief DMA Extended HAL module driver
+  47:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @{
+  48:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+  49:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+  50:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** #ifdef HAL_DMA_MODULE_ENABLED
+  51:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+  52:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /* Private types -------------------------------------------------------------*/
+  53:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /* Private variables ---------------------------------------------------------*/
+  54:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /* Private Constants ---------------------------------------------------------*/
+  55:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /* Private macros ------------------------------------------------------------*/
+  56:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /* Private functions ---------------------------------------------------------*/
+  57:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /** @addtogroup DMAEx_Private_Functions
+  58:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @{
+  59:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+  60:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** static void DMA_MultiBufferSetConfig(DMA_HandleTypeDef *hdma, uint32_t SrcAddress, uint32_t DstAddr
+  61:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /**
+  62:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @}
+  63:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+  64:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+  65:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /* Exported functions ---------------------------------------------------------*/
+  66:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+  67:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /** @addtogroup DMAEx_Exported_Functions
+  68:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @{
+  69:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+  70:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+  71:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+  72:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /** @addtogroup DMAEx_Exported_Functions_Group1
+  73:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *
+  74:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** @verbatim   
+  75:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****  ===============================================================================
+  76:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****                 #####  Extended features functions  #####
+  77:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****  ===============================================================================  
+  78:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     [..]  This section provides functions allowing to:
+  79:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       (+) Configure the source, destination address and data length and 
+  80:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****           Start MultiBuffer DMA transfer
+  81:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       (+) Configure the source, destination address and data length and 
+  82:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****           Start MultiBuffer DMA transfer with interrupt
+  83:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       (+) Change on the fly the memory0 or memory1 address.
+  84:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       
+  85:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** @endverbatim
+  86:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @{
+  87:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 3
+
+
+  88:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+  89:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+  90:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /**
+  91:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @brief  Starts the multi_buffer DMA Transfer.
+  92:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  hdma       pointer to a DMA_HandleTypeDef structure that contains
+  93:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *                     the configuration information for the specified DMA Stream.  
+  94:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  SrcAddress The source memory Buffer address
+  95:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  DstAddress The destination memory Buffer address
+  96:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  SecondMemAddress The second memory Buffer address in case of multi buffer Transfer  
+  97:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  DataLength The length of data to be transferred from source to destination
+  98:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @retval HAL status
+  99:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+ 100:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** HAL_StatusTypeDef HAL_DMAEx_MultiBufferStart(DMA_HandleTypeDef *hdma, uint32_t SrcAddress, uint32_t
+ 101:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** {
+  29              		.loc 1 101 1
+  30              		.cfi_startproc
+  31              		@ args = 4, pretend = 0, frame = 24
+  32              		@ frame_needed = 1, uses_anonymous_args = 0
+  33 0000 80B5     		push	{r7, lr}
+  34              		.cfi_def_cfa_offset 8
+  35              		.cfi_offset 7, -8
+  36              		.cfi_offset 14, -4
+  37 0002 86B0     		sub	sp, sp, #24
+  38              		.cfi_def_cfa_offset 32
+  39 0004 00AF     		add	r7, sp, #0
+  40              		.cfi_def_cfa_register 7
+  41 0006 F860     		str	r0, [r7, #12]
+  42 0008 B960     		str	r1, [r7, #8]
+  43 000a 7A60     		str	r2, [r7, #4]
+  44 000c 3B60     		str	r3, [r7]
+ 102:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
+  45              		.loc 1 102 21
+  46 000e 0023     		movs	r3, #0
+  47 0010 FB75     		strb	r3, [r7, #23]
+ 103:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   
+ 104:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   /* Check the parameters */
+ 105:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   assert_param(IS_DMA_BUFFER_SIZE(DataLength));
+ 106:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   
+ 107:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   /* Memory-to-memory transfer not supported in double buffering mode */
+ 108:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   if (hdma->Init.Direction == DMA_MEMORY_TO_MEMORY)
+  48              		.loc 1 108 17
+  49 0012 FB68     		ldr	r3, [r7, #12]
+  50 0014 9B68     		ldr	r3, [r3, #8]
+  51              		.loc 1 108 6
+  52 0016 802B     		cmp	r3, #128
+  53 0018 06D1     		bne	.L2
+ 109:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   {
+ 110:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->ErrorCode = HAL_DMA_ERROR_NOT_SUPPORTED;
+  54              		.loc 1 110 21
+  55 001a FB68     		ldr	r3, [r7, #12]
+  56 001c 4FF48072 		mov	r2, #256
+  57 0020 5A65     		str	r2, [r3, #84]
+ 111:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     status = HAL_ERROR;
+  58              		.loc 1 111 12
+  59 0022 0123     		movs	r3, #1
+  60 0024 FB75     		strb	r3, [r7, #23]
+  61 0026 31E0     		b	.L3
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 4
+
+
+  62              	.L2:
+ 112:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   }
+ 113:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   else
+ 114:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   {
+ 115:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Process Locked */
+ 116:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     __HAL_LOCK(hdma);
+  63              		.loc 1 116 5
+  64 0028 FB68     		ldr	r3, [r7, #12]
+  65 002a 93F83430 		ldrb	r3, [r3, #52]	@ zero_extendqisi2
+  66 002e 012B     		cmp	r3, #1
+  67 0030 01D1     		bne	.L4
+  68              		.loc 1 116 5 is_stmt 0 discriminator 1
+  69 0032 0223     		movs	r3, #2
+  70              		.loc 1 116 5
+  71 0034 2BE0     		b	.L5
+  72              	.L4:
+  73              		.loc 1 116 5 discriminator 2
+  74 0036 FB68     		ldr	r3, [r7, #12]
+  75 0038 0122     		movs	r2, #1
+  76 003a 83F83420 		strb	r2, [r3, #52]
+ 117:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     
+ 118:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     if(HAL_DMA_STATE_READY == hdma->State)
+  77              		.loc 1 118 35 is_stmt 1
+  78 003e FB68     		ldr	r3, [r7, #12]
+  79 0040 93F83530 		ldrb	r3, [r3, #53]
+  80 0044 DBB2     		uxtb	r3, r3
+  81              		.loc 1 118 7
+  82 0046 012B     		cmp	r3, #1
+  83 0048 1ED1     		bne	.L6
+ 119:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     {
+ 120:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       /* Change DMA peripheral state */
+ 121:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       hdma->State = HAL_DMA_STATE_BUSY; 
+  84              		.loc 1 121 19
+  85 004a FB68     		ldr	r3, [r7, #12]
+  86 004c 0222     		movs	r2, #2
+  87 004e 83F83520 		strb	r2, [r3, #53]
+ 122:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       
+ 123:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       /* Enable the double buffer mode */
+ 124:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       hdma->Instance->CR |= (uint32_t)DMA_SxCR_DBM;
+  88              		.loc 1 124 11
+  89 0052 FB68     		ldr	r3, [r7, #12]
+  90 0054 1B68     		ldr	r3, [r3]
+  91              		.loc 1 124 21
+  92 0056 1A68     		ldr	r2, [r3]
+  93              		.loc 1 124 11
+  94 0058 FB68     		ldr	r3, [r7, #12]
+  95 005a 1B68     		ldr	r3, [r3]
+  96              		.loc 1 124 26
+  97 005c 42F48022 		orr	r2, r2, #262144
+  98 0060 1A60     		str	r2, [r3]
+ 125:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       
+ 126:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       /* Configure DMA Stream destination address */
+ 127:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       hdma->Instance->M1AR = SecondMemAddress;
+  99              		.loc 1 127 11
+ 100 0062 FB68     		ldr	r3, [r7, #12]
+ 101 0064 1B68     		ldr	r3, [r3]
+ 102              		.loc 1 127 28
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 5
+
+
+ 103 0066 3A68     		ldr	r2, [r7]
+ 104 0068 1A61     		str	r2, [r3, #16]
+ 128:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       
+ 129:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       /* Configure the source, destination address and the data length */
+ 130:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       DMA_MultiBufferSetConfig(hdma, SrcAddress, DstAddress, DataLength);
+ 105              		.loc 1 130 7
+ 106 006a 3B6A     		ldr	r3, [r7, #32]
+ 107 006c 7A68     		ldr	r2, [r7, #4]
+ 108 006e B968     		ldr	r1, [r7, #8]
+ 109 0070 F868     		ldr	r0, [r7, #12]
+ 110 0072 FFF7FEFF 		bl	DMA_MultiBufferSetConfig
+ 131:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       
+ 132:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       /* Enable the peripheral */
+ 133:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       __HAL_DMA_ENABLE(hdma);
+ 111              		.loc 1 133 7
+ 112 0076 FB68     		ldr	r3, [r7, #12]
+ 113 0078 1B68     		ldr	r3, [r3]
+ 114 007a 1A68     		ldr	r2, [r3]
+ 115 007c FB68     		ldr	r3, [r7, #12]
+ 116 007e 1B68     		ldr	r3, [r3]
+ 117 0080 42F00102 		orr	r2, r2, #1
+ 118 0084 1A60     		str	r2, [r3]
+ 119 0086 01E0     		b	.L3
+ 120              	.L6:
+ 134:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     }
+ 135:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     else
+ 136:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     {
+ 137:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       /* Return error status */
+ 138:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       status = HAL_BUSY;
+ 121              		.loc 1 138 14
+ 122 0088 0223     		movs	r3, #2
+ 123 008a FB75     		strb	r3, [r7, #23]
+ 124              	.L3:
+ 139:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     }
+ 140:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   }
+ 141:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   return status;
+ 125              		.loc 1 141 10
+ 126 008c FB7D     		ldrb	r3, [r7, #23]	@ zero_extendqisi2
+ 127              	.L5:
+ 142:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** }
+ 128              		.loc 1 142 1
+ 129 008e 1846     		mov	r0, r3
+ 130 0090 1837     		adds	r7, r7, #24
+ 131              		.cfi_def_cfa_offset 8
+ 132 0092 BD46     		mov	sp, r7
+ 133              		.cfi_def_cfa_register 13
+ 134              		@ sp needed
+ 135 0094 80BD     		pop	{r7, pc}
+ 136              		.cfi_endproc
+ 137              	.LFE134:
+ 139              		.section	.text.HAL_DMAEx_MultiBufferStart_IT,"ax",%progbits
+ 140              		.align	1
+ 141              		.global	HAL_DMAEx_MultiBufferStart_IT
+ 142              		.syntax unified
+ 143              		.thumb
+ 144              		.thumb_func
+ 146              	HAL_DMAEx_MultiBufferStart_IT:
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 6
+
+
+ 147              	.LFB135:
+ 143:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+ 144:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /**
+ 145:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @brief  Starts the multi_buffer DMA Transfer with interrupt enabled.
+ 146:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  hdma       pointer to a DMA_HandleTypeDef structure that contains
+ 147:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *                     the configuration information for the specified DMA Stream.  
+ 148:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  SrcAddress The source memory Buffer address
+ 149:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  DstAddress The destination memory Buffer address
+ 150:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  SecondMemAddress The second memory Buffer address in case of multi buffer Transfer  
+ 151:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  DataLength The length of data to be transferred from source to destination
+ 152:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @retval HAL status
+ 153:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+ 154:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** HAL_StatusTypeDef HAL_DMAEx_MultiBufferStart_IT(DMA_HandleTypeDef *hdma, uint32_t SrcAddress, uint3
+ 155:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** {
+ 148              		.loc 1 155 1
+ 149              		.cfi_startproc
+ 150              		@ args = 4, pretend = 0, frame = 24
+ 151              		@ frame_needed = 1, uses_anonymous_args = 0
+ 152 0000 80B5     		push	{r7, lr}
+ 153              		.cfi_def_cfa_offset 8
+ 154              		.cfi_offset 7, -8
+ 155              		.cfi_offset 14, -4
+ 156 0002 86B0     		sub	sp, sp, #24
+ 157              		.cfi_def_cfa_offset 32
+ 158 0004 00AF     		add	r7, sp, #0
+ 159              		.cfi_def_cfa_register 7
+ 160 0006 F860     		str	r0, [r7, #12]
+ 161 0008 B960     		str	r1, [r7, #8]
+ 162 000a 7A60     		str	r2, [r7, #4]
+ 163 000c 3B60     		str	r3, [r7]
+ 156:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 164              		.loc 1 156 21
+ 165 000e 0023     		movs	r3, #0
+ 166 0010 FB75     		strb	r3, [r7, #23]
+ 157:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   
+ 158:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   /* Check the parameters */
+ 159:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   assert_param(IS_DMA_BUFFER_SIZE(DataLength));
+ 160:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   
+ 161:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   /* Memory-to-memory transfer not supported in double buffering mode */
+ 162:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   if (hdma->Init.Direction == DMA_MEMORY_TO_MEMORY)
+ 167              		.loc 1 162 17
+ 168 0012 FB68     		ldr	r3, [r7, #12]
+ 169 0014 9B68     		ldr	r3, [r3, #8]
+ 170              		.loc 1 162 6
+ 171 0016 802B     		cmp	r3, #128
+ 172 0018 06D1     		bne	.L8
+ 163:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   {
+ 164:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->ErrorCode = HAL_DMA_ERROR_NOT_SUPPORTED;
+ 173              		.loc 1 164 21
+ 174 001a FB68     		ldr	r3, [r7, #12]
+ 175 001c 4FF48072 		mov	r2, #256
+ 176 0020 5A65     		str	r2, [r3, #84]
+ 165:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     return HAL_ERROR;
+ 177              		.loc 1 165 12
+ 178 0022 0123     		movs	r3, #1
+ 179 0024 01F011B9 		b	.L9
+ 180              	.L8:
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 7
+
+
+ 166:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   }
+ 167:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   
+ 168:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   /* Check callback functions */
+ 169:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   if ((NULL == hdma->XferCpltCallback) || (NULL == hdma->XferM1CpltCallback) || (NULL == hdma->Xfer
+ 181              		.loc 1 169 20
+ 182 0028 FB68     		ldr	r3, [r7, #12]
+ 183 002a DB6B     		ldr	r3, [r3, #60]
+ 184              		.loc 1 169 6
+ 185 002c 002B     		cmp	r3, #0
+ 186 002e 07D0     		beq	.L10
+ 187              		.loc 1 169 56 discriminator 1
+ 188 0030 FB68     		ldr	r3, [r7, #12]
+ 189 0032 5B6C     		ldr	r3, [r3, #68]
+ 190              		.loc 1 169 40 discriminator 1
+ 191 0034 002B     		cmp	r3, #0
+ 192 0036 03D0     		beq	.L10
+ 193              		.loc 1 169 94 discriminator 2
+ 194 0038 FB68     		ldr	r3, [r7, #12]
+ 195 003a DB6C     		ldr	r3, [r3, #76]
+ 196              		.loc 1 169 78 discriminator 2
+ 197 003c 002B     		cmp	r3, #0
+ 198 003e 05D1     		bne	.L11
+ 199              	.L10:
+ 170:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   {
+ 171:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->ErrorCode = HAL_DMA_ERROR_PARAM;
+ 200              		.loc 1 171 21
+ 201 0040 FB68     		ldr	r3, [r7, #12]
+ 202 0042 4022     		movs	r2, #64
+ 203 0044 5A65     		str	r2, [r3, #84]
+ 172:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     return HAL_ERROR;
+ 204              		.loc 1 172 12
+ 205 0046 0123     		movs	r3, #1
+ 206 0048 01F0FFB8 		b	.L9
+ 207              	.L11:
+ 173:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   }
+ 174:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   
+ 175:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   /* Process locked */
+ 176:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   __HAL_LOCK(hdma);
+ 208              		.loc 1 176 3
+ 209 004c FB68     		ldr	r3, [r7, #12]
+ 210 004e 93F83430 		ldrb	r3, [r3, #52]	@ zero_extendqisi2
+ 211 0052 012B     		cmp	r3, #1
+ 212 0054 02D1     		bne	.L12
+ 213              		.loc 1 176 3 is_stmt 0 discriminator 1
+ 214 0056 0223     		movs	r3, #2
+ 215              		.loc 1 176 3
+ 216 0058 01F0F7B8 		b	.L9
+ 217              	.L12:
+ 218              		.loc 1 176 3 discriminator 2
+ 219 005c FB68     		ldr	r3, [r7, #12]
+ 220 005e 0122     		movs	r2, #1
+ 221 0060 83F83420 		strb	r2, [r3, #52]
+ 177:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   
+ 178:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   if(HAL_DMA_STATE_READY == hdma->State)
+ 222              		.loc 1 178 33 is_stmt 1
+ 223 0064 FB68     		ldr	r3, [r7, #12]
+ 224 0066 93F83530 		ldrb	r3, [r3, #53]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 8
+
+
+ 225 006a DBB2     		uxtb	r3, r3
+ 226              		.loc 1 178 5
+ 227 006c 012B     		cmp	r3, #1
+ 228 006e 41F0E580 		bne	.L13
+ 179:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   {
+ 180:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Change DMA peripheral state */
+ 181:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->State = HAL_DMA_STATE_BUSY;
+ 229              		.loc 1 181 17
+ 230 0072 FB68     		ldr	r3, [r7, #12]
+ 231 0074 0222     		movs	r2, #2
+ 232 0076 83F83520 		strb	r2, [r3, #53]
+ 182:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     
+ 183:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Initialize the error code */
+ 184:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->ErrorCode = HAL_DMA_ERROR_NONE;
+ 233              		.loc 1 184 21
+ 234 007a FB68     		ldr	r3, [r7, #12]
+ 235 007c 0022     		movs	r2, #0
+ 236 007e 5A65     		str	r2, [r3, #84]
+ 185:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     
+ 186:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Enable the Double buffer mode */
+ 187:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->Instance->CR |= (uint32_t)DMA_SxCR_DBM;
+ 237              		.loc 1 187 9
+ 238 0080 FB68     		ldr	r3, [r7, #12]
+ 239 0082 1B68     		ldr	r3, [r3]
+ 240              		.loc 1 187 19
+ 241 0084 1A68     		ldr	r2, [r3]
+ 242              		.loc 1 187 9
+ 243 0086 FB68     		ldr	r3, [r7, #12]
+ 244 0088 1B68     		ldr	r3, [r3]
+ 245              		.loc 1 187 24
+ 246 008a 42F48022 		orr	r2, r2, #262144
+ 247 008e 1A60     		str	r2, [r3]
+ 188:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     
+ 189:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Configure DMA Stream destination address */
+ 190:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->Instance->M1AR = SecondMemAddress;
+ 248              		.loc 1 190 9
+ 249 0090 FB68     		ldr	r3, [r7, #12]
+ 250 0092 1B68     		ldr	r3, [r3]
+ 251              		.loc 1 190 26
+ 252 0094 3A68     		ldr	r2, [r7]
+ 253 0096 1A61     		str	r2, [r3, #16]
+ 191:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     
+ 192:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Configure the source, destination address and the data length */
+ 193:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     DMA_MultiBufferSetConfig(hdma, SrcAddress, DstAddress, DataLength); 
+ 254              		.loc 1 193 5
+ 255 0098 3B6A     		ldr	r3, [r7, #32]
+ 256 009a 7A68     		ldr	r2, [r7, #4]
+ 257 009c B968     		ldr	r1, [r7, #8]
+ 258 009e F868     		ldr	r0, [r7, #12]
+ 259 00a0 FFF7FEFF 		bl	DMA_MultiBufferSetConfig
+ 194:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     
+ 195:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Clear all flags */
+ 196:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     __HAL_DMA_CLEAR_FLAG (hdma, __HAL_DMA_GET_TC_FLAG_INDEX(hdma));
+ 260              		.loc 1 196 5
+ 261 00a4 FB68     		ldr	r3, [r7, #12]
+ 262 00a6 1B68     		ldr	r3, [r3]
+ 263 00a8 1A46     		mov	r2, r3
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 9
+
+
+ 264 00aa 8D4B     		ldr	r3, .L527
+ 265 00ac 9A42     		cmp	r2, r3
+ 266 00ae 60D9     		bls	.L14
+ 267              		.loc 1 196 5 is_stmt 0 discriminator 1
+ 268 00b0 FB68     		ldr	r3, [r7, #12]
+ 269 00b2 1B68     		ldr	r3, [r3]
+ 270 00b4 8B4A     		ldr	r2, .L527+4
+ 271 00b6 9342     		cmp	r3, r2
+ 272 00b8 57D0     		beq	.L15
+ 273              		.loc 1 196 5 discriminator 3
+ 274 00ba FB68     		ldr	r3, [r7, #12]
+ 275 00bc 1B68     		ldr	r3, [r3]
+ 276 00be 8A4A     		ldr	r2, .L527+8
+ 277 00c0 9342     		cmp	r3, r2
+ 278 00c2 50D0     		beq	.L16
+ 279              		.loc 1 196 5 discriminator 5
+ 280 00c4 FB68     		ldr	r3, [r7, #12]
+ 281 00c6 1B68     		ldr	r3, [r3]
+ 282 00c8 884A     		ldr	r2, .L527+12
+ 283 00ca 9342     		cmp	r3, r2
+ 284 00cc 49D0     		beq	.L17
+ 285              		.loc 1 196 5 discriminator 7
+ 286 00ce FB68     		ldr	r3, [r7, #12]
+ 287 00d0 1B68     		ldr	r3, [r3]
+ 288 00d2 874A     		ldr	r2, .L527+16
+ 289 00d4 9342     		cmp	r3, r2
+ 290 00d6 42D0     		beq	.L18
+ 291              		.loc 1 196 5 discriminator 9
+ 292 00d8 FB68     		ldr	r3, [r7, #12]
+ 293 00da 1B68     		ldr	r3, [r3]
+ 294 00dc 854A     		ldr	r2, .L527+20
+ 295 00de 9342     		cmp	r3, r2
+ 296 00e0 3AD0     		beq	.L19
+ 297              		.loc 1 196 5 discriminator 11
+ 298 00e2 FB68     		ldr	r3, [r7, #12]
+ 299 00e4 1B68     		ldr	r3, [r3]
+ 300 00e6 844A     		ldr	r2, .L527+24
+ 301 00e8 9342     		cmp	r3, r2
+ 302 00ea 32D0     		beq	.L20
+ 303              		.loc 1 196 5 discriminator 13
+ 304 00ec FB68     		ldr	r3, [r7, #12]
+ 305 00ee 1B68     		ldr	r3, [r3]
+ 306 00f0 824A     		ldr	r2, .L527+28
+ 307 00f2 9342     		cmp	r3, r2
+ 308 00f4 2AD0     		beq	.L21
+ 309              		.loc 1 196 5 discriminator 15
+ 310 00f6 FB68     		ldr	r3, [r7, #12]
+ 311 00f8 1B68     		ldr	r3, [r3]
+ 312 00fa 814A     		ldr	r2, .L527+32
+ 313 00fc 9342     		cmp	r3, r2
+ 314 00fe 22D0     		beq	.L22
+ 315              		.loc 1 196 5 discriminator 17
+ 316 0100 FB68     		ldr	r3, [r7, #12]
+ 317 0102 1B68     		ldr	r3, [r3]
+ 318 0104 7F4A     		ldr	r2, .L527+36
+ 319 0106 9342     		cmp	r3, r2
+ 320 0108 1AD0     		beq	.L23
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 10
+
+
+ 321              		.loc 1 196 5 discriminator 19
+ 322 010a FB68     		ldr	r3, [r7, #12]
+ 323 010c 1B68     		ldr	r3, [r3]
+ 324 010e 7E4A     		ldr	r2, .L527+40
+ 325 0110 9342     		cmp	r3, r2
+ 326 0112 12D0     		beq	.L24
+ 327              		.loc 1 196 5 discriminator 21
+ 328 0114 FB68     		ldr	r3, [r7, #12]
+ 329 0116 1B68     		ldr	r3, [r3]
+ 330 0118 7C4A     		ldr	r2, .L527+44
+ 331 011a 9342     		cmp	r3, r2
+ 332 011c 0AD0     		beq	.L25
+ 333              		.loc 1 196 5 discriminator 23
+ 334 011e FB68     		ldr	r3, [r7, #12]
+ 335 0120 1B68     		ldr	r3, [r3]
+ 336 0122 7B4A     		ldr	r2, .L527+48
+ 337 0124 9342     		cmp	r3, r2
+ 338 0126 02D1     		bne	.L26
+ 339              		.loc 1 196 5 discriminator 25
+ 340 0128 4FF40013 		mov	r3, #2097152
+ 341 012c 1EE0     		b	.L38
+ 342              	.L26:
+ 343              		.loc 1 196 5 discriminator 26
+ 344 012e 4FF00063 		mov	r3, #134217728
+ 345 0132 1BE0     		b	.L38
+ 346              	.L25:
+ 347              		.loc 1 196 5 discriminator 24
+ 348 0134 4FF40013 		mov	r3, #2097152
+ 349 0138 18E0     		b	.L38
+ 350              	.L24:
+ 351              		.loc 1 196 5 discriminator 22
+ 352 013a 4FF40013 		mov	r3, #2097152
+ 353 013e 15E0     		b	.L38
+ 354              	.L23:
+ 355              		.loc 1 196 5 discriminator 20
+ 356 0140 4FF40013 		mov	r3, #2097152
+ 357 0144 12E0     		b	.L38
+ 358              	.L22:
+ 359              		.loc 1 196 5 discriminator 18
+ 360 0146 4FF40063 		mov	r3, #2048
+ 361 014a 0FE0     		b	.L38
+ 362              	.L21:
+ 363              		.loc 1 196 5 discriminator 16
+ 364 014c 4FF40063 		mov	r3, #2048
+ 365 0150 0CE0     		b	.L38
+ 366              	.L20:
+ 367              		.loc 1 196 5 discriminator 14
+ 368 0152 4FF40063 		mov	r3, #2048
+ 369 0156 09E0     		b	.L38
+ 370              	.L19:
+ 371              		.loc 1 196 5 discriminator 12
+ 372 0158 4FF40063 		mov	r3, #2048
+ 373 015c 06E0     		b	.L38
+ 374              	.L18:
+ 375              		.loc 1 196 5 discriminator 10
+ 376 015e 2023     		movs	r3, #32
+ 377 0160 04E0     		b	.L38
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 11
+
+
+ 378              	.L17:
+ 379              		.loc 1 196 5 discriminator 8
+ 380 0162 2023     		movs	r3, #32
+ 381 0164 02E0     		b	.L38
+ 382              	.L16:
+ 383              		.loc 1 196 5 discriminator 6
+ 384 0166 2023     		movs	r3, #32
+ 385 0168 00E0     		b	.L38
+ 386              	.L15:
+ 387              		.loc 1 196 5 discriminator 4
+ 388 016a 2023     		movs	r3, #32
+ 389              	.L38:
+ 390              		.loc 1 196 5 discriminator 50
+ 391 016c 694A     		ldr	r2, .L527+52
+ 392 016e D360     		str	r3, [r2, #12]
+ 393 0170 4FE1     		b	.L39
+ 394              	.L14:
+ 395              		.loc 1 196 5 discriminator 2
+ 396 0172 FB68     		ldr	r3, [r7, #12]
+ 397 0174 1B68     		ldr	r3, [r3]
+ 398 0176 1A46     		mov	r2, r3
+ 399 0178 674B     		ldr	r3, .L527+56
+ 400 017a 9A42     		cmp	r2, r3
+ 401 017c 60D9     		bls	.L40
+ 402              		.loc 1 196 5 discriminator 51
+ 403 017e FB68     		ldr	r3, [r7, #12]
+ 404 0180 1B68     		ldr	r3, [r3]
+ 405 0182 584A     		ldr	r2, .L527+4
+ 406 0184 9342     		cmp	r3, r2
+ 407 0186 57D0     		beq	.L41
+ 408              		.loc 1 196 5 discriminator 53
+ 409 0188 FB68     		ldr	r3, [r7, #12]
+ 410 018a 1B68     		ldr	r3, [r3]
+ 411 018c 564A     		ldr	r2, .L527+8
+ 412 018e 9342     		cmp	r3, r2
+ 413 0190 50D0     		beq	.L42
+ 414              		.loc 1 196 5 discriminator 55
+ 415 0192 FB68     		ldr	r3, [r7, #12]
+ 416 0194 1B68     		ldr	r3, [r3]
+ 417 0196 554A     		ldr	r2, .L527+12
+ 418 0198 9342     		cmp	r3, r2
+ 419 019a 49D0     		beq	.L43
+ 420              		.loc 1 196 5 discriminator 57
+ 421 019c FB68     		ldr	r3, [r7, #12]
+ 422 019e 1B68     		ldr	r3, [r3]
+ 423 01a0 534A     		ldr	r2, .L527+16
+ 424 01a2 9342     		cmp	r3, r2
+ 425 01a4 42D0     		beq	.L44
+ 426              		.loc 1 196 5 discriminator 59
+ 427 01a6 FB68     		ldr	r3, [r7, #12]
+ 428 01a8 1B68     		ldr	r3, [r3]
+ 429 01aa 524A     		ldr	r2, .L527+20
+ 430 01ac 9342     		cmp	r3, r2
+ 431 01ae 3AD0     		beq	.L45
+ 432              		.loc 1 196 5 discriminator 61
+ 433 01b0 FB68     		ldr	r3, [r7, #12]
+ 434 01b2 1B68     		ldr	r3, [r3]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 12
+
+
+ 435 01b4 504A     		ldr	r2, .L527+24
+ 436 01b6 9342     		cmp	r3, r2
+ 437 01b8 32D0     		beq	.L46
+ 438              		.loc 1 196 5 discriminator 63
+ 439 01ba FB68     		ldr	r3, [r7, #12]
+ 440 01bc 1B68     		ldr	r3, [r3]
+ 441 01be 4F4A     		ldr	r2, .L527+28
+ 442 01c0 9342     		cmp	r3, r2
+ 443 01c2 2AD0     		beq	.L47
+ 444              		.loc 1 196 5 discriminator 65
+ 445 01c4 FB68     		ldr	r3, [r7, #12]
+ 446 01c6 1B68     		ldr	r3, [r3]
+ 447 01c8 4D4A     		ldr	r2, .L527+32
+ 448 01ca 9342     		cmp	r3, r2
+ 449 01cc 22D0     		beq	.L48
+ 450              		.loc 1 196 5 discriminator 67
+ 451 01ce FB68     		ldr	r3, [r7, #12]
+ 452 01d0 1B68     		ldr	r3, [r3]
+ 453 01d2 4C4A     		ldr	r2, .L527+36
+ 454 01d4 9342     		cmp	r3, r2
+ 455 01d6 1AD0     		beq	.L49
+ 456              		.loc 1 196 5 discriminator 69
+ 457 01d8 FB68     		ldr	r3, [r7, #12]
+ 458 01da 1B68     		ldr	r3, [r3]
+ 459 01dc 4A4A     		ldr	r2, .L527+40
+ 460 01de 9342     		cmp	r3, r2
+ 461 01e0 12D0     		beq	.L50
+ 462              		.loc 1 196 5 discriminator 71
+ 463 01e2 FB68     		ldr	r3, [r7, #12]
+ 464 01e4 1B68     		ldr	r3, [r3]
+ 465 01e6 494A     		ldr	r2, .L527+44
+ 466 01e8 9342     		cmp	r3, r2
+ 467 01ea 0AD0     		beq	.L51
+ 468              		.loc 1 196 5 discriminator 73
+ 469 01ec FB68     		ldr	r3, [r7, #12]
+ 470 01ee 1B68     		ldr	r3, [r3]
+ 471 01f0 474A     		ldr	r2, .L527+48
+ 472 01f2 9342     		cmp	r3, r2
+ 473 01f4 02D1     		bne	.L52
+ 474              		.loc 1 196 5 discriminator 75
+ 475 01f6 4FF40013 		mov	r3, #2097152
+ 476 01fa 1EE0     		b	.L64
+ 477              	.L52:
+ 478              		.loc 1 196 5 discriminator 76
+ 479 01fc 4FF00063 		mov	r3, #134217728
+ 480 0200 1BE0     		b	.L64
+ 481              	.L51:
+ 482              		.loc 1 196 5 discriminator 74
+ 483 0202 4FF40013 		mov	r3, #2097152
+ 484 0206 18E0     		b	.L64
+ 485              	.L50:
+ 486              		.loc 1 196 5 discriminator 72
+ 487 0208 4FF40013 		mov	r3, #2097152
+ 488 020c 15E0     		b	.L64
+ 489              	.L49:
+ 490              		.loc 1 196 5 discriminator 70
+ 491 020e 4FF40013 		mov	r3, #2097152
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 13
+
+
+ 492 0212 12E0     		b	.L64
+ 493              	.L48:
+ 494              		.loc 1 196 5 discriminator 68
+ 495 0214 4FF40063 		mov	r3, #2048
+ 496 0218 0FE0     		b	.L64
+ 497              	.L47:
+ 498              		.loc 1 196 5 discriminator 66
+ 499 021a 4FF40063 		mov	r3, #2048
+ 500 021e 0CE0     		b	.L64
+ 501              	.L46:
+ 502              		.loc 1 196 5 discriminator 64
+ 503 0220 4FF40063 		mov	r3, #2048
+ 504 0224 09E0     		b	.L64
+ 505              	.L45:
+ 506              		.loc 1 196 5 discriminator 62
+ 507 0226 4FF40063 		mov	r3, #2048
+ 508 022a 06E0     		b	.L64
+ 509              	.L44:
+ 510              		.loc 1 196 5 discriminator 60
+ 511 022c 2023     		movs	r3, #32
+ 512 022e 04E0     		b	.L64
+ 513              	.L43:
+ 514              		.loc 1 196 5 discriminator 58
+ 515 0230 2023     		movs	r3, #32
+ 516 0232 02E0     		b	.L64
+ 517              	.L42:
+ 518              		.loc 1 196 5 discriminator 56
+ 519 0234 2023     		movs	r3, #32
+ 520 0236 00E0     		b	.L64
+ 521              	.L41:
+ 522              		.loc 1 196 5 discriminator 54
+ 523 0238 2023     		movs	r3, #32
+ 524              	.L64:
+ 525              		.loc 1 196 5 discriminator 100
+ 526 023a 364A     		ldr	r2, .L527+52
+ 527 023c 9360     		str	r3, [r2, #8]
+ 528 023e E8E0     		b	.L39
+ 529              	.L40:
+ 530              		.loc 1 196 5 discriminator 52
+ 531 0240 FB68     		ldr	r3, [r7, #12]
+ 532 0242 1B68     		ldr	r3, [r3]
+ 533 0244 1A46     		mov	r2, r3
+ 534 0246 354B     		ldr	r3, .L527+60
+ 535 0248 9A42     		cmp	r2, r3
+ 536 024a 40F28280 		bls	.L66
+ 537              		.loc 1 196 5 discriminator 102
+ 538 024e FB68     		ldr	r3, [r7, #12]
+ 539 0250 1B68     		ldr	r3, [r3]
+ 540 0252 244A     		ldr	r2, .L527+4
+ 541 0254 9342     		cmp	r3, r2
+ 542 0256 78D0     		beq	.L67
+ 543              		.loc 1 196 5 discriminator 104
+ 544 0258 FB68     		ldr	r3, [r7, #12]
+ 545 025a 1B68     		ldr	r3, [r3]
+ 546 025c 224A     		ldr	r2, .L527+8
+ 547 025e 9342     		cmp	r3, r2
+ 548 0260 71D0     		beq	.L68
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 14
+
+
+ 549              		.loc 1 196 5 discriminator 106
+ 550 0262 FB68     		ldr	r3, [r7, #12]
+ 551 0264 1B68     		ldr	r3, [r3]
+ 552 0266 214A     		ldr	r2, .L527+12
+ 553 0268 9342     		cmp	r3, r2
+ 554 026a 6AD0     		beq	.L69
+ 555              		.loc 1 196 5 discriminator 108
+ 556 026c FB68     		ldr	r3, [r7, #12]
+ 557 026e 1B68     		ldr	r3, [r3]
+ 558 0270 1F4A     		ldr	r2, .L527+16
+ 559 0272 9342     		cmp	r3, r2
+ 560 0274 63D0     		beq	.L70
+ 561              		.loc 1 196 5 discriminator 110
+ 562 0276 FB68     		ldr	r3, [r7, #12]
+ 563 0278 1B68     		ldr	r3, [r3]
+ 564 027a 1E4A     		ldr	r2, .L527+20
+ 565 027c 9342     		cmp	r3, r2
+ 566 027e 5BD0     		beq	.L71
+ 567              		.loc 1 196 5 discriminator 112
+ 568 0280 FB68     		ldr	r3, [r7, #12]
+ 569 0282 1B68     		ldr	r3, [r3]
+ 570 0284 1C4A     		ldr	r2, .L527+24
+ 571 0286 9342     		cmp	r3, r2
+ 572 0288 53D0     		beq	.L72
+ 573              		.loc 1 196 5 discriminator 114
+ 574 028a FB68     		ldr	r3, [r7, #12]
+ 575 028c 1B68     		ldr	r3, [r3]
+ 576 028e 1B4A     		ldr	r2, .L527+28
+ 577 0290 9342     		cmp	r3, r2
+ 578 0292 4BD0     		beq	.L73
+ 579              		.loc 1 196 5 discriminator 116
+ 580 0294 FB68     		ldr	r3, [r7, #12]
+ 581 0296 1B68     		ldr	r3, [r3]
+ 582 0298 194A     		ldr	r2, .L527+32
+ 583 029a 9342     		cmp	r3, r2
+ 584 029c 43D0     		beq	.L74
+ 585              		.loc 1 196 5 discriminator 118
+ 586 029e FB68     		ldr	r3, [r7, #12]
+ 587 02a0 1B68     		ldr	r3, [r3]
+ 588 02a2 184A     		ldr	r2, .L527+36
+ 589 02a4 9342     		cmp	r3, r2
+ 590 02a6 3BD0     		beq	.L75
+ 591              		.loc 1 196 5 discriminator 120
+ 592 02a8 FB68     		ldr	r3, [r7, #12]
+ 593 02aa 1B68     		ldr	r3, [r3]
+ 594 02ac 164A     		ldr	r2, .L527+40
+ 595 02ae 9342     		cmp	r3, r2
+ 596 02b0 12D0     		beq	.L76
+ 597              		.loc 1 196 5 discriminator 122
+ 598 02b2 FB68     		ldr	r3, [r7, #12]
+ 599 02b4 1B68     		ldr	r3, [r3]
+ 600 02b6 154A     		ldr	r2, .L527+44
+ 601 02b8 9342     		cmp	r3, r2
+ 602 02ba 0AD0     		beq	.L77
+ 603              		.loc 1 196 5 discriminator 124
+ 604 02bc FB68     		ldr	r3, [r7, #12]
+ 605 02be 1B68     		ldr	r3, [r3]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 15
+
+
+ 606 02c0 134A     		ldr	r2, .L527+48
+ 607 02c2 9342     		cmp	r3, r2
+ 608 02c4 02D1     		bne	.L78
+ 609              		.loc 1 196 5 discriminator 126
+ 610 02c6 4FF40013 		mov	r3, #2097152
+ 611 02ca 3FE0     		b	.L90
+ 612              	.L78:
+ 613              		.loc 1 196 5 discriminator 127
+ 614 02cc 4FF00063 		mov	r3, #134217728
+ 615 02d0 3CE0     		b	.L90
+ 616              	.L77:
+ 617              		.loc 1 196 5 discriminator 125
+ 618 02d2 4FF40013 		mov	r3, #2097152
+ 619 02d6 39E0     		b	.L90
+ 620              	.L76:
+ 621              		.loc 1 196 5 discriminator 123
+ 622 02d8 4FF40013 		mov	r3, #2097152
+ 623 02dc 36E0     		b	.L90
+ 624              	.L528:
+ 625 02de 00BF     		.align	2
+ 626              	.L527:
+ 627 02e0 58640240 		.word	1073898584
+ 628 02e4 10600240 		.word	1073897488
+ 629 02e8 10640240 		.word	1073898512
+ 630 02ec 70600240 		.word	1073897584
+ 631 02f0 70640240 		.word	1073898608
+ 632 02f4 28600240 		.word	1073897512
+ 633 02f8 28640240 		.word	1073898536
+ 634 02fc 88600240 		.word	1073897608
+ 635 0300 88640240 		.word	1073898632
+ 636 0304 40600240 		.word	1073897536
+ 637 0308 40640240 		.word	1073898560
+ 638 030c A0600240 		.word	1073897632
+ 639 0310 A0640240 		.word	1073898656
+ 640 0314 00640240 		.word	1073898496
+ 641 0318 B8600240 		.word	1073897656
+ 642 031c 58600240 		.word	1073897560
+ 643              	.L75:
+ 644              		.loc 1 196 5 discriminator 121
+ 645 0320 4FF40013 		mov	r3, #2097152
+ 646 0324 12E0     		b	.L90
+ 647              	.L74:
+ 648              		.loc 1 196 5 discriminator 119
+ 649 0326 4FF40063 		mov	r3, #2048
+ 650 032a 0FE0     		b	.L90
+ 651              	.L73:
+ 652              		.loc 1 196 5 discriminator 117
+ 653 032c 4FF40063 		mov	r3, #2048
+ 654 0330 0CE0     		b	.L90
+ 655              	.L72:
+ 656              		.loc 1 196 5 discriminator 115
+ 657 0332 4FF40063 		mov	r3, #2048
+ 658 0336 09E0     		b	.L90
+ 659              	.L71:
+ 660              		.loc 1 196 5 discriminator 113
+ 661 0338 4FF40063 		mov	r3, #2048
+ 662 033c 06E0     		b	.L90
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 16
+
+
+ 663              	.L70:
+ 664              		.loc 1 196 5 discriminator 111
+ 665 033e 2023     		movs	r3, #32
+ 666 0340 04E0     		b	.L90
+ 667              	.L69:
+ 668              		.loc 1 196 5 discriminator 109
+ 669 0342 2023     		movs	r3, #32
+ 670 0344 02E0     		b	.L90
+ 671              	.L68:
+ 672              		.loc 1 196 5 discriminator 107
+ 673 0346 2023     		movs	r3, #32
+ 674 0348 00E0     		b	.L90
+ 675              	.L67:
+ 676              		.loc 1 196 5 discriminator 105
+ 677 034a 2023     		movs	r3, #32
+ 678              	.L90:
+ 679              		.loc 1 196 5 discriminator 151
+ 680 034c 8C4A     		ldr	r2, .L529
+ 681 034e D360     		str	r3, [r2, #12]
+ 682 0350 5FE0     		b	.L39
+ 683              	.L66:
+ 684              		.loc 1 196 5 discriminator 103
+ 685 0352 FB68     		ldr	r3, [r7, #12]
+ 686 0354 1B68     		ldr	r3, [r3]
+ 687 0356 8B4A     		ldr	r2, .L529+4
+ 688 0358 9342     		cmp	r3, r2
+ 689 035a 57D0     		beq	.L92
+ 690              		.loc 1 196 5 discriminator 153
+ 691 035c FB68     		ldr	r3, [r7, #12]
+ 692 035e 1B68     		ldr	r3, [r3]
+ 693 0360 894A     		ldr	r2, .L529+8
+ 694 0362 9342     		cmp	r3, r2
+ 695 0364 50D0     		beq	.L93
+ 696              		.loc 1 196 5 discriminator 155
+ 697 0366 FB68     		ldr	r3, [r7, #12]
+ 698 0368 1B68     		ldr	r3, [r3]
+ 699 036a 884A     		ldr	r2, .L529+12
+ 700 036c 9342     		cmp	r3, r2
+ 701 036e 49D0     		beq	.L94
+ 702              		.loc 1 196 5 discriminator 157
+ 703 0370 FB68     		ldr	r3, [r7, #12]
+ 704 0372 1B68     		ldr	r3, [r3]
+ 705 0374 864A     		ldr	r2, .L529+16
+ 706 0376 9342     		cmp	r3, r2
+ 707 0378 42D0     		beq	.L95
+ 708              		.loc 1 196 5 discriminator 159
+ 709 037a FB68     		ldr	r3, [r7, #12]
+ 710 037c 1B68     		ldr	r3, [r3]
+ 711 037e 854A     		ldr	r2, .L529+20
+ 712 0380 9342     		cmp	r3, r2
+ 713 0382 3AD0     		beq	.L96
+ 714              		.loc 1 196 5 discriminator 161
+ 715 0384 FB68     		ldr	r3, [r7, #12]
+ 716 0386 1B68     		ldr	r3, [r3]
+ 717 0388 834A     		ldr	r2, .L529+24
+ 718 038a 9342     		cmp	r3, r2
+ 719 038c 32D0     		beq	.L97
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 17
+
+
+ 720              		.loc 1 196 5 discriminator 163
+ 721 038e FB68     		ldr	r3, [r7, #12]
+ 722 0390 1B68     		ldr	r3, [r3]
+ 723 0392 824A     		ldr	r2, .L529+28
+ 724 0394 9342     		cmp	r3, r2
+ 725 0396 2AD0     		beq	.L98
+ 726              		.loc 1 196 5 discriminator 165
+ 727 0398 FB68     		ldr	r3, [r7, #12]
+ 728 039a 1B68     		ldr	r3, [r3]
+ 729 039c 804A     		ldr	r2, .L529+32
+ 730 039e 9342     		cmp	r3, r2
+ 731 03a0 22D0     		beq	.L99
+ 732              		.loc 1 196 5 discriminator 167
+ 733 03a2 FB68     		ldr	r3, [r7, #12]
+ 734 03a4 1B68     		ldr	r3, [r3]
+ 735 03a6 7F4A     		ldr	r2, .L529+36
+ 736 03a8 9342     		cmp	r3, r2
+ 737 03aa 1AD0     		beq	.L100
+ 738              		.loc 1 196 5 discriminator 169
+ 739 03ac FB68     		ldr	r3, [r7, #12]
+ 740 03ae 1B68     		ldr	r3, [r3]
+ 741 03b0 7D4A     		ldr	r2, .L529+40
+ 742 03b2 9342     		cmp	r3, r2
+ 743 03b4 12D0     		beq	.L101
+ 744              		.loc 1 196 5 discriminator 171
+ 745 03b6 FB68     		ldr	r3, [r7, #12]
+ 746 03b8 1B68     		ldr	r3, [r3]
+ 747 03ba 7C4A     		ldr	r2, .L529+44
+ 748 03bc 9342     		cmp	r3, r2
+ 749 03be 0AD0     		beq	.L102
+ 750              		.loc 1 196 5 discriminator 173
+ 751 03c0 FB68     		ldr	r3, [r7, #12]
+ 752 03c2 1B68     		ldr	r3, [r3]
+ 753 03c4 7A4A     		ldr	r2, .L529+48
+ 754 03c6 9342     		cmp	r3, r2
+ 755 03c8 02D1     		bne	.L103
+ 756              		.loc 1 196 5 discriminator 175
+ 757 03ca 4FF40013 		mov	r3, #2097152
+ 758 03ce 1EE0     		b	.L115
+ 759              	.L103:
+ 760              		.loc 1 196 5 discriminator 176
+ 761 03d0 4FF00063 		mov	r3, #134217728
+ 762 03d4 1BE0     		b	.L115
+ 763              	.L102:
+ 764              		.loc 1 196 5 discriminator 174
+ 765 03d6 4FF40013 		mov	r3, #2097152
+ 766 03da 18E0     		b	.L115
+ 767              	.L101:
+ 768              		.loc 1 196 5 discriminator 172
+ 769 03dc 4FF40013 		mov	r3, #2097152
+ 770 03e0 15E0     		b	.L115
+ 771              	.L100:
+ 772              		.loc 1 196 5 discriminator 170
+ 773 03e2 4FF40013 		mov	r3, #2097152
+ 774 03e6 12E0     		b	.L115
+ 775              	.L99:
+ 776              		.loc 1 196 5 discriminator 168
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 18
+
+
+ 777 03e8 4FF40063 		mov	r3, #2048
+ 778 03ec 0FE0     		b	.L115
+ 779              	.L98:
+ 780              		.loc 1 196 5 discriminator 166
+ 781 03ee 4FF40063 		mov	r3, #2048
+ 782 03f2 0CE0     		b	.L115
+ 783              	.L97:
+ 784              		.loc 1 196 5 discriminator 164
+ 785 03f4 4FF40063 		mov	r3, #2048
+ 786 03f8 09E0     		b	.L115
+ 787              	.L96:
+ 788              		.loc 1 196 5 discriminator 162
+ 789 03fa 4FF40063 		mov	r3, #2048
+ 790 03fe 06E0     		b	.L115
+ 791              	.L95:
+ 792              		.loc 1 196 5 discriminator 160
+ 793 0400 2023     		movs	r3, #32
+ 794 0402 04E0     		b	.L115
+ 795              	.L94:
+ 796              		.loc 1 196 5 discriminator 158
+ 797 0404 2023     		movs	r3, #32
+ 798 0406 02E0     		b	.L115
+ 799              	.L93:
+ 800              		.loc 1 196 5 discriminator 156
+ 801 0408 2023     		movs	r3, #32
+ 802 040a 00E0     		b	.L115
+ 803              	.L92:
+ 804              		.loc 1 196 5 discriminator 154
+ 805 040c 2023     		movs	r3, #32
+ 806              	.L115:
+ 807              		.loc 1 196 5 discriminator 200
+ 808 040e 5C4A     		ldr	r2, .L529
+ 809 0410 9360     		str	r3, [r2, #8]
+ 810              	.L39:
+ 197:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     __HAL_DMA_CLEAR_FLAG (hdma, __HAL_DMA_GET_HT_FLAG_INDEX(hdma));
+ 811              		.loc 1 197 5 is_stmt 1
+ 812 0412 FB68     		ldr	r3, [r7, #12]
+ 813 0414 1B68     		ldr	r3, [r3]
+ 814 0416 1A46     		mov	r2, r3
+ 815 0418 664B     		ldr	r3, .L529+52
+ 816 041a 9A42     		cmp	r2, r3
+ 817 041c 60D9     		bls	.L116
+ 818              		.loc 1 197 5 is_stmt 0 discriminator 1
+ 819 041e FB68     		ldr	r3, [r7, #12]
+ 820 0420 1B68     		ldr	r3, [r3]
+ 821 0422 584A     		ldr	r2, .L529+4
+ 822 0424 9342     		cmp	r3, r2
+ 823 0426 57D0     		beq	.L117
+ 824              		.loc 1 197 5 discriminator 3
+ 825 0428 FB68     		ldr	r3, [r7, #12]
+ 826 042a 1B68     		ldr	r3, [r3]
+ 827 042c 564A     		ldr	r2, .L529+8
+ 828 042e 9342     		cmp	r3, r2
+ 829 0430 50D0     		beq	.L118
+ 830              		.loc 1 197 5 discriminator 5
+ 831 0432 FB68     		ldr	r3, [r7, #12]
+ 832 0434 1B68     		ldr	r3, [r3]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 19
+
+
+ 833 0436 554A     		ldr	r2, .L529+12
+ 834 0438 9342     		cmp	r3, r2
+ 835 043a 49D0     		beq	.L119
+ 836              		.loc 1 197 5 discriminator 7
+ 837 043c FB68     		ldr	r3, [r7, #12]
+ 838 043e 1B68     		ldr	r3, [r3]
+ 839 0440 534A     		ldr	r2, .L529+16
+ 840 0442 9342     		cmp	r3, r2
+ 841 0444 42D0     		beq	.L120
+ 842              		.loc 1 197 5 discriminator 9
+ 843 0446 FB68     		ldr	r3, [r7, #12]
+ 844 0448 1B68     		ldr	r3, [r3]
+ 845 044a 524A     		ldr	r2, .L529+20
+ 846 044c 9342     		cmp	r3, r2
+ 847 044e 3AD0     		beq	.L121
+ 848              		.loc 1 197 5 discriminator 11
+ 849 0450 FB68     		ldr	r3, [r7, #12]
+ 850 0452 1B68     		ldr	r3, [r3]
+ 851 0454 504A     		ldr	r2, .L529+24
+ 852 0456 9342     		cmp	r3, r2
+ 853 0458 32D0     		beq	.L122
+ 854              		.loc 1 197 5 discriminator 13
+ 855 045a FB68     		ldr	r3, [r7, #12]
+ 856 045c 1B68     		ldr	r3, [r3]
+ 857 045e 4F4A     		ldr	r2, .L529+28
+ 858 0460 9342     		cmp	r3, r2
+ 859 0462 2AD0     		beq	.L123
+ 860              		.loc 1 197 5 discriminator 15
+ 861 0464 FB68     		ldr	r3, [r7, #12]
+ 862 0466 1B68     		ldr	r3, [r3]
+ 863 0468 4D4A     		ldr	r2, .L529+32
+ 864 046a 9342     		cmp	r3, r2
+ 865 046c 22D0     		beq	.L124
+ 866              		.loc 1 197 5 discriminator 17
+ 867 046e FB68     		ldr	r3, [r7, #12]
+ 868 0470 1B68     		ldr	r3, [r3]
+ 869 0472 4C4A     		ldr	r2, .L529+36
+ 870 0474 9342     		cmp	r3, r2
+ 871 0476 1AD0     		beq	.L125
+ 872              		.loc 1 197 5 discriminator 19
+ 873 0478 FB68     		ldr	r3, [r7, #12]
+ 874 047a 1B68     		ldr	r3, [r3]
+ 875 047c 4A4A     		ldr	r2, .L529+40
+ 876 047e 9342     		cmp	r3, r2
+ 877 0480 12D0     		beq	.L126
+ 878              		.loc 1 197 5 discriminator 21
+ 879 0482 FB68     		ldr	r3, [r7, #12]
+ 880 0484 1B68     		ldr	r3, [r3]
+ 881 0486 494A     		ldr	r2, .L529+44
+ 882 0488 9342     		cmp	r3, r2
+ 883 048a 0AD0     		beq	.L127
+ 884              		.loc 1 197 5 discriminator 23
+ 885 048c FB68     		ldr	r3, [r7, #12]
+ 886 048e 1B68     		ldr	r3, [r3]
+ 887 0490 474A     		ldr	r2, .L529+48
+ 888 0492 9342     		cmp	r3, r2
+ 889 0494 02D1     		bne	.L128
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 20
+
+
+ 890              		.loc 1 197 5 discriminator 25
+ 891 0496 4FF48013 		mov	r3, #1048576
+ 892 049a 1EE0     		b	.L140
+ 893              	.L128:
+ 894              		.loc 1 197 5 discriminator 26
+ 895 049c 4FF08063 		mov	r3, #67108864
+ 896 04a0 1BE0     		b	.L140
+ 897              	.L127:
+ 898              		.loc 1 197 5 discriminator 24
+ 899 04a2 4FF48013 		mov	r3, #1048576
+ 900 04a6 18E0     		b	.L140
+ 901              	.L126:
+ 902              		.loc 1 197 5 discriminator 22
+ 903 04a8 4FF48013 		mov	r3, #1048576
+ 904 04ac 15E0     		b	.L140
+ 905              	.L125:
+ 906              		.loc 1 197 5 discriminator 20
+ 907 04ae 4FF48013 		mov	r3, #1048576
+ 908 04b2 12E0     		b	.L140
+ 909              	.L124:
+ 910              		.loc 1 197 5 discriminator 18
+ 911 04b4 4FF48063 		mov	r3, #1024
+ 912 04b8 0FE0     		b	.L140
+ 913              	.L123:
+ 914              		.loc 1 197 5 discriminator 16
+ 915 04ba 4FF48063 		mov	r3, #1024
+ 916 04be 0CE0     		b	.L140
+ 917              	.L122:
+ 918              		.loc 1 197 5 discriminator 14
+ 919 04c0 4FF48063 		mov	r3, #1024
+ 920 04c4 09E0     		b	.L140
+ 921              	.L121:
+ 922              		.loc 1 197 5 discriminator 12
+ 923 04c6 4FF48063 		mov	r3, #1024
+ 924 04ca 06E0     		b	.L140
+ 925              	.L120:
+ 926              		.loc 1 197 5 discriminator 10
+ 927 04cc 1023     		movs	r3, #16
+ 928 04ce 04E0     		b	.L140
+ 929              	.L119:
+ 930              		.loc 1 197 5 discriminator 8
+ 931 04d0 1023     		movs	r3, #16
+ 932 04d2 02E0     		b	.L140
+ 933              	.L118:
+ 934              		.loc 1 197 5 discriminator 6
+ 935 04d4 1023     		movs	r3, #16
+ 936 04d6 00E0     		b	.L140
+ 937              	.L117:
+ 938              		.loc 1 197 5 discriminator 4
+ 939 04d8 1023     		movs	r3, #16
+ 940              	.L140:
+ 941              		.loc 1 197 5 discriminator 50
+ 942 04da 374A     		ldr	r2, .L529+56
+ 943 04dc D360     		str	r3, [r2, #12]
+ 944 04de 4FE1     		b	.L141
+ 945              	.L116:
+ 946              		.loc 1 197 5 discriminator 2
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 21
+
+
+ 947 04e0 FB68     		ldr	r3, [r7, #12]
+ 948 04e2 1B68     		ldr	r3, [r3]
+ 949 04e4 1A46     		mov	r2, r3
+ 950 04e6 354B     		ldr	r3, .L529+60
+ 951 04e8 9A42     		cmp	r2, r3
+ 952 04ea 40F28280 		bls	.L142
+ 953              		.loc 1 197 5 discriminator 51
+ 954 04ee FB68     		ldr	r3, [r7, #12]
+ 955 04f0 1B68     		ldr	r3, [r3]
+ 956 04f2 244A     		ldr	r2, .L529+4
+ 957 04f4 9342     		cmp	r3, r2
+ 958 04f6 78D0     		beq	.L143
+ 959              		.loc 1 197 5 discriminator 53
+ 960 04f8 FB68     		ldr	r3, [r7, #12]
+ 961 04fa 1B68     		ldr	r3, [r3]
+ 962 04fc 224A     		ldr	r2, .L529+8
+ 963 04fe 9342     		cmp	r3, r2
+ 964 0500 71D0     		beq	.L144
+ 965              		.loc 1 197 5 discriminator 55
+ 966 0502 FB68     		ldr	r3, [r7, #12]
+ 967 0504 1B68     		ldr	r3, [r3]
+ 968 0506 214A     		ldr	r2, .L529+12
+ 969 0508 9342     		cmp	r3, r2
+ 970 050a 6AD0     		beq	.L145
+ 971              		.loc 1 197 5 discriminator 57
+ 972 050c FB68     		ldr	r3, [r7, #12]
+ 973 050e 1B68     		ldr	r3, [r3]
+ 974 0510 1F4A     		ldr	r2, .L529+16
+ 975 0512 9342     		cmp	r3, r2
+ 976 0514 63D0     		beq	.L146
+ 977              		.loc 1 197 5 discriminator 59
+ 978 0516 FB68     		ldr	r3, [r7, #12]
+ 979 0518 1B68     		ldr	r3, [r3]
+ 980 051a 1E4A     		ldr	r2, .L529+20
+ 981 051c 9342     		cmp	r3, r2
+ 982 051e 5BD0     		beq	.L147
+ 983              		.loc 1 197 5 discriminator 61
+ 984 0520 FB68     		ldr	r3, [r7, #12]
+ 985 0522 1B68     		ldr	r3, [r3]
+ 986 0524 1C4A     		ldr	r2, .L529+24
+ 987 0526 9342     		cmp	r3, r2
+ 988 0528 53D0     		beq	.L148
+ 989              		.loc 1 197 5 discriminator 63
+ 990 052a FB68     		ldr	r3, [r7, #12]
+ 991 052c 1B68     		ldr	r3, [r3]
+ 992 052e 1B4A     		ldr	r2, .L529+28
+ 993 0530 9342     		cmp	r3, r2
+ 994 0532 4BD0     		beq	.L149
+ 995              		.loc 1 197 5 discriminator 65
+ 996 0534 FB68     		ldr	r3, [r7, #12]
+ 997 0536 1B68     		ldr	r3, [r3]
+ 998 0538 194A     		ldr	r2, .L529+32
+ 999 053a 9342     		cmp	r3, r2
+ 1000 053c 43D0     		beq	.L150
+ 1001              		.loc 1 197 5 discriminator 67
+ 1002 053e FB68     		ldr	r3, [r7, #12]
+ 1003 0540 1B68     		ldr	r3, [r3]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 22
+
+
+ 1004 0542 184A     		ldr	r2, .L529+36
+ 1005 0544 9342     		cmp	r3, r2
+ 1006 0546 3BD0     		beq	.L151
+ 1007              		.loc 1 197 5 discriminator 69
+ 1008 0548 FB68     		ldr	r3, [r7, #12]
+ 1009 054a 1B68     		ldr	r3, [r3]
+ 1010 054c 164A     		ldr	r2, .L529+40
+ 1011 054e 9342     		cmp	r3, r2
+ 1012 0550 12D0     		beq	.L152
+ 1013              		.loc 1 197 5 discriminator 71
+ 1014 0552 FB68     		ldr	r3, [r7, #12]
+ 1015 0554 1B68     		ldr	r3, [r3]
+ 1016 0556 154A     		ldr	r2, .L529+44
+ 1017 0558 9342     		cmp	r3, r2
+ 1018 055a 0AD0     		beq	.L153
+ 1019              		.loc 1 197 5 discriminator 73
+ 1020 055c FB68     		ldr	r3, [r7, #12]
+ 1021 055e 1B68     		ldr	r3, [r3]
+ 1022 0560 134A     		ldr	r2, .L529+48
+ 1023 0562 9342     		cmp	r3, r2
+ 1024 0564 02D1     		bne	.L154
+ 1025              		.loc 1 197 5 discriminator 75
+ 1026 0566 4FF48013 		mov	r3, #1048576
+ 1027 056a 3FE0     		b	.L166
+ 1028              	.L154:
+ 1029              		.loc 1 197 5 discriminator 76
+ 1030 056c 4FF08063 		mov	r3, #67108864
+ 1031 0570 3CE0     		b	.L166
+ 1032              	.L153:
+ 1033              		.loc 1 197 5 discriminator 74
+ 1034 0572 4FF48013 		mov	r3, #1048576
+ 1035 0576 39E0     		b	.L166
+ 1036              	.L152:
+ 1037              		.loc 1 197 5 discriminator 72
+ 1038 0578 4FF48013 		mov	r3, #1048576
+ 1039 057c 36E0     		b	.L166
+ 1040              	.L530:
+ 1041 057e 00BF     		.align	2
+ 1042              	.L529:
+ 1043 0580 00600240 		.word	1073897472
+ 1044 0584 10600240 		.word	1073897488
+ 1045 0588 10640240 		.word	1073898512
+ 1046 058c 70600240 		.word	1073897584
+ 1047 0590 70640240 		.word	1073898608
+ 1048 0594 28600240 		.word	1073897512
+ 1049 0598 28640240 		.word	1073898536
+ 1050 059c 88600240 		.word	1073897608
+ 1051 05a0 88640240 		.word	1073898632
+ 1052 05a4 40600240 		.word	1073897536
+ 1053 05a8 40640240 		.word	1073898560
+ 1054 05ac A0600240 		.word	1073897632
+ 1055 05b0 A0640240 		.word	1073898656
+ 1056 05b4 58640240 		.word	1073898584
+ 1057 05b8 00640240 		.word	1073898496
+ 1058 05bc B8600240 		.word	1073897656
+ 1059              	.L151:
+ 1060              		.loc 1 197 5 discriminator 70
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 23
+
+
+ 1061 05c0 4FF48013 		mov	r3, #1048576
+ 1062 05c4 12E0     		b	.L166
+ 1063              	.L150:
+ 1064              		.loc 1 197 5 discriminator 68
+ 1065 05c6 4FF48063 		mov	r3, #1024
+ 1066 05ca 0FE0     		b	.L166
+ 1067              	.L149:
+ 1068              		.loc 1 197 5 discriminator 66
+ 1069 05cc 4FF48063 		mov	r3, #1024
+ 1070 05d0 0CE0     		b	.L166
+ 1071              	.L148:
+ 1072              		.loc 1 197 5 discriminator 64
+ 1073 05d2 4FF48063 		mov	r3, #1024
+ 1074 05d6 09E0     		b	.L166
+ 1075              	.L147:
+ 1076              		.loc 1 197 5 discriminator 62
+ 1077 05d8 4FF48063 		mov	r3, #1024
+ 1078 05dc 06E0     		b	.L166
+ 1079              	.L146:
+ 1080              		.loc 1 197 5 discriminator 60
+ 1081 05de 1023     		movs	r3, #16
+ 1082 05e0 04E0     		b	.L166
+ 1083              	.L145:
+ 1084              		.loc 1 197 5 discriminator 58
+ 1085 05e2 1023     		movs	r3, #16
+ 1086 05e4 02E0     		b	.L166
+ 1087              	.L144:
+ 1088              		.loc 1 197 5 discriminator 56
+ 1089 05e6 1023     		movs	r3, #16
+ 1090 05e8 00E0     		b	.L166
+ 1091              	.L143:
+ 1092              		.loc 1 197 5 discriminator 54
+ 1093 05ea 1023     		movs	r3, #16
+ 1094              	.L166:
+ 1095              		.loc 1 197 5 discriminator 100
+ 1096 05ec 8C4A     		ldr	r2, .L531
+ 1097 05ee 9360     		str	r3, [r2, #8]
+ 1098 05f0 C6E0     		b	.L141
+ 1099              	.L142:
+ 1100              		.loc 1 197 5 discriminator 52
+ 1101 05f2 FB68     		ldr	r3, [r7, #12]
+ 1102 05f4 1B68     		ldr	r3, [r3]
+ 1103 05f6 1A46     		mov	r2, r3
+ 1104 05f8 8A4B     		ldr	r3, .L531+4
+ 1105 05fa 9A42     		cmp	r2, r3
+ 1106 05fc 60D9     		bls	.L168
+ 1107              		.loc 1 197 5 discriminator 102
+ 1108 05fe FB68     		ldr	r3, [r7, #12]
+ 1109 0600 1B68     		ldr	r3, [r3]
+ 1110 0602 894A     		ldr	r2, .L531+8
+ 1111 0604 9342     		cmp	r3, r2
+ 1112 0606 57D0     		beq	.L169
+ 1113              		.loc 1 197 5 discriminator 104
+ 1114 0608 FB68     		ldr	r3, [r7, #12]
+ 1115 060a 1B68     		ldr	r3, [r3]
+ 1116 060c 874A     		ldr	r2, .L531+12
+ 1117 060e 9342     		cmp	r3, r2
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 24
+
+
+ 1118 0610 50D0     		beq	.L170
+ 1119              		.loc 1 197 5 discriminator 106
+ 1120 0612 FB68     		ldr	r3, [r7, #12]
+ 1121 0614 1B68     		ldr	r3, [r3]
+ 1122 0616 864A     		ldr	r2, .L531+16
+ 1123 0618 9342     		cmp	r3, r2
+ 1124 061a 49D0     		beq	.L171
+ 1125              		.loc 1 197 5 discriminator 108
+ 1126 061c FB68     		ldr	r3, [r7, #12]
+ 1127 061e 1B68     		ldr	r3, [r3]
+ 1128 0620 844A     		ldr	r2, .L531+20
+ 1129 0622 9342     		cmp	r3, r2
+ 1130 0624 42D0     		beq	.L172
+ 1131              		.loc 1 197 5 discriminator 110
+ 1132 0626 FB68     		ldr	r3, [r7, #12]
+ 1133 0628 1B68     		ldr	r3, [r3]
+ 1134 062a 834A     		ldr	r2, .L531+24
+ 1135 062c 9342     		cmp	r3, r2
+ 1136 062e 3AD0     		beq	.L173
+ 1137              		.loc 1 197 5 discriminator 112
+ 1138 0630 FB68     		ldr	r3, [r7, #12]
+ 1139 0632 1B68     		ldr	r3, [r3]
+ 1140 0634 814A     		ldr	r2, .L531+28
+ 1141 0636 9342     		cmp	r3, r2
+ 1142 0638 32D0     		beq	.L174
+ 1143              		.loc 1 197 5 discriminator 114
+ 1144 063a FB68     		ldr	r3, [r7, #12]
+ 1145 063c 1B68     		ldr	r3, [r3]
+ 1146 063e 804A     		ldr	r2, .L531+32
+ 1147 0640 9342     		cmp	r3, r2
+ 1148 0642 2AD0     		beq	.L175
+ 1149              		.loc 1 197 5 discriminator 116
+ 1150 0644 FB68     		ldr	r3, [r7, #12]
+ 1151 0646 1B68     		ldr	r3, [r3]
+ 1152 0648 7E4A     		ldr	r2, .L531+36
+ 1153 064a 9342     		cmp	r3, r2
+ 1154 064c 22D0     		beq	.L176
+ 1155              		.loc 1 197 5 discriminator 118
+ 1156 064e FB68     		ldr	r3, [r7, #12]
+ 1157 0650 1B68     		ldr	r3, [r3]
+ 1158 0652 7D4A     		ldr	r2, .L531+40
+ 1159 0654 9342     		cmp	r3, r2
+ 1160 0656 1AD0     		beq	.L177
+ 1161              		.loc 1 197 5 discriminator 120
+ 1162 0658 FB68     		ldr	r3, [r7, #12]
+ 1163 065a 1B68     		ldr	r3, [r3]
+ 1164 065c 7B4A     		ldr	r2, .L531+44
+ 1165 065e 9342     		cmp	r3, r2
+ 1166 0660 12D0     		beq	.L178
+ 1167              		.loc 1 197 5 discriminator 122
+ 1168 0662 FB68     		ldr	r3, [r7, #12]
+ 1169 0664 1B68     		ldr	r3, [r3]
+ 1170 0666 7A4A     		ldr	r2, .L531+48
+ 1171 0668 9342     		cmp	r3, r2
+ 1172 066a 0AD0     		beq	.L179
+ 1173              		.loc 1 197 5 discriminator 124
+ 1174 066c FB68     		ldr	r3, [r7, #12]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 25
+
+
+ 1175 066e 1B68     		ldr	r3, [r3]
+ 1176 0670 784A     		ldr	r2, .L531+52
+ 1177 0672 9342     		cmp	r3, r2
+ 1178 0674 02D1     		bne	.L180
+ 1179              		.loc 1 197 5 discriminator 126
+ 1180 0676 4FF48013 		mov	r3, #1048576
+ 1181 067a 1EE0     		b	.L192
+ 1182              	.L180:
+ 1183              		.loc 1 197 5 discriminator 127
+ 1184 067c 4FF08063 		mov	r3, #67108864
+ 1185 0680 1BE0     		b	.L192
+ 1186              	.L179:
+ 1187              		.loc 1 197 5 discriminator 125
+ 1188 0682 4FF48013 		mov	r3, #1048576
+ 1189 0686 18E0     		b	.L192
+ 1190              	.L178:
+ 1191              		.loc 1 197 5 discriminator 123
+ 1192 0688 4FF48013 		mov	r3, #1048576
+ 1193 068c 15E0     		b	.L192
+ 1194              	.L177:
+ 1195              		.loc 1 197 5 discriminator 121
+ 1196 068e 4FF48013 		mov	r3, #1048576
+ 1197 0692 12E0     		b	.L192
+ 1198              	.L176:
+ 1199              		.loc 1 197 5 discriminator 119
+ 1200 0694 4FF48063 		mov	r3, #1024
+ 1201 0698 0FE0     		b	.L192
+ 1202              	.L175:
+ 1203              		.loc 1 197 5 discriminator 117
+ 1204 069a 4FF48063 		mov	r3, #1024
+ 1205 069e 0CE0     		b	.L192
+ 1206              	.L174:
+ 1207              		.loc 1 197 5 discriminator 115
+ 1208 06a0 4FF48063 		mov	r3, #1024
+ 1209 06a4 09E0     		b	.L192
+ 1210              	.L173:
+ 1211              		.loc 1 197 5 discriminator 113
+ 1212 06a6 4FF48063 		mov	r3, #1024
+ 1213 06aa 06E0     		b	.L192
+ 1214              	.L172:
+ 1215              		.loc 1 197 5 discriminator 111
+ 1216 06ac 1023     		movs	r3, #16
+ 1217 06ae 04E0     		b	.L192
+ 1218              	.L171:
+ 1219              		.loc 1 197 5 discriminator 109
+ 1220 06b0 1023     		movs	r3, #16
+ 1221 06b2 02E0     		b	.L192
+ 1222              	.L170:
+ 1223              		.loc 1 197 5 discriminator 107
+ 1224 06b4 1023     		movs	r3, #16
+ 1225 06b6 00E0     		b	.L192
+ 1226              	.L169:
+ 1227              		.loc 1 197 5 discriminator 105
+ 1228 06b8 1023     		movs	r3, #16
+ 1229              	.L192:
+ 1230              		.loc 1 197 5 discriminator 151
+ 1231 06ba 674A     		ldr	r2, .L531+56
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 26
+
+
+ 1232 06bc D360     		str	r3, [r2, #12]
+ 1233 06be 5FE0     		b	.L141
+ 1234              	.L168:
+ 1235              		.loc 1 197 5 discriminator 103
+ 1236 06c0 FB68     		ldr	r3, [r7, #12]
+ 1237 06c2 1B68     		ldr	r3, [r3]
+ 1238 06c4 584A     		ldr	r2, .L531+8
+ 1239 06c6 9342     		cmp	r3, r2
+ 1240 06c8 57D0     		beq	.L194
+ 1241              		.loc 1 197 5 discriminator 153
+ 1242 06ca FB68     		ldr	r3, [r7, #12]
+ 1243 06cc 1B68     		ldr	r3, [r3]
+ 1244 06ce 574A     		ldr	r2, .L531+12
+ 1245 06d0 9342     		cmp	r3, r2
+ 1246 06d2 50D0     		beq	.L195
+ 1247              		.loc 1 197 5 discriminator 155
+ 1248 06d4 FB68     		ldr	r3, [r7, #12]
+ 1249 06d6 1B68     		ldr	r3, [r3]
+ 1250 06d8 554A     		ldr	r2, .L531+16
+ 1251 06da 9342     		cmp	r3, r2
+ 1252 06dc 49D0     		beq	.L196
+ 1253              		.loc 1 197 5 discriminator 157
+ 1254 06de FB68     		ldr	r3, [r7, #12]
+ 1255 06e0 1B68     		ldr	r3, [r3]
+ 1256 06e2 544A     		ldr	r2, .L531+20
+ 1257 06e4 9342     		cmp	r3, r2
+ 1258 06e6 42D0     		beq	.L197
+ 1259              		.loc 1 197 5 discriminator 159
+ 1260 06e8 FB68     		ldr	r3, [r7, #12]
+ 1261 06ea 1B68     		ldr	r3, [r3]
+ 1262 06ec 524A     		ldr	r2, .L531+24
+ 1263 06ee 9342     		cmp	r3, r2
+ 1264 06f0 3AD0     		beq	.L198
+ 1265              		.loc 1 197 5 discriminator 161
+ 1266 06f2 FB68     		ldr	r3, [r7, #12]
+ 1267 06f4 1B68     		ldr	r3, [r3]
+ 1268 06f6 514A     		ldr	r2, .L531+28
+ 1269 06f8 9342     		cmp	r3, r2
+ 1270 06fa 32D0     		beq	.L199
+ 1271              		.loc 1 197 5 discriminator 163
+ 1272 06fc FB68     		ldr	r3, [r7, #12]
+ 1273 06fe 1B68     		ldr	r3, [r3]
+ 1274 0700 4F4A     		ldr	r2, .L531+32
+ 1275 0702 9342     		cmp	r3, r2
+ 1276 0704 2AD0     		beq	.L200
+ 1277              		.loc 1 197 5 discriminator 165
+ 1278 0706 FB68     		ldr	r3, [r7, #12]
+ 1279 0708 1B68     		ldr	r3, [r3]
+ 1280 070a 4E4A     		ldr	r2, .L531+36
+ 1281 070c 9342     		cmp	r3, r2
+ 1282 070e 22D0     		beq	.L201
+ 1283              		.loc 1 197 5 discriminator 167
+ 1284 0710 FB68     		ldr	r3, [r7, #12]
+ 1285 0712 1B68     		ldr	r3, [r3]
+ 1286 0714 4C4A     		ldr	r2, .L531+40
+ 1287 0716 9342     		cmp	r3, r2
+ 1288 0718 1AD0     		beq	.L202
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 27
+
+
+ 1289              		.loc 1 197 5 discriminator 169
+ 1290 071a FB68     		ldr	r3, [r7, #12]
+ 1291 071c 1B68     		ldr	r3, [r3]
+ 1292 071e 4B4A     		ldr	r2, .L531+44
+ 1293 0720 9342     		cmp	r3, r2
+ 1294 0722 12D0     		beq	.L203
+ 1295              		.loc 1 197 5 discriminator 171
+ 1296 0724 FB68     		ldr	r3, [r7, #12]
+ 1297 0726 1B68     		ldr	r3, [r3]
+ 1298 0728 494A     		ldr	r2, .L531+48
+ 1299 072a 9342     		cmp	r3, r2
+ 1300 072c 0AD0     		beq	.L204
+ 1301              		.loc 1 197 5 discriminator 173
+ 1302 072e FB68     		ldr	r3, [r7, #12]
+ 1303 0730 1B68     		ldr	r3, [r3]
+ 1304 0732 484A     		ldr	r2, .L531+52
+ 1305 0734 9342     		cmp	r3, r2
+ 1306 0736 02D1     		bne	.L205
+ 1307              		.loc 1 197 5 discriminator 175
+ 1308 0738 4FF48013 		mov	r3, #1048576
+ 1309 073c 1EE0     		b	.L217
+ 1310              	.L205:
+ 1311              		.loc 1 197 5 discriminator 176
+ 1312 073e 4FF08063 		mov	r3, #67108864
+ 1313 0742 1BE0     		b	.L217
+ 1314              	.L204:
+ 1315              		.loc 1 197 5 discriminator 174
+ 1316 0744 4FF48013 		mov	r3, #1048576
+ 1317 0748 18E0     		b	.L217
+ 1318              	.L203:
+ 1319              		.loc 1 197 5 discriminator 172
+ 1320 074a 4FF48013 		mov	r3, #1048576
+ 1321 074e 15E0     		b	.L217
+ 1322              	.L202:
+ 1323              		.loc 1 197 5 discriminator 170
+ 1324 0750 4FF48013 		mov	r3, #1048576
+ 1325 0754 12E0     		b	.L217
+ 1326              	.L201:
+ 1327              		.loc 1 197 5 discriminator 168
+ 1328 0756 4FF48063 		mov	r3, #1024
+ 1329 075a 0FE0     		b	.L217
+ 1330              	.L200:
+ 1331              		.loc 1 197 5 discriminator 166
+ 1332 075c 4FF48063 		mov	r3, #1024
+ 1333 0760 0CE0     		b	.L217
+ 1334              	.L199:
+ 1335              		.loc 1 197 5 discriminator 164
+ 1336 0762 4FF48063 		mov	r3, #1024
+ 1337 0766 09E0     		b	.L217
+ 1338              	.L198:
+ 1339              		.loc 1 197 5 discriminator 162
+ 1340 0768 4FF48063 		mov	r3, #1024
+ 1341 076c 06E0     		b	.L217
+ 1342              	.L197:
+ 1343              		.loc 1 197 5 discriminator 160
+ 1344 076e 1023     		movs	r3, #16
+ 1345 0770 04E0     		b	.L217
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 28
+
+
+ 1346              	.L196:
+ 1347              		.loc 1 197 5 discriminator 158
+ 1348 0772 1023     		movs	r3, #16
+ 1349 0774 02E0     		b	.L217
+ 1350              	.L195:
+ 1351              		.loc 1 197 5 discriminator 156
+ 1352 0776 1023     		movs	r3, #16
+ 1353 0778 00E0     		b	.L217
+ 1354              	.L194:
+ 1355              		.loc 1 197 5 discriminator 154
+ 1356 077a 1023     		movs	r3, #16
+ 1357              	.L217:
+ 1358              		.loc 1 197 5 discriminator 200
+ 1359 077c 364A     		ldr	r2, .L531+56
+ 1360 077e 9360     		str	r3, [r2, #8]
+ 1361              	.L141:
+ 198:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     __HAL_DMA_CLEAR_FLAG (hdma, __HAL_DMA_GET_TE_FLAG_INDEX(hdma));
+ 1362              		.loc 1 198 5 is_stmt 1
+ 1363 0780 FB68     		ldr	r3, [r7, #12]
+ 1364 0782 1B68     		ldr	r3, [r3]
+ 1365 0784 1A46     		mov	r2, r3
+ 1366 0786 354B     		ldr	r3, .L531+60
+ 1367 0788 9A42     		cmp	r2, r3
+ 1368 078a 40F28280 		bls	.L218
+ 1369              		.loc 1 198 5 is_stmt 0 discriminator 1
+ 1370 078e FB68     		ldr	r3, [r7, #12]
+ 1371 0790 1B68     		ldr	r3, [r3]
+ 1372 0792 254A     		ldr	r2, .L531+8
+ 1373 0794 9342     		cmp	r3, r2
+ 1374 0796 78D0     		beq	.L219
+ 1375              		.loc 1 198 5 discriminator 3
+ 1376 0798 FB68     		ldr	r3, [r7, #12]
+ 1377 079a 1B68     		ldr	r3, [r3]
+ 1378 079c 234A     		ldr	r2, .L531+12
+ 1379 079e 9342     		cmp	r3, r2
+ 1380 07a0 71D0     		beq	.L220
+ 1381              		.loc 1 198 5 discriminator 5
+ 1382 07a2 FB68     		ldr	r3, [r7, #12]
+ 1383 07a4 1B68     		ldr	r3, [r3]
+ 1384 07a6 224A     		ldr	r2, .L531+16
+ 1385 07a8 9342     		cmp	r3, r2
+ 1386 07aa 6AD0     		beq	.L221
+ 1387              		.loc 1 198 5 discriminator 7
+ 1388 07ac FB68     		ldr	r3, [r7, #12]
+ 1389 07ae 1B68     		ldr	r3, [r3]
+ 1390 07b0 204A     		ldr	r2, .L531+20
+ 1391 07b2 9342     		cmp	r3, r2
+ 1392 07b4 63D0     		beq	.L222
+ 1393              		.loc 1 198 5 discriminator 9
+ 1394 07b6 FB68     		ldr	r3, [r7, #12]
+ 1395 07b8 1B68     		ldr	r3, [r3]
+ 1396 07ba 1F4A     		ldr	r2, .L531+24
+ 1397 07bc 9342     		cmp	r3, r2
+ 1398 07be 5BD0     		beq	.L223
+ 1399              		.loc 1 198 5 discriminator 11
+ 1400 07c0 FB68     		ldr	r3, [r7, #12]
+ 1401 07c2 1B68     		ldr	r3, [r3]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 29
+
+
+ 1402 07c4 1D4A     		ldr	r2, .L531+28
+ 1403 07c6 9342     		cmp	r3, r2
+ 1404 07c8 53D0     		beq	.L224
+ 1405              		.loc 1 198 5 discriminator 13
+ 1406 07ca FB68     		ldr	r3, [r7, #12]
+ 1407 07cc 1B68     		ldr	r3, [r3]
+ 1408 07ce 1C4A     		ldr	r2, .L531+32
+ 1409 07d0 9342     		cmp	r3, r2
+ 1410 07d2 4BD0     		beq	.L225
+ 1411              		.loc 1 198 5 discriminator 15
+ 1412 07d4 FB68     		ldr	r3, [r7, #12]
+ 1413 07d6 1B68     		ldr	r3, [r3]
+ 1414 07d8 1A4A     		ldr	r2, .L531+36
+ 1415 07da 9342     		cmp	r3, r2
+ 1416 07dc 43D0     		beq	.L226
+ 1417              		.loc 1 198 5 discriminator 17
+ 1418 07de FB68     		ldr	r3, [r7, #12]
+ 1419 07e0 1B68     		ldr	r3, [r3]
+ 1420 07e2 194A     		ldr	r2, .L531+40
+ 1421 07e4 9342     		cmp	r3, r2
+ 1422 07e6 3BD0     		beq	.L227
+ 1423              		.loc 1 198 5 discriminator 19
+ 1424 07e8 FB68     		ldr	r3, [r7, #12]
+ 1425 07ea 1B68     		ldr	r3, [r3]
+ 1426 07ec 174A     		ldr	r2, .L531+44
+ 1427 07ee 9342     		cmp	r3, r2
+ 1428 07f0 12D0     		beq	.L228
+ 1429              		.loc 1 198 5 discriminator 21
+ 1430 07f2 FB68     		ldr	r3, [r7, #12]
+ 1431 07f4 1B68     		ldr	r3, [r3]
+ 1432 07f6 164A     		ldr	r2, .L531+48
+ 1433 07f8 9342     		cmp	r3, r2
+ 1434 07fa 0AD0     		beq	.L229
+ 1435              		.loc 1 198 5 discriminator 23
+ 1436 07fc FB68     		ldr	r3, [r7, #12]
+ 1437 07fe 1B68     		ldr	r3, [r3]
+ 1438 0800 144A     		ldr	r2, .L531+52
+ 1439 0802 9342     		cmp	r3, r2
+ 1440 0804 02D1     		bne	.L230
+ 1441              		.loc 1 198 5 discriminator 25
+ 1442 0806 4FF40023 		mov	r3, #524288
+ 1443 080a 3FE0     		b	.L242
+ 1444              	.L230:
+ 1445              		.loc 1 198 5 discriminator 26
+ 1446 080c 4FF00073 		mov	r3, #33554432
+ 1447 0810 3CE0     		b	.L242
+ 1448              	.L229:
+ 1449              		.loc 1 198 5 discriminator 24
+ 1450 0812 4FF40023 		mov	r3, #524288
+ 1451 0816 39E0     		b	.L242
+ 1452              	.L228:
+ 1453              		.loc 1 198 5 discriminator 22
+ 1454 0818 4FF40023 		mov	r3, #524288
+ 1455 081c 36E0     		b	.L242
+ 1456              	.L532:
+ 1457 081e 00BF     		.align	2
+ 1458              	.L531:
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 30
+
+
+ 1459 0820 00640240 		.word	1073898496
+ 1460 0824 58600240 		.word	1073897560
+ 1461 0828 10600240 		.word	1073897488
+ 1462 082c 10640240 		.word	1073898512
+ 1463 0830 70600240 		.word	1073897584
+ 1464 0834 70640240 		.word	1073898608
+ 1465 0838 28600240 		.word	1073897512
+ 1466 083c 28640240 		.word	1073898536
+ 1467 0840 88600240 		.word	1073897608
+ 1468 0844 88640240 		.word	1073898632
+ 1469 0848 40600240 		.word	1073897536
+ 1470 084c 40640240 		.word	1073898560
+ 1471 0850 A0600240 		.word	1073897632
+ 1472 0854 A0640240 		.word	1073898656
+ 1473 0858 00600240 		.word	1073897472
+ 1474 085c 58640240 		.word	1073898584
+ 1475              	.L227:
+ 1476              		.loc 1 198 5 discriminator 20
+ 1477 0860 4FF40023 		mov	r3, #524288
+ 1478 0864 12E0     		b	.L242
+ 1479              	.L226:
+ 1480              		.loc 1 198 5 discriminator 18
+ 1481 0866 4FF40073 		mov	r3, #512
+ 1482 086a 0FE0     		b	.L242
+ 1483              	.L225:
+ 1484              		.loc 1 198 5 discriminator 16
+ 1485 086c 4FF40073 		mov	r3, #512
+ 1486 0870 0CE0     		b	.L242
+ 1487              	.L224:
+ 1488              		.loc 1 198 5 discriminator 14
+ 1489 0872 4FF40073 		mov	r3, #512
+ 1490 0876 09E0     		b	.L242
+ 1491              	.L223:
+ 1492              		.loc 1 198 5 discriminator 12
+ 1493 0878 4FF40073 		mov	r3, #512
+ 1494 087c 06E0     		b	.L242
+ 1495              	.L222:
+ 1496              		.loc 1 198 5 discriminator 10
+ 1497 087e 0823     		movs	r3, #8
+ 1498 0880 04E0     		b	.L242
+ 1499              	.L221:
+ 1500              		.loc 1 198 5 discriminator 8
+ 1501 0882 0823     		movs	r3, #8
+ 1502 0884 02E0     		b	.L242
+ 1503              	.L220:
+ 1504              		.loc 1 198 5 discriminator 6
+ 1505 0886 0823     		movs	r3, #8
+ 1506 0888 00E0     		b	.L242
+ 1507              	.L219:
+ 1508              		.loc 1 198 5 discriminator 4
+ 1509 088a 0823     		movs	r3, #8
+ 1510              	.L242:
+ 1511              		.loc 1 198 5 discriminator 50
+ 1512 088c 8C4A     		ldr	r2, .L533
+ 1513 088e D360     		str	r3, [r2, #12]
+ 1514 0890 4EE1     		b	.L243
+ 1515              	.L218:
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 31
+
+
+ 1516              		.loc 1 198 5 discriminator 2
+ 1517 0892 FB68     		ldr	r3, [r7, #12]
+ 1518 0894 1B68     		ldr	r3, [r3]
+ 1519 0896 1A46     		mov	r2, r3
+ 1520 0898 8A4B     		ldr	r3, .L533+4
+ 1521 089a 9A42     		cmp	r2, r3
+ 1522 089c 60D9     		bls	.L244
+ 1523              		.loc 1 198 5 discriminator 51
+ 1524 089e FB68     		ldr	r3, [r7, #12]
+ 1525 08a0 1B68     		ldr	r3, [r3]
+ 1526 08a2 894A     		ldr	r2, .L533+8
+ 1527 08a4 9342     		cmp	r3, r2
+ 1528 08a6 57D0     		beq	.L245
+ 1529              		.loc 1 198 5 discriminator 53
+ 1530 08a8 FB68     		ldr	r3, [r7, #12]
+ 1531 08aa 1B68     		ldr	r3, [r3]
+ 1532 08ac 874A     		ldr	r2, .L533+12
+ 1533 08ae 9342     		cmp	r3, r2
+ 1534 08b0 50D0     		beq	.L246
+ 1535              		.loc 1 198 5 discriminator 55
+ 1536 08b2 FB68     		ldr	r3, [r7, #12]
+ 1537 08b4 1B68     		ldr	r3, [r3]
+ 1538 08b6 864A     		ldr	r2, .L533+16
+ 1539 08b8 9342     		cmp	r3, r2
+ 1540 08ba 49D0     		beq	.L247
+ 1541              		.loc 1 198 5 discriminator 57
+ 1542 08bc FB68     		ldr	r3, [r7, #12]
+ 1543 08be 1B68     		ldr	r3, [r3]
+ 1544 08c0 844A     		ldr	r2, .L533+20
+ 1545 08c2 9342     		cmp	r3, r2
+ 1546 08c4 42D0     		beq	.L248
+ 1547              		.loc 1 198 5 discriminator 59
+ 1548 08c6 FB68     		ldr	r3, [r7, #12]
+ 1549 08c8 1B68     		ldr	r3, [r3]
+ 1550 08ca 834A     		ldr	r2, .L533+24
+ 1551 08cc 9342     		cmp	r3, r2
+ 1552 08ce 3AD0     		beq	.L249
+ 1553              		.loc 1 198 5 discriminator 61
+ 1554 08d0 FB68     		ldr	r3, [r7, #12]
+ 1555 08d2 1B68     		ldr	r3, [r3]
+ 1556 08d4 814A     		ldr	r2, .L533+28
+ 1557 08d6 9342     		cmp	r3, r2
+ 1558 08d8 32D0     		beq	.L250
+ 1559              		.loc 1 198 5 discriminator 63
+ 1560 08da FB68     		ldr	r3, [r7, #12]
+ 1561 08dc 1B68     		ldr	r3, [r3]
+ 1562 08de 804A     		ldr	r2, .L533+32
+ 1563 08e0 9342     		cmp	r3, r2
+ 1564 08e2 2AD0     		beq	.L251
+ 1565              		.loc 1 198 5 discriminator 65
+ 1566 08e4 FB68     		ldr	r3, [r7, #12]
+ 1567 08e6 1B68     		ldr	r3, [r3]
+ 1568 08e8 7E4A     		ldr	r2, .L533+36
+ 1569 08ea 9342     		cmp	r3, r2
+ 1570 08ec 22D0     		beq	.L252
+ 1571              		.loc 1 198 5 discriminator 67
+ 1572 08ee FB68     		ldr	r3, [r7, #12]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 32
+
+
+ 1573 08f0 1B68     		ldr	r3, [r3]
+ 1574 08f2 7D4A     		ldr	r2, .L533+40
+ 1575 08f4 9342     		cmp	r3, r2
+ 1576 08f6 1AD0     		beq	.L253
+ 1577              		.loc 1 198 5 discriminator 69
+ 1578 08f8 FB68     		ldr	r3, [r7, #12]
+ 1579 08fa 1B68     		ldr	r3, [r3]
+ 1580 08fc 7B4A     		ldr	r2, .L533+44
+ 1581 08fe 9342     		cmp	r3, r2
+ 1582 0900 12D0     		beq	.L254
+ 1583              		.loc 1 198 5 discriminator 71
+ 1584 0902 FB68     		ldr	r3, [r7, #12]
+ 1585 0904 1B68     		ldr	r3, [r3]
+ 1586 0906 7A4A     		ldr	r2, .L533+48
+ 1587 0908 9342     		cmp	r3, r2
+ 1588 090a 0AD0     		beq	.L255
+ 1589              		.loc 1 198 5 discriminator 73
+ 1590 090c FB68     		ldr	r3, [r7, #12]
+ 1591 090e 1B68     		ldr	r3, [r3]
+ 1592 0910 784A     		ldr	r2, .L533+52
+ 1593 0912 9342     		cmp	r3, r2
+ 1594 0914 02D1     		bne	.L256
+ 1595              		.loc 1 198 5 discriminator 75
+ 1596 0916 4FF40023 		mov	r3, #524288
+ 1597 091a 1EE0     		b	.L268
+ 1598              	.L256:
+ 1599              		.loc 1 198 5 discriminator 76
+ 1600 091c 4FF00073 		mov	r3, #33554432
+ 1601 0920 1BE0     		b	.L268
+ 1602              	.L255:
+ 1603              		.loc 1 198 5 discriminator 74
+ 1604 0922 4FF40023 		mov	r3, #524288
+ 1605 0926 18E0     		b	.L268
+ 1606              	.L254:
+ 1607              		.loc 1 198 5 discriminator 72
+ 1608 0928 4FF40023 		mov	r3, #524288
+ 1609 092c 15E0     		b	.L268
+ 1610              	.L253:
+ 1611              		.loc 1 198 5 discriminator 70
+ 1612 092e 4FF40023 		mov	r3, #524288
+ 1613 0932 12E0     		b	.L268
+ 1614              	.L252:
+ 1615              		.loc 1 198 5 discriminator 68
+ 1616 0934 4FF40073 		mov	r3, #512
+ 1617 0938 0FE0     		b	.L268
+ 1618              	.L251:
+ 1619              		.loc 1 198 5 discriminator 66
+ 1620 093a 4FF40073 		mov	r3, #512
+ 1621 093e 0CE0     		b	.L268
+ 1622              	.L250:
+ 1623              		.loc 1 198 5 discriminator 64
+ 1624 0940 4FF40073 		mov	r3, #512
+ 1625 0944 09E0     		b	.L268
+ 1626              	.L249:
+ 1627              		.loc 1 198 5 discriminator 62
+ 1628 0946 4FF40073 		mov	r3, #512
+ 1629 094a 06E0     		b	.L268
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 33
+
+
+ 1630              	.L248:
+ 1631              		.loc 1 198 5 discriminator 60
+ 1632 094c 0823     		movs	r3, #8
+ 1633 094e 04E0     		b	.L268
+ 1634              	.L247:
+ 1635              		.loc 1 198 5 discriminator 58
+ 1636 0950 0823     		movs	r3, #8
+ 1637 0952 02E0     		b	.L268
+ 1638              	.L246:
+ 1639              		.loc 1 198 5 discriminator 56
+ 1640 0954 0823     		movs	r3, #8
+ 1641 0956 00E0     		b	.L268
+ 1642              	.L245:
+ 1643              		.loc 1 198 5 discriminator 54
+ 1644 0958 0823     		movs	r3, #8
+ 1645              	.L268:
+ 1646              		.loc 1 198 5 discriminator 100
+ 1647 095a 594A     		ldr	r2, .L533
+ 1648 095c 9360     		str	r3, [r2, #8]
+ 1649 095e E7E0     		b	.L243
+ 1650              	.L244:
+ 1651              		.loc 1 198 5 discriminator 52
+ 1652 0960 FB68     		ldr	r3, [r7, #12]
+ 1653 0962 1B68     		ldr	r3, [r3]
+ 1654 0964 1A46     		mov	r2, r3
+ 1655 0966 644B     		ldr	r3, .L533+56
+ 1656 0968 9A42     		cmp	r2, r3
+ 1657 096a 60D9     		bls	.L270
+ 1658              		.loc 1 198 5 discriminator 102
+ 1659 096c FB68     		ldr	r3, [r7, #12]
+ 1660 096e 1B68     		ldr	r3, [r3]
+ 1661 0970 554A     		ldr	r2, .L533+8
+ 1662 0972 9342     		cmp	r3, r2
+ 1663 0974 57D0     		beq	.L271
+ 1664              		.loc 1 198 5 discriminator 104
+ 1665 0976 FB68     		ldr	r3, [r7, #12]
+ 1666 0978 1B68     		ldr	r3, [r3]
+ 1667 097a 544A     		ldr	r2, .L533+12
+ 1668 097c 9342     		cmp	r3, r2
+ 1669 097e 50D0     		beq	.L272
+ 1670              		.loc 1 198 5 discriminator 106
+ 1671 0980 FB68     		ldr	r3, [r7, #12]
+ 1672 0982 1B68     		ldr	r3, [r3]
+ 1673 0984 524A     		ldr	r2, .L533+16
+ 1674 0986 9342     		cmp	r3, r2
+ 1675 0988 49D0     		beq	.L273
+ 1676              		.loc 1 198 5 discriminator 108
+ 1677 098a FB68     		ldr	r3, [r7, #12]
+ 1678 098c 1B68     		ldr	r3, [r3]
+ 1679 098e 514A     		ldr	r2, .L533+20
+ 1680 0990 9342     		cmp	r3, r2
+ 1681 0992 42D0     		beq	.L274
+ 1682              		.loc 1 198 5 discriminator 110
+ 1683 0994 FB68     		ldr	r3, [r7, #12]
+ 1684 0996 1B68     		ldr	r3, [r3]
+ 1685 0998 4F4A     		ldr	r2, .L533+24
+ 1686 099a 9342     		cmp	r3, r2
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 34
+
+
+ 1687 099c 3AD0     		beq	.L275
+ 1688              		.loc 1 198 5 discriminator 112
+ 1689 099e FB68     		ldr	r3, [r7, #12]
+ 1690 09a0 1B68     		ldr	r3, [r3]
+ 1691 09a2 4E4A     		ldr	r2, .L533+28
+ 1692 09a4 9342     		cmp	r3, r2
+ 1693 09a6 32D0     		beq	.L276
+ 1694              		.loc 1 198 5 discriminator 114
+ 1695 09a8 FB68     		ldr	r3, [r7, #12]
+ 1696 09aa 1B68     		ldr	r3, [r3]
+ 1697 09ac 4C4A     		ldr	r2, .L533+32
+ 1698 09ae 9342     		cmp	r3, r2
+ 1699 09b0 2AD0     		beq	.L277
+ 1700              		.loc 1 198 5 discriminator 116
+ 1701 09b2 FB68     		ldr	r3, [r7, #12]
+ 1702 09b4 1B68     		ldr	r3, [r3]
+ 1703 09b6 4B4A     		ldr	r2, .L533+36
+ 1704 09b8 9342     		cmp	r3, r2
+ 1705 09ba 22D0     		beq	.L278
+ 1706              		.loc 1 198 5 discriminator 118
+ 1707 09bc FB68     		ldr	r3, [r7, #12]
+ 1708 09be 1B68     		ldr	r3, [r3]
+ 1709 09c0 494A     		ldr	r2, .L533+40
+ 1710 09c2 9342     		cmp	r3, r2
+ 1711 09c4 1AD0     		beq	.L279
+ 1712              		.loc 1 198 5 discriminator 120
+ 1713 09c6 FB68     		ldr	r3, [r7, #12]
+ 1714 09c8 1B68     		ldr	r3, [r3]
+ 1715 09ca 484A     		ldr	r2, .L533+44
+ 1716 09cc 9342     		cmp	r3, r2
+ 1717 09ce 12D0     		beq	.L280
+ 1718              		.loc 1 198 5 discriminator 122
+ 1719 09d0 FB68     		ldr	r3, [r7, #12]
+ 1720 09d2 1B68     		ldr	r3, [r3]
+ 1721 09d4 464A     		ldr	r2, .L533+48
+ 1722 09d6 9342     		cmp	r3, r2
+ 1723 09d8 0AD0     		beq	.L281
+ 1724              		.loc 1 198 5 discriminator 124
+ 1725 09da FB68     		ldr	r3, [r7, #12]
+ 1726 09dc 1B68     		ldr	r3, [r3]
+ 1727 09de 454A     		ldr	r2, .L533+52
+ 1728 09e0 9342     		cmp	r3, r2
+ 1729 09e2 02D1     		bne	.L282
+ 1730              		.loc 1 198 5 discriminator 126
+ 1731 09e4 4FF40023 		mov	r3, #524288
+ 1732 09e8 1EE0     		b	.L294
+ 1733              	.L282:
+ 1734              		.loc 1 198 5 discriminator 127
+ 1735 09ea 4FF00073 		mov	r3, #33554432
+ 1736 09ee 1BE0     		b	.L294
+ 1737              	.L281:
+ 1738              		.loc 1 198 5 discriminator 125
+ 1739 09f0 4FF40023 		mov	r3, #524288
+ 1740 09f4 18E0     		b	.L294
+ 1741              	.L280:
+ 1742              		.loc 1 198 5 discriminator 123
+ 1743 09f6 4FF40023 		mov	r3, #524288
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 35
+
+
+ 1744 09fa 15E0     		b	.L294
+ 1745              	.L279:
+ 1746              		.loc 1 198 5 discriminator 121
+ 1747 09fc 4FF40023 		mov	r3, #524288
+ 1748 0a00 12E0     		b	.L294
+ 1749              	.L278:
+ 1750              		.loc 1 198 5 discriminator 119
+ 1751 0a02 4FF40073 		mov	r3, #512
+ 1752 0a06 0FE0     		b	.L294
+ 1753              	.L277:
+ 1754              		.loc 1 198 5 discriminator 117
+ 1755 0a08 4FF40073 		mov	r3, #512
+ 1756 0a0c 0CE0     		b	.L294
+ 1757              	.L276:
+ 1758              		.loc 1 198 5 discriminator 115
+ 1759 0a0e 4FF40073 		mov	r3, #512
+ 1760 0a12 09E0     		b	.L294
+ 1761              	.L275:
+ 1762              		.loc 1 198 5 discriminator 113
+ 1763 0a14 4FF40073 		mov	r3, #512
+ 1764 0a18 06E0     		b	.L294
+ 1765              	.L274:
+ 1766              		.loc 1 198 5 discriminator 111
+ 1767 0a1a 0823     		movs	r3, #8
+ 1768 0a1c 04E0     		b	.L294
+ 1769              	.L273:
+ 1770              		.loc 1 198 5 discriminator 109
+ 1771 0a1e 0823     		movs	r3, #8
+ 1772 0a20 02E0     		b	.L294
+ 1773              	.L272:
+ 1774              		.loc 1 198 5 discriminator 107
+ 1775 0a22 0823     		movs	r3, #8
+ 1776 0a24 00E0     		b	.L294
+ 1777              	.L271:
+ 1778              		.loc 1 198 5 discriminator 105
+ 1779 0a26 0823     		movs	r3, #8
+ 1780              	.L294:
+ 1781              		.loc 1 198 5 discriminator 151
+ 1782 0a28 344A     		ldr	r2, .L533+60
+ 1783 0a2a D360     		str	r3, [r2, #12]
+ 1784 0a2c 80E0     		b	.L243
+ 1785              	.L270:
+ 1786              		.loc 1 198 5 discriminator 103
+ 1787 0a2e FB68     		ldr	r3, [r7, #12]
+ 1788 0a30 1B68     		ldr	r3, [r3]
+ 1789 0a32 254A     		ldr	r2, .L533+8
+ 1790 0a34 9342     		cmp	r3, r2
+ 1791 0a36 78D0     		beq	.L296
+ 1792              		.loc 1 198 5 discriminator 153
+ 1793 0a38 FB68     		ldr	r3, [r7, #12]
+ 1794 0a3a 1B68     		ldr	r3, [r3]
+ 1795 0a3c 234A     		ldr	r2, .L533+12
+ 1796 0a3e 9342     		cmp	r3, r2
+ 1797 0a40 71D0     		beq	.L297
+ 1798              		.loc 1 198 5 discriminator 155
+ 1799 0a42 FB68     		ldr	r3, [r7, #12]
+ 1800 0a44 1B68     		ldr	r3, [r3]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 36
+
+
+ 1801 0a46 224A     		ldr	r2, .L533+16
+ 1802 0a48 9342     		cmp	r3, r2
+ 1803 0a4a 6AD0     		beq	.L298
+ 1804              		.loc 1 198 5 discriminator 157
+ 1805 0a4c FB68     		ldr	r3, [r7, #12]
+ 1806 0a4e 1B68     		ldr	r3, [r3]
+ 1807 0a50 204A     		ldr	r2, .L533+20
+ 1808 0a52 9342     		cmp	r3, r2
+ 1809 0a54 63D0     		beq	.L299
+ 1810              		.loc 1 198 5 discriminator 159
+ 1811 0a56 FB68     		ldr	r3, [r7, #12]
+ 1812 0a58 1B68     		ldr	r3, [r3]
+ 1813 0a5a 1F4A     		ldr	r2, .L533+24
+ 1814 0a5c 9342     		cmp	r3, r2
+ 1815 0a5e 5BD0     		beq	.L300
+ 1816              		.loc 1 198 5 discriminator 161
+ 1817 0a60 FB68     		ldr	r3, [r7, #12]
+ 1818 0a62 1B68     		ldr	r3, [r3]
+ 1819 0a64 1D4A     		ldr	r2, .L533+28
+ 1820 0a66 9342     		cmp	r3, r2
+ 1821 0a68 53D0     		beq	.L301
+ 1822              		.loc 1 198 5 discriminator 163
+ 1823 0a6a FB68     		ldr	r3, [r7, #12]
+ 1824 0a6c 1B68     		ldr	r3, [r3]
+ 1825 0a6e 1C4A     		ldr	r2, .L533+32
+ 1826 0a70 9342     		cmp	r3, r2
+ 1827 0a72 4BD0     		beq	.L302
+ 1828              		.loc 1 198 5 discriminator 165
+ 1829 0a74 FB68     		ldr	r3, [r7, #12]
+ 1830 0a76 1B68     		ldr	r3, [r3]
+ 1831 0a78 1A4A     		ldr	r2, .L533+36
+ 1832 0a7a 9342     		cmp	r3, r2
+ 1833 0a7c 43D0     		beq	.L303
+ 1834              		.loc 1 198 5 discriminator 167
+ 1835 0a7e FB68     		ldr	r3, [r7, #12]
+ 1836 0a80 1B68     		ldr	r3, [r3]
+ 1837 0a82 194A     		ldr	r2, .L533+40
+ 1838 0a84 9342     		cmp	r3, r2
+ 1839 0a86 3BD0     		beq	.L304
+ 1840              		.loc 1 198 5 discriminator 169
+ 1841 0a88 FB68     		ldr	r3, [r7, #12]
+ 1842 0a8a 1B68     		ldr	r3, [r3]
+ 1843 0a8c 174A     		ldr	r2, .L533+44
+ 1844 0a8e 9342     		cmp	r3, r2
+ 1845 0a90 12D0     		beq	.L305
+ 1846              		.loc 1 198 5 discriminator 171
+ 1847 0a92 FB68     		ldr	r3, [r7, #12]
+ 1848 0a94 1B68     		ldr	r3, [r3]
+ 1849 0a96 164A     		ldr	r2, .L533+48
+ 1850 0a98 9342     		cmp	r3, r2
+ 1851 0a9a 0AD0     		beq	.L306
+ 1852              		.loc 1 198 5 discriminator 173
+ 1853 0a9c FB68     		ldr	r3, [r7, #12]
+ 1854 0a9e 1B68     		ldr	r3, [r3]
+ 1855 0aa0 144A     		ldr	r2, .L533+52
+ 1856 0aa2 9342     		cmp	r3, r2
+ 1857 0aa4 02D1     		bne	.L307
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 37
+
+
+ 1858              		.loc 1 198 5 discriminator 175
+ 1859 0aa6 4FF40023 		mov	r3, #524288
+ 1860 0aaa 3FE0     		b	.L319
+ 1861              	.L307:
+ 1862              		.loc 1 198 5 discriminator 176
+ 1863 0aac 4FF00073 		mov	r3, #33554432
+ 1864 0ab0 3CE0     		b	.L319
+ 1865              	.L306:
+ 1866              		.loc 1 198 5 discriminator 174
+ 1867 0ab2 4FF40023 		mov	r3, #524288
+ 1868 0ab6 39E0     		b	.L319
+ 1869              	.L305:
+ 1870              		.loc 1 198 5 discriminator 172
+ 1871 0ab8 4FF40023 		mov	r3, #524288
+ 1872 0abc 36E0     		b	.L319
+ 1873              	.L534:
+ 1874 0abe 00BF     		.align	2
+ 1875              	.L533:
+ 1876 0ac0 00640240 		.word	1073898496
+ 1877 0ac4 B8600240 		.word	1073897656
+ 1878 0ac8 10600240 		.word	1073897488
+ 1879 0acc 10640240 		.word	1073898512
+ 1880 0ad0 70600240 		.word	1073897584
+ 1881 0ad4 70640240 		.word	1073898608
+ 1882 0ad8 28600240 		.word	1073897512
+ 1883 0adc 28640240 		.word	1073898536
+ 1884 0ae0 88600240 		.word	1073897608
+ 1885 0ae4 88640240 		.word	1073898632
+ 1886 0ae8 40600240 		.word	1073897536
+ 1887 0aec 40640240 		.word	1073898560
+ 1888 0af0 A0600240 		.word	1073897632
+ 1889 0af4 A0640240 		.word	1073898656
+ 1890 0af8 58600240 		.word	1073897560
+ 1891 0afc 00600240 		.word	1073897472
+ 1892              	.L304:
+ 1893              		.loc 1 198 5 discriminator 170
+ 1894 0b00 4FF40023 		mov	r3, #524288
+ 1895 0b04 12E0     		b	.L319
+ 1896              	.L303:
+ 1897              		.loc 1 198 5 discriminator 168
+ 1898 0b06 4FF40073 		mov	r3, #512
+ 1899 0b0a 0FE0     		b	.L319
+ 1900              	.L302:
+ 1901              		.loc 1 198 5 discriminator 166
+ 1902 0b0c 4FF40073 		mov	r3, #512
+ 1903 0b10 0CE0     		b	.L319
+ 1904              	.L301:
+ 1905              		.loc 1 198 5 discriminator 164
+ 1906 0b12 4FF40073 		mov	r3, #512
+ 1907 0b16 09E0     		b	.L319
+ 1908              	.L300:
+ 1909              		.loc 1 198 5 discriminator 162
+ 1910 0b18 4FF40073 		mov	r3, #512
+ 1911 0b1c 06E0     		b	.L319
+ 1912              	.L299:
+ 1913              		.loc 1 198 5 discriminator 160
+ 1914 0b1e 0823     		movs	r3, #8
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 38
+
+
+ 1915 0b20 04E0     		b	.L319
+ 1916              	.L298:
+ 1917              		.loc 1 198 5 discriminator 158
+ 1918 0b22 0823     		movs	r3, #8
+ 1919 0b24 02E0     		b	.L319
+ 1920              	.L297:
+ 1921              		.loc 1 198 5 discriminator 156
+ 1922 0b26 0823     		movs	r3, #8
+ 1923 0b28 00E0     		b	.L319
+ 1924              	.L296:
+ 1925              		.loc 1 198 5 discriminator 154
+ 1926 0b2a 0823     		movs	r3, #8
+ 1927              	.L319:
+ 1928              		.loc 1 198 5 discriminator 200
+ 1929 0b2c 8A4A     		ldr	r2, .L535
+ 1930 0b2e 9360     		str	r3, [r2, #8]
+ 1931              	.L243:
+ 199:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     __HAL_DMA_CLEAR_FLAG (hdma, __HAL_DMA_GET_DME_FLAG_INDEX(hdma));
+ 1932              		.loc 1 199 5 is_stmt 1
+ 1933 0b30 FB68     		ldr	r3, [r7, #12]
+ 1934 0b32 1B68     		ldr	r3, [r3]
+ 1935 0b34 1A46     		mov	r2, r3
+ 1936 0b36 894B     		ldr	r3, .L535+4
+ 1937 0b38 9A42     		cmp	r2, r3
+ 1938 0b3a 60D9     		bls	.L320
+ 1939              		.loc 1 199 5 is_stmt 0 discriminator 1
+ 1940 0b3c FB68     		ldr	r3, [r7, #12]
+ 1941 0b3e 1B68     		ldr	r3, [r3]
+ 1942 0b40 874A     		ldr	r2, .L535+8
+ 1943 0b42 9342     		cmp	r3, r2
+ 1944 0b44 57D0     		beq	.L321
+ 1945              		.loc 1 199 5 discriminator 3
+ 1946 0b46 FB68     		ldr	r3, [r7, #12]
+ 1947 0b48 1B68     		ldr	r3, [r3]
+ 1948 0b4a 864A     		ldr	r2, .L535+12
+ 1949 0b4c 9342     		cmp	r3, r2
+ 1950 0b4e 50D0     		beq	.L322
+ 1951              		.loc 1 199 5 discriminator 5
+ 1952 0b50 FB68     		ldr	r3, [r7, #12]
+ 1953 0b52 1B68     		ldr	r3, [r3]
+ 1954 0b54 844A     		ldr	r2, .L535+16
+ 1955 0b56 9342     		cmp	r3, r2
+ 1956 0b58 49D0     		beq	.L323
+ 1957              		.loc 1 199 5 discriminator 7
+ 1958 0b5a FB68     		ldr	r3, [r7, #12]
+ 1959 0b5c 1B68     		ldr	r3, [r3]
+ 1960 0b5e 834A     		ldr	r2, .L535+20
+ 1961 0b60 9342     		cmp	r3, r2
+ 1962 0b62 42D0     		beq	.L324
+ 1963              		.loc 1 199 5 discriminator 9
+ 1964 0b64 FB68     		ldr	r3, [r7, #12]
+ 1965 0b66 1B68     		ldr	r3, [r3]
+ 1966 0b68 814A     		ldr	r2, .L535+24
+ 1967 0b6a 9342     		cmp	r3, r2
+ 1968 0b6c 3AD0     		beq	.L325
+ 1969              		.loc 1 199 5 discriminator 11
+ 1970 0b6e FB68     		ldr	r3, [r7, #12]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 39
+
+
+ 1971 0b70 1B68     		ldr	r3, [r3]
+ 1972 0b72 804A     		ldr	r2, .L535+28
+ 1973 0b74 9342     		cmp	r3, r2
+ 1974 0b76 32D0     		beq	.L326
+ 1975              		.loc 1 199 5 discriminator 13
+ 1976 0b78 FB68     		ldr	r3, [r7, #12]
+ 1977 0b7a 1B68     		ldr	r3, [r3]
+ 1978 0b7c 7E4A     		ldr	r2, .L535+32
+ 1979 0b7e 9342     		cmp	r3, r2
+ 1980 0b80 2AD0     		beq	.L327
+ 1981              		.loc 1 199 5 discriminator 15
+ 1982 0b82 FB68     		ldr	r3, [r7, #12]
+ 1983 0b84 1B68     		ldr	r3, [r3]
+ 1984 0b86 7D4A     		ldr	r2, .L535+36
+ 1985 0b88 9342     		cmp	r3, r2
+ 1986 0b8a 22D0     		beq	.L328
+ 1987              		.loc 1 199 5 discriminator 17
+ 1988 0b8c FB68     		ldr	r3, [r7, #12]
+ 1989 0b8e 1B68     		ldr	r3, [r3]
+ 1990 0b90 7B4A     		ldr	r2, .L535+40
+ 1991 0b92 9342     		cmp	r3, r2
+ 1992 0b94 1AD0     		beq	.L329
+ 1993              		.loc 1 199 5 discriminator 19
+ 1994 0b96 FB68     		ldr	r3, [r7, #12]
+ 1995 0b98 1B68     		ldr	r3, [r3]
+ 1996 0b9a 7A4A     		ldr	r2, .L535+44
+ 1997 0b9c 9342     		cmp	r3, r2
+ 1998 0b9e 12D0     		beq	.L330
+ 1999              		.loc 1 199 5 discriminator 21
+ 2000 0ba0 FB68     		ldr	r3, [r7, #12]
+ 2001 0ba2 1B68     		ldr	r3, [r3]
+ 2002 0ba4 784A     		ldr	r2, .L535+48
+ 2003 0ba6 9342     		cmp	r3, r2
+ 2004 0ba8 0AD0     		beq	.L331
+ 2005              		.loc 1 199 5 discriminator 23
+ 2006 0baa FB68     		ldr	r3, [r7, #12]
+ 2007 0bac 1B68     		ldr	r3, [r3]
+ 2008 0bae 774A     		ldr	r2, .L535+52
+ 2009 0bb0 9342     		cmp	r3, r2
+ 2010 0bb2 02D1     		bne	.L332
+ 2011              		.loc 1 199 5 discriminator 25
+ 2012 0bb4 4FF48023 		mov	r3, #262144
+ 2013 0bb8 1EE0     		b	.L344
+ 2014              	.L332:
+ 2015              		.loc 1 199 5 discriminator 26
+ 2016 0bba 4FF08073 		mov	r3, #16777216
+ 2017 0bbe 1BE0     		b	.L344
+ 2018              	.L331:
+ 2019              		.loc 1 199 5 discriminator 24
+ 2020 0bc0 4FF48023 		mov	r3, #262144
+ 2021 0bc4 18E0     		b	.L344
+ 2022              	.L330:
+ 2023              		.loc 1 199 5 discriminator 22
+ 2024 0bc6 4FF48023 		mov	r3, #262144
+ 2025 0bca 15E0     		b	.L344
+ 2026              	.L329:
+ 2027              		.loc 1 199 5 discriminator 20
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 40
+
+
+ 2028 0bcc 4FF48023 		mov	r3, #262144
+ 2029 0bd0 12E0     		b	.L344
+ 2030              	.L328:
+ 2031              		.loc 1 199 5 discriminator 18
+ 2032 0bd2 4FF48073 		mov	r3, #256
+ 2033 0bd6 0FE0     		b	.L344
+ 2034              	.L327:
+ 2035              		.loc 1 199 5 discriminator 16
+ 2036 0bd8 4FF48073 		mov	r3, #256
+ 2037 0bdc 0CE0     		b	.L344
+ 2038              	.L326:
+ 2039              		.loc 1 199 5 discriminator 14
+ 2040 0bde 4FF48073 		mov	r3, #256
+ 2041 0be2 09E0     		b	.L344
+ 2042              	.L325:
+ 2043              		.loc 1 199 5 discriminator 12
+ 2044 0be4 4FF48073 		mov	r3, #256
+ 2045 0be8 06E0     		b	.L344
+ 2046              	.L324:
+ 2047              		.loc 1 199 5 discriminator 10
+ 2048 0bea 0423     		movs	r3, #4
+ 2049 0bec 04E0     		b	.L344
+ 2050              	.L323:
+ 2051              		.loc 1 199 5 discriminator 8
+ 2052 0bee 0423     		movs	r3, #4
+ 2053 0bf0 02E0     		b	.L344
+ 2054              	.L322:
+ 2055              		.loc 1 199 5 discriminator 6
+ 2056 0bf2 0423     		movs	r3, #4
+ 2057 0bf4 00E0     		b	.L344
+ 2058              	.L321:
+ 2059              		.loc 1 199 5 discriminator 4
+ 2060 0bf6 0423     		movs	r3, #4
+ 2061              	.L344:
+ 2062              		.loc 1 199 5 discriminator 50
+ 2063 0bf8 654A     		ldr	r2, .L535+56
+ 2064 0bfa D360     		str	r3, [r2, #12]
+ 2065 0bfc 50E1     		b	.L345
+ 2066              	.L320:
+ 2067              		.loc 1 199 5 discriminator 2
+ 2068 0bfe FB68     		ldr	r3, [r7, #12]
+ 2069 0c00 1B68     		ldr	r3, [r3]
+ 2070 0c02 1A46     		mov	r2, r3
+ 2071 0c04 634B     		ldr	r3, .L535+60
+ 2072 0c06 9A42     		cmp	r2, r3
+ 2073 0c08 60D9     		bls	.L346
+ 2074              		.loc 1 199 5 discriminator 51
+ 2075 0c0a FB68     		ldr	r3, [r7, #12]
+ 2076 0c0c 1B68     		ldr	r3, [r3]
+ 2077 0c0e 544A     		ldr	r2, .L535+8
+ 2078 0c10 9342     		cmp	r3, r2
+ 2079 0c12 57D0     		beq	.L347
+ 2080              		.loc 1 199 5 discriminator 53
+ 2081 0c14 FB68     		ldr	r3, [r7, #12]
+ 2082 0c16 1B68     		ldr	r3, [r3]
+ 2083 0c18 524A     		ldr	r2, .L535+12
+ 2084 0c1a 9342     		cmp	r3, r2
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 41
+
+
+ 2085 0c1c 50D0     		beq	.L348
+ 2086              		.loc 1 199 5 discriminator 55
+ 2087 0c1e FB68     		ldr	r3, [r7, #12]
+ 2088 0c20 1B68     		ldr	r3, [r3]
+ 2089 0c22 514A     		ldr	r2, .L535+16
+ 2090 0c24 9342     		cmp	r3, r2
+ 2091 0c26 49D0     		beq	.L349
+ 2092              		.loc 1 199 5 discriminator 57
+ 2093 0c28 FB68     		ldr	r3, [r7, #12]
+ 2094 0c2a 1B68     		ldr	r3, [r3]
+ 2095 0c2c 4F4A     		ldr	r2, .L535+20
+ 2096 0c2e 9342     		cmp	r3, r2
+ 2097 0c30 42D0     		beq	.L350
+ 2098              		.loc 1 199 5 discriminator 59
+ 2099 0c32 FB68     		ldr	r3, [r7, #12]
+ 2100 0c34 1B68     		ldr	r3, [r3]
+ 2101 0c36 4E4A     		ldr	r2, .L535+24
+ 2102 0c38 9342     		cmp	r3, r2
+ 2103 0c3a 3AD0     		beq	.L351
+ 2104              		.loc 1 199 5 discriminator 61
+ 2105 0c3c FB68     		ldr	r3, [r7, #12]
+ 2106 0c3e 1B68     		ldr	r3, [r3]
+ 2107 0c40 4C4A     		ldr	r2, .L535+28
+ 2108 0c42 9342     		cmp	r3, r2
+ 2109 0c44 32D0     		beq	.L352
+ 2110              		.loc 1 199 5 discriminator 63
+ 2111 0c46 FB68     		ldr	r3, [r7, #12]
+ 2112 0c48 1B68     		ldr	r3, [r3]
+ 2113 0c4a 4B4A     		ldr	r2, .L535+32
+ 2114 0c4c 9342     		cmp	r3, r2
+ 2115 0c4e 2AD0     		beq	.L353
+ 2116              		.loc 1 199 5 discriminator 65
+ 2117 0c50 FB68     		ldr	r3, [r7, #12]
+ 2118 0c52 1B68     		ldr	r3, [r3]
+ 2119 0c54 494A     		ldr	r2, .L535+36
+ 2120 0c56 9342     		cmp	r3, r2
+ 2121 0c58 22D0     		beq	.L354
+ 2122              		.loc 1 199 5 discriminator 67
+ 2123 0c5a FB68     		ldr	r3, [r7, #12]
+ 2124 0c5c 1B68     		ldr	r3, [r3]
+ 2125 0c5e 484A     		ldr	r2, .L535+40
+ 2126 0c60 9342     		cmp	r3, r2
+ 2127 0c62 1AD0     		beq	.L355
+ 2128              		.loc 1 199 5 discriminator 69
+ 2129 0c64 FB68     		ldr	r3, [r7, #12]
+ 2130 0c66 1B68     		ldr	r3, [r3]
+ 2131 0c68 464A     		ldr	r2, .L535+44
+ 2132 0c6a 9342     		cmp	r3, r2
+ 2133 0c6c 12D0     		beq	.L356
+ 2134              		.loc 1 199 5 discriminator 71
+ 2135 0c6e FB68     		ldr	r3, [r7, #12]
+ 2136 0c70 1B68     		ldr	r3, [r3]
+ 2137 0c72 454A     		ldr	r2, .L535+48
+ 2138 0c74 9342     		cmp	r3, r2
+ 2139 0c76 0AD0     		beq	.L357
+ 2140              		.loc 1 199 5 discriminator 73
+ 2141 0c78 FB68     		ldr	r3, [r7, #12]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 42
+
+
+ 2142 0c7a 1B68     		ldr	r3, [r3]
+ 2143 0c7c 434A     		ldr	r2, .L535+52
+ 2144 0c7e 9342     		cmp	r3, r2
+ 2145 0c80 02D1     		bne	.L358
+ 2146              		.loc 1 199 5 discriminator 75
+ 2147 0c82 4FF48023 		mov	r3, #262144
+ 2148 0c86 1EE0     		b	.L370
+ 2149              	.L358:
+ 2150              		.loc 1 199 5 discriminator 76
+ 2151 0c88 4FF08073 		mov	r3, #16777216
+ 2152 0c8c 1BE0     		b	.L370
+ 2153              	.L357:
+ 2154              		.loc 1 199 5 discriminator 74
+ 2155 0c8e 4FF48023 		mov	r3, #262144
+ 2156 0c92 18E0     		b	.L370
+ 2157              	.L356:
+ 2158              		.loc 1 199 5 discriminator 72
+ 2159 0c94 4FF48023 		mov	r3, #262144
+ 2160 0c98 15E0     		b	.L370
+ 2161              	.L355:
+ 2162              		.loc 1 199 5 discriminator 70
+ 2163 0c9a 4FF48023 		mov	r3, #262144
+ 2164 0c9e 12E0     		b	.L370
+ 2165              	.L354:
+ 2166              		.loc 1 199 5 discriminator 68
+ 2167 0ca0 4FF48073 		mov	r3, #256
+ 2168 0ca4 0FE0     		b	.L370
+ 2169              	.L353:
+ 2170              		.loc 1 199 5 discriminator 66
+ 2171 0ca6 4FF48073 		mov	r3, #256
+ 2172 0caa 0CE0     		b	.L370
+ 2173              	.L352:
+ 2174              		.loc 1 199 5 discriminator 64
+ 2175 0cac 4FF48073 		mov	r3, #256
+ 2176 0cb0 09E0     		b	.L370
+ 2177              	.L351:
+ 2178              		.loc 1 199 5 discriminator 62
+ 2179 0cb2 4FF48073 		mov	r3, #256
+ 2180 0cb6 06E0     		b	.L370
+ 2181              	.L350:
+ 2182              		.loc 1 199 5 discriminator 60
+ 2183 0cb8 0423     		movs	r3, #4
+ 2184 0cba 04E0     		b	.L370
+ 2185              	.L349:
+ 2186              		.loc 1 199 5 discriminator 58
+ 2187 0cbc 0423     		movs	r3, #4
+ 2188 0cbe 02E0     		b	.L370
+ 2189              	.L348:
+ 2190              		.loc 1 199 5 discriminator 56
+ 2191 0cc0 0423     		movs	r3, #4
+ 2192 0cc2 00E0     		b	.L370
+ 2193              	.L347:
+ 2194              		.loc 1 199 5 discriminator 54
+ 2195 0cc4 0423     		movs	r3, #4
+ 2196              	.L370:
+ 2197              		.loc 1 199 5 discriminator 100
+ 2198 0cc6 324A     		ldr	r2, .L535+56
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 43
+
+
+ 2199 0cc8 9360     		str	r3, [r2, #8]
+ 2200 0cca E9E0     		b	.L345
+ 2201              	.L346:
+ 2202              		.loc 1 199 5 discriminator 52
+ 2203 0ccc FB68     		ldr	r3, [r7, #12]
+ 2204 0cce 1B68     		ldr	r3, [r3]
+ 2205 0cd0 1A46     		mov	r2, r3
+ 2206 0cd2 314B     		ldr	r3, .L535+64
+ 2207 0cd4 9A42     		cmp	r2, r3
+ 2208 0cd6 40F28380 		bls	.L372
+ 2209              		.loc 1 199 5 discriminator 102
+ 2210 0cda FB68     		ldr	r3, [r7, #12]
+ 2211 0cdc 1B68     		ldr	r3, [r3]
+ 2212 0cde 204A     		ldr	r2, .L535+8
+ 2213 0ce0 9342     		cmp	r3, r2
+ 2214 0ce2 79D0     		beq	.L373
+ 2215              		.loc 1 199 5 discriminator 104
+ 2216 0ce4 FB68     		ldr	r3, [r7, #12]
+ 2217 0ce6 1B68     		ldr	r3, [r3]
+ 2218 0ce8 1E4A     		ldr	r2, .L535+12
+ 2219 0cea 9342     		cmp	r3, r2
+ 2220 0cec 72D0     		beq	.L374
+ 2221              		.loc 1 199 5 discriminator 106
+ 2222 0cee FB68     		ldr	r3, [r7, #12]
+ 2223 0cf0 1B68     		ldr	r3, [r3]
+ 2224 0cf2 1D4A     		ldr	r2, .L535+16
+ 2225 0cf4 9342     		cmp	r3, r2
+ 2226 0cf6 6BD0     		beq	.L375
+ 2227              		.loc 1 199 5 discriminator 108
+ 2228 0cf8 FB68     		ldr	r3, [r7, #12]
+ 2229 0cfa 1B68     		ldr	r3, [r3]
+ 2230 0cfc 1B4A     		ldr	r2, .L535+20
+ 2231 0cfe 9342     		cmp	r3, r2
+ 2232 0d00 64D0     		beq	.L376
+ 2233              		.loc 1 199 5 discriminator 110
+ 2234 0d02 FB68     		ldr	r3, [r7, #12]
+ 2235 0d04 1B68     		ldr	r3, [r3]
+ 2236 0d06 1A4A     		ldr	r2, .L535+24
+ 2237 0d08 9342     		cmp	r3, r2
+ 2238 0d0a 5CD0     		beq	.L377
+ 2239              		.loc 1 199 5 discriminator 112
+ 2240 0d0c FB68     		ldr	r3, [r7, #12]
+ 2241 0d0e 1B68     		ldr	r3, [r3]
+ 2242 0d10 184A     		ldr	r2, .L535+28
+ 2243 0d12 9342     		cmp	r3, r2
+ 2244 0d14 54D0     		beq	.L378
+ 2245              		.loc 1 199 5 discriminator 114
+ 2246 0d16 FB68     		ldr	r3, [r7, #12]
+ 2247 0d18 1B68     		ldr	r3, [r3]
+ 2248 0d1a 174A     		ldr	r2, .L535+32
+ 2249 0d1c 9342     		cmp	r3, r2
+ 2250 0d1e 4CD0     		beq	.L379
+ 2251              		.loc 1 199 5 discriminator 116
+ 2252 0d20 FB68     		ldr	r3, [r7, #12]
+ 2253 0d22 1B68     		ldr	r3, [r3]
+ 2254 0d24 154A     		ldr	r2, .L535+36
+ 2255 0d26 9342     		cmp	r3, r2
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 44
+
+
+ 2256 0d28 44D0     		beq	.L380
+ 2257              		.loc 1 199 5 discriminator 118
+ 2258 0d2a FB68     		ldr	r3, [r7, #12]
+ 2259 0d2c 1B68     		ldr	r3, [r3]
+ 2260 0d2e 144A     		ldr	r2, .L535+40
+ 2261 0d30 9342     		cmp	r3, r2
+ 2262 0d32 3CD0     		beq	.L381
+ 2263              		.loc 1 199 5 discriminator 120
+ 2264 0d34 FB68     		ldr	r3, [r7, #12]
+ 2265 0d36 1B68     		ldr	r3, [r3]
+ 2266 0d38 124A     		ldr	r2, .L535+44
+ 2267 0d3a 9342     		cmp	r3, r2
+ 2268 0d3c 34D0     		beq	.L382
+ 2269              		.loc 1 199 5 discriminator 122
+ 2270 0d3e FB68     		ldr	r3, [r7, #12]
+ 2271 0d40 1B68     		ldr	r3, [r3]
+ 2272 0d42 114A     		ldr	r2, .L535+48
+ 2273 0d44 9342     		cmp	r3, r2
+ 2274 0d46 2CD0     		beq	.L383
+ 2275              		.loc 1 199 5 discriminator 124
+ 2276 0d48 FB68     		ldr	r3, [r7, #12]
+ 2277 0d4a 1B68     		ldr	r3, [r3]
+ 2278 0d4c 0F4A     		ldr	r2, .L535+52
+ 2279 0d4e 9342     		cmp	r3, r2
+ 2280 0d50 24D1     		bne	.L384
+ 2281              		.loc 1 199 5 discriminator 126
+ 2282 0d52 4FF48023 		mov	r3, #262144
+ 2283 0d56 40E0     		b	.L396
+ 2284              	.L536:
+ 2285              		.align	2
+ 2286              	.L535:
+ 2287 0d58 00600240 		.word	1073897472
+ 2288 0d5c 58640240 		.word	1073898584
+ 2289 0d60 10600240 		.word	1073897488
+ 2290 0d64 10640240 		.word	1073898512
+ 2291 0d68 70600240 		.word	1073897584
+ 2292 0d6c 70640240 		.word	1073898608
+ 2293 0d70 28600240 		.word	1073897512
+ 2294 0d74 28640240 		.word	1073898536
+ 2295 0d78 88600240 		.word	1073897608
+ 2296 0d7c 88640240 		.word	1073898632
+ 2297 0d80 40600240 		.word	1073897536
+ 2298 0d84 40640240 		.word	1073898560
+ 2299 0d88 A0600240 		.word	1073897632
+ 2300 0d8c A0640240 		.word	1073898656
+ 2301 0d90 00640240 		.word	1073898496
+ 2302 0d94 B8600240 		.word	1073897656
+ 2303 0d98 58600240 		.word	1073897560
+ 2304              	.L384:
+ 2305              		.loc 1 199 5 discriminator 127
+ 2306 0d9c 4FF08073 		mov	r3, #16777216
+ 2307 0da0 1BE0     		b	.L396
+ 2308              	.L383:
+ 2309              		.loc 1 199 5 discriminator 125
+ 2310 0da2 4FF48023 		mov	r3, #262144
+ 2311 0da6 18E0     		b	.L396
+ 2312              	.L382:
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 45
+
+
+ 2313              		.loc 1 199 5 discriminator 123
+ 2314 0da8 4FF48023 		mov	r3, #262144
+ 2315 0dac 15E0     		b	.L396
+ 2316              	.L381:
+ 2317              		.loc 1 199 5 discriminator 121
+ 2318 0dae 4FF48023 		mov	r3, #262144
+ 2319 0db2 12E0     		b	.L396
+ 2320              	.L380:
+ 2321              		.loc 1 199 5 discriminator 119
+ 2322 0db4 4FF48073 		mov	r3, #256
+ 2323 0db8 0FE0     		b	.L396
+ 2324              	.L379:
+ 2325              		.loc 1 199 5 discriminator 117
+ 2326 0dba 4FF48073 		mov	r3, #256
+ 2327 0dbe 0CE0     		b	.L396
+ 2328              	.L378:
+ 2329              		.loc 1 199 5 discriminator 115
+ 2330 0dc0 4FF48073 		mov	r3, #256
+ 2331 0dc4 09E0     		b	.L396
+ 2332              	.L377:
+ 2333              		.loc 1 199 5 discriminator 113
+ 2334 0dc6 4FF48073 		mov	r3, #256
+ 2335 0dca 06E0     		b	.L396
+ 2336              	.L376:
+ 2337              		.loc 1 199 5 discriminator 111
+ 2338 0dcc 0423     		movs	r3, #4
+ 2339 0dce 04E0     		b	.L396
+ 2340              	.L375:
+ 2341              		.loc 1 199 5 discriminator 109
+ 2342 0dd0 0423     		movs	r3, #4
+ 2343 0dd2 02E0     		b	.L396
+ 2344              	.L374:
+ 2345              		.loc 1 199 5 discriminator 107
+ 2346 0dd4 0423     		movs	r3, #4
+ 2347 0dd6 00E0     		b	.L396
+ 2348              	.L373:
+ 2349              		.loc 1 199 5 discriminator 105
+ 2350 0dd8 0423     		movs	r3, #4
+ 2351              	.L396:
+ 2352              		.loc 1 199 5 discriminator 151
+ 2353 0dda 8B4A     		ldr	r2, .L537
+ 2354 0ddc D360     		str	r3, [r2, #12]
+ 2355 0dde 5FE0     		b	.L345
+ 2356              	.L372:
+ 2357              		.loc 1 199 5 discriminator 103
+ 2358 0de0 FB68     		ldr	r3, [r7, #12]
+ 2359 0de2 1B68     		ldr	r3, [r3]
+ 2360 0de4 894A     		ldr	r2, .L537+4
+ 2361 0de6 9342     		cmp	r3, r2
+ 2362 0de8 57D0     		beq	.L398
+ 2363              		.loc 1 199 5 discriminator 153
+ 2364 0dea FB68     		ldr	r3, [r7, #12]
+ 2365 0dec 1B68     		ldr	r3, [r3]
+ 2366 0dee 884A     		ldr	r2, .L537+8
+ 2367 0df0 9342     		cmp	r3, r2
+ 2368 0df2 50D0     		beq	.L399
+ 2369              		.loc 1 199 5 discriminator 155
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 46
+
+
+ 2370 0df4 FB68     		ldr	r3, [r7, #12]
+ 2371 0df6 1B68     		ldr	r3, [r3]
+ 2372 0df8 864A     		ldr	r2, .L537+12
+ 2373 0dfa 9342     		cmp	r3, r2
+ 2374 0dfc 49D0     		beq	.L400
+ 2375              		.loc 1 199 5 discriminator 157
+ 2376 0dfe FB68     		ldr	r3, [r7, #12]
+ 2377 0e00 1B68     		ldr	r3, [r3]
+ 2378 0e02 854A     		ldr	r2, .L537+16
+ 2379 0e04 9342     		cmp	r3, r2
+ 2380 0e06 42D0     		beq	.L401
+ 2381              		.loc 1 199 5 discriminator 159
+ 2382 0e08 FB68     		ldr	r3, [r7, #12]
+ 2383 0e0a 1B68     		ldr	r3, [r3]
+ 2384 0e0c 834A     		ldr	r2, .L537+20
+ 2385 0e0e 9342     		cmp	r3, r2
+ 2386 0e10 3AD0     		beq	.L402
+ 2387              		.loc 1 199 5 discriminator 161
+ 2388 0e12 FB68     		ldr	r3, [r7, #12]
+ 2389 0e14 1B68     		ldr	r3, [r3]
+ 2390 0e16 824A     		ldr	r2, .L537+24
+ 2391 0e18 9342     		cmp	r3, r2
+ 2392 0e1a 32D0     		beq	.L403
+ 2393              		.loc 1 199 5 discriminator 163
+ 2394 0e1c FB68     		ldr	r3, [r7, #12]
+ 2395 0e1e 1B68     		ldr	r3, [r3]
+ 2396 0e20 804A     		ldr	r2, .L537+28
+ 2397 0e22 9342     		cmp	r3, r2
+ 2398 0e24 2AD0     		beq	.L404
+ 2399              		.loc 1 199 5 discriminator 165
+ 2400 0e26 FB68     		ldr	r3, [r7, #12]
+ 2401 0e28 1B68     		ldr	r3, [r3]
+ 2402 0e2a 7F4A     		ldr	r2, .L537+32
+ 2403 0e2c 9342     		cmp	r3, r2
+ 2404 0e2e 22D0     		beq	.L405
+ 2405              		.loc 1 199 5 discriminator 167
+ 2406 0e30 FB68     		ldr	r3, [r7, #12]
+ 2407 0e32 1B68     		ldr	r3, [r3]
+ 2408 0e34 7D4A     		ldr	r2, .L537+36
+ 2409 0e36 9342     		cmp	r3, r2
+ 2410 0e38 1AD0     		beq	.L406
+ 2411              		.loc 1 199 5 discriminator 169
+ 2412 0e3a FB68     		ldr	r3, [r7, #12]
+ 2413 0e3c 1B68     		ldr	r3, [r3]
+ 2414 0e3e 7C4A     		ldr	r2, .L537+40
+ 2415 0e40 9342     		cmp	r3, r2
+ 2416 0e42 12D0     		beq	.L407
+ 2417              		.loc 1 199 5 discriminator 171
+ 2418 0e44 FB68     		ldr	r3, [r7, #12]
+ 2419 0e46 1B68     		ldr	r3, [r3]
+ 2420 0e48 7A4A     		ldr	r2, .L537+44
+ 2421 0e4a 9342     		cmp	r3, r2
+ 2422 0e4c 0AD0     		beq	.L408
+ 2423              		.loc 1 199 5 discriminator 173
+ 2424 0e4e FB68     		ldr	r3, [r7, #12]
+ 2425 0e50 1B68     		ldr	r3, [r3]
+ 2426 0e52 794A     		ldr	r2, .L537+48
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 47
+
+
+ 2427 0e54 9342     		cmp	r3, r2
+ 2428 0e56 02D1     		bne	.L409
+ 2429              		.loc 1 199 5 discriminator 175
+ 2430 0e58 4FF48023 		mov	r3, #262144
+ 2431 0e5c 1EE0     		b	.L421
+ 2432              	.L409:
+ 2433              		.loc 1 199 5 discriminator 176
+ 2434 0e5e 4FF08073 		mov	r3, #16777216
+ 2435 0e62 1BE0     		b	.L421
+ 2436              	.L408:
+ 2437              		.loc 1 199 5 discriminator 174
+ 2438 0e64 4FF48023 		mov	r3, #262144
+ 2439 0e68 18E0     		b	.L421
+ 2440              	.L407:
+ 2441              		.loc 1 199 5 discriminator 172
+ 2442 0e6a 4FF48023 		mov	r3, #262144
+ 2443 0e6e 15E0     		b	.L421
+ 2444              	.L406:
+ 2445              		.loc 1 199 5 discriminator 170
+ 2446 0e70 4FF48023 		mov	r3, #262144
+ 2447 0e74 12E0     		b	.L421
+ 2448              	.L405:
+ 2449              		.loc 1 199 5 discriminator 168
+ 2450 0e76 4FF48073 		mov	r3, #256
+ 2451 0e7a 0FE0     		b	.L421
+ 2452              	.L404:
+ 2453              		.loc 1 199 5 discriminator 166
+ 2454 0e7c 4FF48073 		mov	r3, #256
+ 2455 0e80 0CE0     		b	.L421
+ 2456              	.L403:
+ 2457              		.loc 1 199 5 discriminator 164
+ 2458 0e82 4FF48073 		mov	r3, #256
+ 2459 0e86 09E0     		b	.L421
+ 2460              	.L402:
+ 2461              		.loc 1 199 5 discriminator 162
+ 2462 0e88 4FF48073 		mov	r3, #256
+ 2463 0e8c 06E0     		b	.L421
+ 2464              	.L401:
+ 2465              		.loc 1 199 5 discriminator 160
+ 2466 0e8e 0423     		movs	r3, #4
+ 2467 0e90 04E0     		b	.L421
+ 2468              	.L400:
+ 2469              		.loc 1 199 5 discriminator 158
+ 2470 0e92 0423     		movs	r3, #4
+ 2471 0e94 02E0     		b	.L421
+ 2472              	.L399:
+ 2473              		.loc 1 199 5 discriminator 156
+ 2474 0e96 0423     		movs	r3, #4
+ 2475 0e98 00E0     		b	.L421
+ 2476              	.L398:
+ 2477              		.loc 1 199 5 discriminator 154
+ 2478 0e9a 0423     		movs	r3, #4
+ 2479              	.L421:
+ 2480              		.loc 1 199 5 discriminator 200
+ 2481 0e9c 5A4A     		ldr	r2, .L537
+ 2482 0e9e 9360     		str	r3, [r2, #8]
+ 2483              	.L345:
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 48
+
+
+ 200:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     __HAL_DMA_CLEAR_FLAG (hdma, __HAL_DMA_GET_FE_FLAG_INDEX(hdma));
+ 2484              		.loc 1 200 5 is_stmt 1
+ 2485 0ea0 FB68     		ldr	r3, [r7, #12]
+ 2486 0ea2 1B68     		ldr	r3, [r3]
+ 2487 0ea4 1A46     		mov	r2, r3
+ 2488 0ea6 654B     		ldr	r3, .L537+52
+ 2489 0ea8 9A42     		cmp	r2, r3
+ 2490 0eaa 5CD9     		bls	.L422
+ 2491              		.loc 1 200 5 is_stmt 0 discriminator 1
+ 2492 0eac FB68     		ldr	r3, [r7, #12]
+ 2493 0eae 1B68     		ldr	r3, [r3]
+ 2494 0eb0 564A     		ldr	r2, .L537+4
+ 2495 0eb2 9342     		cmp	r3, r2
+ 2496 0eb4 53D0     		beq	.L423
+ 2497              		.loc 1 200 5 discriminator 3
+ 2498 0eb6 FB68     		ldr	r3, [r7, #12]
+ 2499 0eb8 1B68     		ldr	r3, [r3]
+ 2500 0eba 554A     		ldr	r2, .L537+8
+ 2501 0ebc 9342     		cmp	r3, r2
+ 2502 0ebe 4CD0     		beq	.L424
+ 2503              		.loc 1 200 5 discriminator 5
+ 2504 0ec0 FB68     		ldr	r3, [r7, #12]
+ 2505 0ec2 1B68     		ldr	r3, [r3]
+ 2506 0ec4 534A     		ldr	r2, .L537+12
+ 2507 0ec6 9342     		cmp	r3, r2
+ 2508 0ec8 45D0     		beq	.L425
+ 2509              		.loc 1 200 5 discriminator 7
+ 2510 0eca FB68     		ldr	r3, [r7, #12]
+ 2511 0ecc 1B68     		ldr	r3, [r3]
+ 2512 0ece 524A     		ldr	r2, .L537+16
+ 2513 0ed0 9342     		cmp	r3, r2
+ 2514 0ed2 3ED0     		beq	.L426
+ 2515              		.loc 1 200 5 discriminator 9
+ 2516 0ed4 FB68     		ldr	r3, [r7, #12]
+ 2517 0ed6 1B68     		ldr	r3, [r3]
+ 2518 0ed8 504A     		ldr	r2, .L537+20
+ 2519 0eda 9342     		cmp	r3, r2
+ 2520 0edc 37D0     		beq	.L427
+ 2521              		.loc 1 200 5 discriminator 11
+ 2522 0ede FB68     		ldr	r3, [r7, #12]
+ 2523 0ee0 1B68     		ldr	r3, [r3]
+ 2524 0ee2 4F4A     		ldr	r2, .L537+24
+ 2525 0ee4 9342     		cmp	r3, r2
+ 2526 0ee6 30D0     		beq	.L428
+ 2527              		.loc 1 200 5 discriminator 13
+ 2528 0ee8 FB68     		ldr	r3, [r7, #12]
+ 2529 0eea 1B68     		ldr	r3, [r3]
+ 2530 0eec 4D4A     		ldr	r2, .L537+28
+ 2531 0eee 9342     		cmp	r3, r2
+ 2532 0ef0 29D0     		beq	.L429
+ 2533              		.loc 1 200 5 discriminator 15
+ 2534 0ef2 FB68     		ldr	r3, [r7, #12]
+ 2535 0ef4 1B68     		ldr	r3, [r3]
+ 2536 0ef6 4C4A     		ldr	r2, .L537+32
+ 2537 0ef8 9342     		cmp	r3, r2
+ 2538 0efa 22D0     		beq	.L430
+ 2539              		.loc 1 200 5 discriminator 17
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 49
+
+
+ 2540 0efc FB68     		ldr	r3, [r7, #12]
+ 2541 0efe 1B68     		ldr	r3, [r3]
+ 2542 0f00 4A4A     		ldr	r2, .L537+36
+ 2543 0f02 9342     		cmp	r3, r2
+ 2544 0f04 1AD0     		beq	.L431
+ 2545              		.loc 1 200 5 discriminator 19
+ 2546 0f06 FB68     		ldr	r3, [r7, #12]
+ 2547 0f08 1B68     		ldr	r3, [r3]
+ 2548 0f0a 494A     		ldr	r2, .L537+40
+ 2549 0f0c 9342     		cmp	r3, r2
+ 2550 0f0e 12D0     		beq	.L432
+ 2551              		.loc 1 200 5 discriminator 21
+ 2552 0f10 FB68     		ldr	r3, [r7, #12]
+ 2553 0f12 1B68     		ldr	r3, [r3]
+ 2554 0f14 474A     		ldr	r2, .L537+44
+ 2555 0f16 9342     		cmp	r3, r2
+ 2556 0f18 0AD0     		beq	.L433
+ 2557              		.loc 1 200 5 discriminator 23
+ 2558 0f1a FB68     		ldr	r3, [r7, #12]
+ 2559 0f1c 1B68     		ldr	r3, [r3]
+ 2560 0f1e 464A     		ldr	r2, .L537+48
+ 2561 0f20 9342     		cmp	r3, r2
+ 2562 0f22 02D1     		bne	.L434
+ 2563              		.loc 1 200 5 discriminator 25
+ 2564 0f24 4FF48033 		mov	r3, #65536
+ 2565 0f28 1AE0     		b	.L446
+ 2566              	.L434:
+ 2567              		.loc 1 200 5 discriminator 26
+ 2568 0f2a 4FF48003 		mov	r3, #4194304
+ 2569 0f2e 17E0     		b	.L446
+ 2570              	.L433:
+ 2571              		.loc 1 200 5 discriminator 24
+ 2572 0f30 4FF48033 		mov	r3, #65536
+ 2573 0f34 14E0     		b	.L446
+ 2574              	.L432:
+ 2575              		.loc 1 200 5 discriminator 22
+ 2576 0f36 4FF48033 		mov	r3, #65536
+ 2577 0f3a 11E0     		b	.L446
+ 2578              	.L431:
+ 2579              		.loc 1 200 5 discriminator 20
+ 2580 0f3c 4FF48033 		mov	r3, #65536
+ 2581 0f40 0EE0     		b	.L446
+ 2582              	.L430:
+ 2583              		.loc 1 200 5 discriminator 18
+ 2584 0f42 4023     		movs	r3, #64
+ 2585 0f44 0CE0     		b	.L446
+ 2586              	.L429:
+ 2587              		.loc 1 200 5 discriminator 16
+ 2588 0f46 4023     		movs	r3, #64
+ 2589 0f48 0AE0     		b	.L446
+ 2590              	.L428:
+ 2591              		.loc 1 200 5 discriminator 14
+ 2592 0f4a 4023     		movs	r3, #64
+ 2593 0f4c 08E0     		b	.L446
+ 2594              	.L427:
+ 2595              		.loc 1 200 5 discriminator 12
+ 2596 0f4e 4023     		movs	r3, #64
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 50
+
+
+ 2597 0f50 06E0     		b	.L446
+ 2598              	.L426:
+ 2599              		.loc 1 200 5 discriminator 10
+ 2600 0f52 0123     		movs	r3, #1
+ 2601 0f54 04E0     		b	.L446
+ 2602              	.L425:
+ 2603              		.loc 1 200 5 discriminator 8
+ 2604 0f56 0123     		movs	r3, #1
+ 2605 0f58 02E0     		b	.L446
+ 2606              	.L424:
+ 2607              		.loc 1 200 5 discriminator 6
+ 2608 0f5a 0123     		movs	r3, #1
+ 2609 0f5c 00E0     		b	.L446
+ 2610              	.L423:
+ 2611              		.loc 1 200 5 discriminator 4
+ 2612 0f5e 0123     		movs	r3, #1
+ 2613              	.L446:
+ 2614              		.loc 1 200 5 discriminator 50
+ 2615 0f60 374A     		ldr	r2, .L537+56
+ 2616 0f62 D360     		str	r3, [r2, #12]
+ 2617 0f64 41E1     		b	.L447
+ 2618              	.L422:
+ 2619              		.loc 1 200 5 discriminator 2
+ 2620 0f66 FB68     		ldr	r3, [r7, #12]
+ 2621 0f68 1B68     		ldr	r3, [r3]
+ 2622 0f6a 1A46     		mov	r2, r3
+ 2623 0f6c 354B     		ldr	r3, .L537+60
+ 2624 0f6e 9A42     		cmp	r2, r3
+ 2625 0f70 7CD9     		bls	.L448
+ 2626              		.loc 1 200 5 discriminator 51
+ 2627 0f72 FB68     		ldr	r3, [r7, #12]
+ 2628 0f74 1B68     		ldr	r3, [r3]
+ 2629 0f76 254A     		ldr	r2, .L537+4
+ 2630 0f78 9342     		cmp	r3, r2
+ 2631 0f7a 73D0     		beq	.L449
+ 2632              		.loc 1 200 5 discriminator 53
+ 2633 0f7c FB68     		ldr	r3, [r7, #12]
+ 2634 0f7e 1B68     		ldr	r3, [r3]
+ 2635 0f80 234A     		ldr	r2, .L537+8
+ 2636 0f82 9342     		cmp	r3, r2
+ 2637 0f84 6CD0     		beq	.L450
+ 2638              		.loc 1 200 5 discriminator 55
+ 2639 0f86 FB68     		ldr	r3, [r7, #12]
+ 2640 0f88 1B68     		ldr	r3, [r3]
+ 2641 0f8a 224A     		ldr	r2, .L537+12
+ 2642 0f8c 9342     		cmp	r3, r2
+ 2643 0f8e 65D0     		beq	.L451
+ 2644              		.loc 1 200 5 discriminator 57
+ 2645 0f90 FB68     		ldr	r3, [r7, #12]
+ 2646 0f92 1B68     		ldr	r3, [r3]
+ 2647 0f94 204A     		ldr	r2, .L537+16
+ 2648 0f96 9342     		cmp	r3, r2
+ 2649 0f98 5ED0     		beq	.L452
+ 2650              		.loc 1 200 5 discriminator 59
+ 2651 0f9a FB68     		ldr	r3, [r7, #12]
+ 2652 0f9c 1B68     		ldr	r3, [r3]
+ 2653 0f9e 1F4A     		ldr	r2, .L537+20
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 51
+
+
+ 2654 0fa0 9342     		cmp	r3, r2
+ 2655 0fa2 57D0     		beq	.L453
+ 2656              		.loc 1 200 5 discriminator 61
+ 2657 0fa4 FB68     		ldr	r3, [r7, #12]
+ 2658 0fa6 1B68     		ldr	r3, [r3]
+ 2659 0fa8 1D4A     		ldr	r2, .L537+24
+ 2660 0faa 9342     		cmp	r3, r2
+ 2661 0fac 50D0     		beq	.L454
+ 2662              		.loc 1 200 5 discriminator 63
+ 2663 0fae FB68     		ldr	r3, [r7, #12]
+ 2664 0fb0 1B68     		ldr	r3, [r3]
+ 2665 0fb2 1C4A     		ldr	r2, .L537+28
+ 2666 0fb4 9342     		cmp	r3, r2
+ 2667 0fb6 49D0     		beq	.L455
+ 2668              		.loc 1 200 5 discriminator 65
+ 2669 0fb8 FB68     		ldr	r3, [r7, #12]
+ 2670 0fba 1B68     		ldr	r3, [r3]
+ 2671 0fbc 1A4A     		ldr	r2, .L537+32
+ 2672 0fbe 9342     		cmp	r3, r2
+ 2673 0fc0 42D0     		beq	.L456
+ 2674              		.loc 1 200 5 discriminator 67
+ 2675 0fc2 FB68     		ldr	r3, [r7, #12]
+ 2676 0fc4 1B68     		ldr	r3, [r3]
+ 2677 0fc6 194A     		ldr	r2, .L537+36
+ 2678 0fc8 9342     		cmp	r3, r2
+ 2679 0fca 1AD0     		beq	.L457
+ 2680              		.loc 1 200 5 discriminator 69
+ 2681 0fcc FB68     		ldr	r3, [r7, #12]
+ 2682 0fce 1B68     		ldr	r3, [r3]
+ 2683 0fd0 174A     		ldr	r2, .L537+40
+ 2684 0fd2 9342     		cmp	r3, r2
+ 2685 0fd4 12D0     		beq	.L458
+ 2686              		.loc 1 200 5 discriminator 71
+ 2687 0fd6 FB68     		ldr	r3, [r7, #12]
+ 2688 0fd8 1B68     		ldr	r3, [r3]
+ 2689 0fda 164A     		ldr	r2, .L537+44
+ 2690 0fdc 9342     		cmp	r3, r2
+ 2691 0fde 0AD0     		beq	.L459
+ 2692              		.loc 1 200 5 discriminator 73
+ 2693 0fe0 FB68     		ldr	r3, [r7, #12]
+ 2694 0fe2 1B68     		ldr	r3, [r3]
+ 2695 0fe4 144A     		ldr	r2, .L537+48
+ 2696 0fe6 9342     		cmp	r3, r2
+ 2697 0fe8 02D1     		bne	.L460
+ 2698              		.loc 1 200 5 discriminator 75
+ 2699 0fea 4FF48033 		mov	r3, #65536
+ 2700 0fee 3AE0     		b	.L472
+ 2701              	.L460:
+ 2702              		.loc 1 200 5 discriminator 76
+ 2703 0ff0 4FF48003 		mov	r3, #4194304
+ 2704 0ff4 37E0     		b	.L472
+ 2705              	.L459:
+ 2706              		.loc 1 200 5 discriminator 74
+ 2707 0ff6 4FF48033 		mov	r3, #65536
+ 2708 0ffa 34E0     		b	.L472
+ 2709              	.L458:
+ 2710              		.loc 1 200 5 discriminator 72
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 52
+
+
+ 2711 0ffc 4FF48033 		mov	r3, #65536
+ 2712 1000 31E0     		b	.L472
+ 2713              	.L457:
+ 2714              		.loc 1 200 5 discriminator 70
+ 2715 1002 4FF48033 		mov	r3, #65536
+ 2716 1006 2EE0     		b	.L472
+ 2717              	.L538:
+ 2718              		.align	2
+ 2719              	.L537:
+ 2720 1008 00600240 		.word	1073897472
+ 2721 100c 10600240 		.word	1073897488
+ 2722 1010 10640240 		.word	1073898512
+ 2723 1014 70600240 		.word	1073897584
+ 2724 1018 70640240 		.word	1073898608
+ 2725 101c 28600240 		.word	1073897512
+ 2726 1020 28640240 		.word	1073898536
+ 2727 1024 88600240 		.word	1073897608
+ 2728 1028 88640240 		.word	1073898632
+ 2729 102c 40600240 		.word	1073897536
+ 2730 1030 40640240 		.word	1073898560
+ 2731 1034 A0600240 		.word	1073897632
+ 2732 1038 A0640240 		.word	1073898656
+ 2733 103c 58640240 		.word	1073898584
+ 2734 1040 00640240 		.word	1073898496
+ 2735 1044 B8600240 		.word	1073897656
+ 2736              	.L456:
+ 2737              		.loc 1 200 5 discriminator 68
+ 2738 1048 4023     		movs	r3, #64
+ 2739 104a 0CE0     		b	.L472
+ 2740              	.L455:
+ 2741              		.loc 1 200 5 discriminator 66
+ 2742 104c 4023     		movs	r3, #64
+ 2743 104e 0AE0     		b	.L472
+ 2744              	.L454:
+ 2745              		.loc 1 200 5 discriminator 64
+ 2746 1050 4023     		movs	r3, #64
+ 2747 1052 08E0     		b	.L472
+ 2748              	.L453:
+ 2749              		.loc 1 200 5 discriminator 62
+ 2750 1054 4023     		movs	r3, #64
+ 2751 1056 06E0     		b	.L472
+ 2752              	.L452:
+ 2753              		.loc 1 200 5 discriminator 60
+ 2754 1058 0123     		movs	r3, #1
+ 2755 105a 04E0     		b	.L472
+ 2756              	.L451:
+ 2757              		.loc 1 200 5 discriminator 58
+ 2758 105c 0123     		movs	r3, #1
+ 2759 105e 02E0     		b	.L472
+ 2760              	.L450:
+ 2761              		.loc 1 200 5 discriminator 56
+ 2762 1060 0123     		movs	r3, #1
+ 2763 1062 00E0     		b	.L472
+ 2764              	.L449:
+ 2765              		.loc 1 200 5 discriminator 54
+ 2766 1064 0123     		movs	r3, #1
+ 2767              	.L472:
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 53
+
+
+ 2768              		.loc 1 200 5 discriminator 100
+ 2769 1066 7B4A     		ldr	r2, .L539
+ 2770 1068 9360     		str	r3, [r2, #8]
+ 2771 106a BEE0     		b	.L447
+ 2772              	.L448:
+ 2773              		.loc 1 200 5 discriminator 52
+ 2774 106c FB68     		ldr	r3, [r7, #12]
+ 2775 106e 1B68     		ldr	r3, [r3]
+ 2776 1070 1A46     		mov	r2, r3
+ 2777 1072 794B     		ldr	r3, .L539+4
+ 2778 1074 9A42     		cmp	r2, r3
+ 2779 1076 5CD9     		bls	.L474
+ 2780              		.loc 1 200 5 discriminator 102
+ 2781 1078 FB68     		ldr	r3, [r7, #12]
+ 2782 107a 1B68     		ldr	r3, [r3]
+ 2783 107c 774A     		ldr	r2, .L539+8
+ 2784 107e 9342     		cmp	r3, r2
+ 2785 1080 53D0     		beq	.L475
+ 2786              		.loc 1 200 5 discriminator 104
+ 2787 1082 FB68     		ldr	r3, [r7, #12]
+ 2788 1084 1B68     		ldr	r3, [r3]
+ 2789 1086 764A     		ldr	r2, .L539+12
+ 2790 1088 9342     		cmp	r3, r2
+ 2791 108a 4CD0     		beq	.L476
+ 2792              		.loc 1 200 5 discriminator 106
+ 2793 108c FB68     		ldr	r3, [r7, #12]
+ 2794 108e 1B68     		ldr	r3, [r3]
+ 2795 1090 744A     		ldr	r2, .L539+16
+ 2796 1092 9342     		cmp	r3, r2
+ 2797 1094 45D0     		beq	.L477
+ 2798              		.loc 1 200 5 discriminator 108
+ 2799 1096 FB68     		ldr	r3, [r7, #12]
+ 2800 1098 1B68     		ldr	r3, [r3]
+ 2801 109a 734A     		ldr	r2, .L539+20
+ 2802 109c 9342     		cmp	r3, r2
+ 2803 109e 3ED0     		beq	.L478
+ 2804              		.loc 1 200 5 discriminator 110
+ 2805 10a0 FB68     		ldr	r3, [r7, #12]
+ 2806 10a2 1B68     		ldr	r3, [r3]
+ 2807 10a4 714A     		ldr	r2, .L539+24
+ 2808 10a6 9342     		cmp	r3, r2
+ 2809 10a8 37D0     		beq	.L479
+ 2810              		.loc 1 200 5 discriminator 112
+ 2811 10aa FB68     		ldr	r3, [r7, #12]
+ 2812 10ac 1B68     		ldr	r3, [r3]
+ 2813 10ae 704A     		ldr	r2, .L539+28
+ 2814 10b0 9342     		cmp	r3, r2
+ 2815 10b2 30D0     		beq	.L480
+ 2816              		.loc 1 200 5 discriminator 114
+ 2817 10b4 FB68     		ldr	r3, [r7, #12]
+ 2818 10b6 1B68     		ldr	r3, [r3]
+ 2819 10b8 6E4A     		ldr	r2, .L539+32
+ 2820 10ba 9342     		cmp	r3, r2
+ 2821 10bc 29D0     		beq	.L481
+ 2822              		.loc 1 200 5 discriminator 116
+ 2823 10be FB68     		ldr	r3, [r7, #12]
+ 2824 10c0 1B68     		ldr	r3, [r3]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 54
+
+
+ 2825 10c2 6D4A     		ldr	r2, .L539+36
+ 2826 10c4 9342     		cmp	r3, r2
+ 2827 10c6 22D0     		beq	.L482
+ 2828              		.loc 1 200 5 discriminator 118
+ 2829 10c8 FB68     		ldr	r3, [r7, #12]
+ 2830 10ca 1B68     		ldr	r3, [r3]
+ 2831 10cc 6B4A     		ldr	r2, .L539+40
+ 2832 10ce 9342     		cmp	r3, r2
+ 2833 10d0 1AD0     		beq	.L483
+ 2834              		.loc 1 200 5 discriminator 120
+ 2835 10d2 FB68     		ldr	r3, [r7, #12]
+ 2836 10d4 1B68     		ldr	r3, [r3]
+ 2837 10d6 6A4A     		ldr	r2, .L539+44
+ 2838 10d8 9342     		cmp	r3, r2
+ 2839 10da 12D0     		beq	.L484
+ 2840              		.loc 1 200 5 discriminator 122
+ 2841 10dc FB68     		ldr	r3, [r7, #12]
+ 2842 10de 1B68     		ldr	r3, [r3]
+ 2843 10e0 684A     		ldr	r2, .L539+48
+ 2844 10e2 9342     		cmp	r3, r2
+ 2845 10e4 0AD0     		beq	.L485
+ 2846              		.loc 1 200 5 discriminator 124
+ 2847 10e6 FB68     		ldr	r3, [r7, #12]
+ 2848 10e8 1B68     		ldr	r3, [r3]
+ 2849 10ea 674A     		ldr	r2, .L539+52
+ 2850 10ec 9342     		cmp	r3, r2
+ 2851 10ee 02D1     		bne	.L486
+ 2852              		.loc 1 200 5 discriminator 126
+ 2853 10f0 4FF48033 		mov	r3, #65536
+ 2854 10f4 1AE0     		b	.L498
+ 2855              	.L486:
+ 2856              		.loc 1 200 5 discriminator 127
+ 2857 10f6 4FF48003 		mov	r3, #4194304
+ 2858 10fa 17E0     		b	.L498
+ 2859              	.L485:
+ 2860              		.loc 1 200 5 discriminator 125
+ 2861 10fc 4FF48033 		mov	r3, #65536
+ 2862 1100 14E0     		b	.L498
+ 2863              	.L484:
+ 2864              		.loc 1 200 5 discriminator 123
+ 2865 1102 4FF48033 		mov	r3, #65536
+ 2866 1106 11E0     		b	.L498
+ 2867              	.L483:
+ 2868              		.loc 1 200 5 discriminator 121
+ 2869 1108 4FF48033 		mov	r3, #65536
+ 2870 110c 0EE0     		b	.L498
+ 2871              	.L482:
+ 2872              		.loc 1 200 5 discriminator 119
+ 2873 110e 4023     		movs	r3, #64
+ 2874 1110 0CE0     		b	.L498
+ 2875              	.L481:
+ 2876              		.loc 1 200 5 discriminator 117
+ 2877 1112 4023     		movs	r3, #64
+ 2878 1114 0AE0     		b	.L498
+ 2879              	.L480:
+ 2880              		.loc 1 200 5 discriminator 115
+ 2881 1116 4023     		movs	r3, #64
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 55
+
+
+ 2882 1118 08E0     		b	.L498
+ 2883              	.L479:
+ 2884              		.loc 1 200 5 discriminator 113
+ 2885 111a 4023     		movs	r3, #64
+ 2886 111c 06E0     		b	.L498
+ 2887              	.L478:
+ 2888              		.loc 1 200 5 discriminator 111
+ 2889 111e 0123     		movs	r3, #1
+ 2890 1120 04E0     		b	.L498
+ 2891              	.L477:
+ 2892              		.loc 1 200 5 discriminator 109
+ 2893 1122 0123     		movs	r3, #1
+ 2894 1124 02E0     		b	.L498
+ 2895              	.L476:
+ 2896              		.loc 1 200 5 discriminator 107
+ 2897 1126 0123     		movs	r3, #1
+ 2898 1128 00E0     		b	.L498
+ 2899              	.L475:
+ 2900              		.loc 1 200 5 discriminator 105
+ 2901 112a 0123     		movs	r3, #1
+ 2902              	.L498:
+ 2903              		.loc 1 200 5 discriminator 151
+ 2904 112c 574A     		ldr	r2, .L539+56
+ 2905 112e D360     		str	r3, [r2, #12]
+ 2906 1130 5BE0     		b	.L447
+ 2907              	.L474:
+ 2908              		.loc 1 200 5 discriminator 103
+ 2909 1132 FB68     		ldr	r3, [r7, #12]
+ 2910 1134 1B68     		ldr	r3, [r3]
+ 2911 1136 494A     		ldr	r2, .L539+8
+ 2912 1138 9342     		cmp	r3, r2
+ 2913 113a 53D0     		beq	.L500
+ 2914              		.loc 1 200 5 discriminator 153
+ 2915 113c FB68     		ldr	r3, [r7, #12]
+ 2916 113e 1B68     		ldr	r3, [r3]
+ 2917 1140 474A     		ldr	r2, .L539+12
+ 2918 1142 9342     		cmp	r3, r2
+ 2919 1144 4CD0     		beq	.L501
+ 2920              		.loc 1 200 5 discriminator 155
+ 2921 1146 FB68     		ldr	r3, [r7, #12]
+ 2922 1148 1B68     		ldr	r3, [r3]
+ 2923 114a 464A     		ldr	r2, .L539+16
+ 2924 114c 9342     		cmp	r3, r2
+ 2925 114e 45D0     		beq	.L502
+ 2926              		.loc 1 200 5 discriminator 157
+ 2927 1150 FB68     		ldr	r3, [r7, #12]
+ 2928 1152 1B68     		ldr	r3, [r3]
+ 2929 1154 444A     		ldr	r2, .L539+20
+ 2930 1156 9342     		cmp	r3, r2
+ 2931 1158 3ED0     		beq	.L503
+ 2932              		.loc 1 200 5 discriminator 159
+ 2933 115a FB68     		ldr	r3, [r7, #12]
+ 2934 115c 1B68     		ldr	r3, [r3]
+ 2935 115e 434A     		ldr	r2, .L539+24
+ 2936 1160 9342     		cmp	r3, r2
+ 2937 1162 37D0     		beq	.L504
+ 2938              		.loc 1 200 5 discriminator 161
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 56
+
+
+ 2939 1164 FB68     		ldr	r3, [r7, #12]
+ 2940 1166 1B68     		ldr	r3, [r3]
+ 2941 1168 414A     		ldr	r2, .L539+28
+ 2942 116a 9342     		cmp	r3, r2
+ 2943 116c 30D0     		beq	.L505
+ 2944              		.loc 1 200 5 discriminator 163
+ 2945 116e FB68     		ldr	r3, [r7, #12]
+ 2946 1170 1B68     		ldr	r3, [r3]
+ 2947 1172 404A     		ldr	r2, .L539+32
+ 2948 1174 9342     		cmp	r3, r2
+ 2949 1176 29D0     		beq	.L506
+ 2950              		.loc 1 200 5 discriminator 165
+ 2951 1178 FB68     		ldr	r3, [r7, #12]
+ 2952 117a 1B68     		ldr	r3, [r3]
+ 2953 117c 3E4A     		ldr	r2, .L539+36
+ 2954 117e 9342     		cmp	r3, r2
+ 2955 1180 22D0     		beq	.L507
+ 2956              		.loc 1 200 5 discriminator 167
+ 2957 1182 FB68     		ldr	r3, [r7, #12]
+ 2958 1184 1B68     		ldr	r3, [r3]
+ 2959 1186 3D4A     		ldr	r2, .L539+40
+ 2960 1188 9342     		cmp	r3, r2
+ 2961 118a 1AD0     		beq	.L508
+ 2962              		.loc 1 200 5 discriminator 169
+ 2963 118c FB68     		ldr	r3, [r7, #12]
+ 2964 118e 1B68     		ldr	r3, [r3]
+ 2965 1190 3B4A     		ldr	r2, .L539+44
+ 2966 1192 9342     		cmp	r3, r2
+ 2967 1194 12D0     		beq	.L509
+ 2968              		.loc 1 200 5 discriminator 171
+ 2969 1196 FB68     		ldr	r3, [r7, #12]
+ 2970 1198 1B68     		ldr	r3, [r3]
+ 2971 119a 3A4A     		ldr	r2, .L539+48
+ 2972 119c 9342     		cmp	r3, r2
+ 2973 119e 0AD0     		beq	.L510
+ 2974              		.loc 1 200 5 discriminator 173
+ 2975 11a0 FB68     		ldr	r3, [r7, #12]
+ 2976 11a2 1B68     		ldr	r3, [r3]
+ 2977 11a4 384A     		ldr	r2, .L539+52
+ 2978 11a6 9342     		cmp	r3, r2
+ 2979 11a8 02D1     		bne	.L511
+ 2980              		.loc 1 200 5 discriminator 175
+ 2981 11aa 4FF48033 		mov	r3, #65536
+ 2982 11ae 1AE0     		b	.L523
+ 2983              	.L511:
+ 2984              		.loc 1 200 5 discriminator 176
+ 2985 11b0 4FF48003 		mov	r3, #4194304
+ 2986 11b4 17E0     		b	.L523
+ 2987              	.L510:
+ 2988              		.loc 1 200 5 discriminator 174
+ 2989 11b6 4FF48033 		mov	r3, #65536
+ 2990 11ba 14E0     		b	.L523
+ 2991              	.L509:
+ 2992              		.loc 1 200 5 discriminator 172
+ 2993 11bc 4FF48033 		mov	r3, #65536
+ 2994 11c0 11E0     		b	.L523
+ 2995              	.L508:
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 57
+
+
+ 2996              		.loc 1 200 5 discriminator 170
+ 2997 11c2 4FF48033 		mov	r3, #65536
+ 2998 11c6 0EE0     		b	.L523
+ 2999              	.L507:
+ 3000              		.loc 1 200 5 discriminator 168
+ 3001 11c8 4023     		movs	r3, #64
+ 3002 11ca 0CE0     		b	.L523
+ 3003              	.L506:
+ 3004              		.loc 1 200 5 discriminator 166
+ 3005 11cc 4023     		movs	r3, #64
+ 3006 11ce 0AE0     		b	.L523
+ 3007              	.L505:
+ 3008              		.loc 1 200 5 discriminator 164
+ 3009 11d0 4023     		movs	r3, #64
+ 3010 11d2 08E0     		b	.L523
+ 3011              	.L504:
+ 3012              		.loc 1 200 5 discriminator 162
+ 3013 11d4 4023     		movs	r3, #64
+ 3014 11d6 06E0     		b	.L523
+ 3015              	.L503:
+ 3016              		.loc 1 200 5 discriminator 160
+ 3017 11d8 0123     		movs	r3, #1
+ 3018 11da 04E0     		b	.L523
+ 3019              	.L502:
+ 3020              		.loc 1 200 5 discriminator 158
+ 3021 11dc 0123     		movs	r3, #1
+ 3022 11de 02E0     		b	.L523
+ 3023              	.L501:
+ 3024              		.loc 1 200 5 discriminator 156
+ 3025 11e0 0123     		movs	r3, #1
+ 3026 11e2 00E0     		b	.L523
+ 3027              	.L500:
+ 3028              		.loc 1 200 5 discriminator 154
+ 3029 11e4 0123     		movs	r3, #1
+ 3030              	.L523:
+ 3031              		.loc 1 200 5 discriminator 200
+ 3032 11e6 294A     		ldr	r2, .L539+56
+ 3033 11e8 9360     		str	r3, [r2, #8]
+ 3034              	.L447:
+ 201:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+ 202:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Enable Common interrupts*/
+ 203:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->Instance->CR  |= DMA_IT_TC | DMA_IT_TE | DMA_IT_DME;
+ 3035              		.loc 1 203 9 is_stmt 1
+ 3036 11ea FB68     		ldr	r3, [r7, #12]
+ 3037 11ec 1B68     		ldr	r3, [r3]
+ 3038              		.loc 1 203 19
+ 3039 11ee 1A68     		ldr	r2, [r3]
+ 3040              		.loc 1 203 9
+ 3041 11f0 FB68     		ldr	r3, [r7, #12]
+ 3042 11f2 1B68     		ldr	r3, [r3]
+ 3043              		.loc 1 203 25
+ 3044 11f4 42F01602 		orr	r2, r2, #22
+ 3045 11f8 1A60     		str	r2, [r3]
+ 204:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->Instance->FCR |= DMA_IT_FE;
+ 3046              		.loc 1 204 9
+ 3047 11fa FB68     		ldr	r3, [r7, #12]
+ 3048 11fc 1B68     		ldr	r3, [r3]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 58
+
+
+ 3049              		.loc 1 204 19
+ 3050 11fe 5A69     		ldr	r2, [r3, #20]
+ 3051              		.loc 1 204 9
+ 3052 1200 FB68     		ldr	r3, [r7, #12]
+ 3053 1202 1B68     		ldr	r3, [r3]
+ 3054              		.loc 1 204 25
+ 3055 1204 42F08002 		orr	r2, r2, #128
+ 3056 1208 5A61     		str	r2, [r3, #20]
+ 205:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     
+ 206:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     if((hdma->XferHalfCpltCallback != NULL) || (hdma->XferM1HalfCpltCallback != NULL))
+ 3057              		.loc 1 206 13
+ 3058 120a FB68     		ldr	r3, [r7, #12]
+ 3059 120c 1B6C     		ldr	r3, [r3, #64]
+ 3060              		.loc 1 206 7
+ 3061 120e 002B     		cmp	r3, #0
+ 3062 1210 03D1     		bne	.L524
+ 3063              		.loc 1 206 53 discriminator 1
+ 3064 1212 FB68     		ldr	r3, [r7, #12]
+ 3065 1214 9B6C     		ldr	r3, [r3, #72]
+ 3066              		.loc 1 206 45 discriminator 1
+ 3067 1216 002B     		cmp	r3, #0
+ 3068 1218 07D0     		beq	.L525
+ 3069              	.L524:
+ 207:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     {
+ 208:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****       hdma->Instance->CR  |= DMA_IT_HT;
+ 3070              		.loc 1 208 11
+ 3071 121a FB68     		ldr	r3, [r7, #12]
+ 3072 121c 1B68     		ldr	r3, [r3]
+ 3073              		.loc 1 208 21
+ 3074 121e 1A68     		ldr	r2, [r3]
+ 3075              		.loc 1 208 11
+ 3076 1220 FB68     		ldr	r3, [r7, #12]
+ 3077 1222 1B68     		ldr	r3, [r3]
+ 3078              		.loc 1 208 27
+ 3079 1224 42F00802 		orr	r2, r2, #8
+ 3080 1228 1A60     		str	r2, [r3]
+ 3081              	.L525:
+ 209:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     }
+ 210:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     
+ 211:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Enable the peripheral */
+ 212:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     __HAL_DMA_ENABLE(hdma); 
+ 3082              		.loc 1 212 5
+ 3083 122a FB68     		ldr	r3, [r7, #12]
+ 3084 122c 1B68     		ldr	r3, [r3]
+ 3085 122e 1A68     		ldr	r2, [r3]
+ 3086 1230 FB68     		ldr	r3, [r7, #12]
+ 3087 1232 1B68     		ldr	r3, [r3]
+ 3088 1234 42F00102 		orr	r2, r2, #1
+ 3089 1238 1A60     		str	r2, [r3]
+ 3090 123a 05E0     		b	.L526
+ 3091              	.L13:
+ 213:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   }
+ 214:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   else
+ 215:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   {     
+ 216:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Process unlocked */
+ 217:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     __HAL_UNLOCK(hdma);	  
+ 3092              		.loc 1 217 5
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 59
+
+
+ 3093 123c FB68     		ldr	r3, [r7, #12]
+ 3094 123e 0022     		movs	r2, #0
+ 3095 1240 83F83420 		strb	r2, [r3, #52]
+ 218:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     
+ 219:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Return error status */
+ 220:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     status = HAL_BUSY;
+ 3096              		.loc 1 220 12
+ 3097 1244 0223     		movs	r3, #2
+ 3098 1246 FB75     		strb	r3, [r7, #23]
+ 3099              	.L526:
+ 221:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   }  
+ 222:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   return status; 
+ 3100              		.loc 1 222 10
+ 3101 1248 FB7D     		ldrb	r3, [r7, #23]	@ zero_extendqisi2
+ 3102              	.L9:
+ 223:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** }
+ 3103              		.loc 1 223 1
+ 3104 124a 1846     		mov	r0, r3
+ 3105 124c 1837     		adds	r7, r7, #24
+ 3106              		.cfi_def_cfa_offset 8
+ 3107 124e BD46     		mov	sp, r7
+ 3108              		.cfi_def_cfa_register 13
+ 3109              		@ sp needed
+ 3110 1250 80BD     		pop	{r7, pc}
+ 3111              	.L540:
+ 3112 1252 00BF     		.align	2
+ 3113              	.L539:
+ 3114 1254 00640240 		.word	1073898496
+ 3115 1258 58600240 		.word	1073897560
+ 3116 125c 10600240 		.word	1073897488
+ 3117 1260 10640240 		.word	1073898512
+ 3118 1264 70600240 		.word	1073897584
+ 3119 1268 70640240 		.word	1073898608
+ 3120 126c 28600240 		.word	1073897512
+ 3121 1270 28640240 		.word	1073898536
+ 3122 1274 88600240 		.word	1073897608
+ 3123 1278 88640240 		.word	1073898632
+ 3124 127c 40600240 		.word	1073897536
+ 3125 1280 40640240 		.word	1073898560
+ 3126 1284 A0600240 		.word	1073897632
+ 3127 1288 A0640240 		.word	1073898656
+ 3128 128c 00600240 		.word	1073897472
+ 3129              		.cfi_endproc
+ 3130              	.LFE135:
+ 3132              		.section	.text.HAL_DMAEx_ChangeMemory,"ax",%progbits
+ 3133              		.align	1
+ 3134              		.global	HAL_DMAEx_ChangeMemory
+ 3135              		.syntax unified
+ 3136              		.thumb
+ 3137              		.thumb_func
+ 3139              	HAL_DMAEx_ChangeMemory:
+ 3140              	.LFB136:
+ 224:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+ 225:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /**
+ 226:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @brief  Change the memory0 or memory1 address on the fly.
+ 227:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  hdma       pointer to a DMA_HandleTypeDef structure that contains
+ 228:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *                     the configuration information for the specified DMA Stream.  
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 60
+
+
+ 229:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  Address    The new address
+ 230:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  memory     the memory to be changed, This parameter can be one of 
+ 231:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *                     the following values:
+ 232:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *                      MEMORY0 /
+ 233:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *                      MEMORY1
+ 234:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @note   The MEMORY0 address can be changed only when the current transfer use
+ 235:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *         MEMORY1 and the MEMORY1 address can be changed only when the current 
+ 236:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *         transfer use MEMORY0.
+ 237:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @retval HAL status
+ 238:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+ 239:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** HAL_StatusTypeDef HAL_DMAEx_ChangeMemory(DMA_HandleTypeDef *hdma, uint32_t Address, HAL_DMA_MemoryT
+ 240:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** {
+ 3141              		.loc 1 240 1
+ 3142              		.cfi_startproc
+ 3143              		@ args = 0, pretend = 0, frame = 16
+ 3144              		@ frame_needed = 1, uses_anonymous_args = 0
+ 3145              		@ link register save eliminated.
+ 3146 0000 80B4     		push	{r7}
+ 3147              		.cfi_def_cfa_offset 4
+ 3148              		.cfi_offset 7, -4
+ 3149 0002 85B0     		sub	sp, sp, #20
+ 3150              		.cfi_def_cfa_offset 24
+ 3151 0004 00AF     		add	r7, sp, #0
+ 3152              		.cfi_def_cfa_register 7
+ 3153 0006 F860     		str	r0, [r7, #12]
+ 3154 0008 B960     		str	r1, [r7, #8]
+ 3155 000a 1346     		mov	r3, r2
+ 3156 000c FB71     		strb	r3, [r7, #7]
+ 241:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   if(memory == MEMORY0)
+ 3157              		.loc 1 241 5
+ 3158 000e FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 3159 0010 002B     		cmp	r3, #0
+ 3160 0012 04D1     		bne	.L542
+ 242:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   {
+ 243:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* change the memory0 address */
+ 244:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->Instance->M0AR = Address;
+ 3161              		.loc 1 244 9
+ 3162 0014 FB68     		ldr	r3, [r7, #12]
+ 3163 0016 1B68     		ldr	r3, [r3]
+ 3164              		.loc 1 244 26
+ 3165 0018 BA68     		ldr	r2, [r7, #8]
+ 3166 001a DA60     		str	r2, [r3, #12]
+ 3167 001c 03E0     		b	.L543
+ 3168              	.L542:
+ 245:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   }
+ 246:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   else
+ 247:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   {
+ 248:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* change the memory1 address */
+ 249:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->Instance->M1AR = Address;
+ 3169              		.loc 1 249 9
+ 3170 001e FB68     		ldr	r3, [r7, #12]
+ 3171 0020 1B68     		ldr	r3, [r3]
+ 3172              		.loc 1 249 26
+ 3173 0022 BA68     		ldr	r2, [r7, #8]
+ 3174 0024 1A61     		str	r2, [r3, #16]
+ 3175              	.L543:
+ 250:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   }
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 61
+
+
+ 251:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+ 252:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   return HAL_OK;
+ 3176              		.loc 1 252 10
+ 3177 0026 0023     		movs	r3, #0
+ 253:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** }
+ 3178              		.loc 1 253 1
+ 3179 0028 1846     		mov	r0, r3
+ 3180 002a 1437     		adds	r7, r7, #20
+ 3181              		.cfi_def_cfa_offset 4
+ 3182 002c BD46     		mov	sp, r7
+ 3183              		.cfi_def_cfa_register 13
+ 3184              		@ sp needed
+ 3185 002e 5DF8047B 		ldr	r7, [sp], #4
+ 3186 0032 7047     		bx	lr
+ 3187              		.cfi_endproc
+ 3188              	.LFE136:
+ 3190              		.section	.text.DMA_MultiBufferSetConfig,"ax",%progbits
+ 3191              		.align	1
+ 3192              		.syntax unified
+ 3193              		.thumb
+ 3194              		.thumb_func
+ 3196              	DMA_MultiBufferSetConfig:
+ 3197              	.LFB137:
+ 254:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+ 255:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /**
+ 256:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @}
+ 257:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+ 258:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+ 259:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /**
+ 260:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @}
+ 261:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+ 262:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+ 263:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /** @addtogroup DMAEx_Private_Functions
+ 264:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @{
+ 265:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+ 266:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** 
+ 267:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** /**
+ 268:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @brief  Set the DMA Transfer parameter.
+ 269:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  hdma       pointer to a DMA_HandleTypeDef structure that contains
+ 270:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   *                     the configuration information for the specified DMA Stream.  
+ 271:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  SrcAddress The source memory Buffer address
+ 272:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  DstAddress The destination memory Buffer address
+ 273:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @param  DataLength The length of data to be transferred from source to destination
+ 274:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   * @retval HAL status
+ 275:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   */
+ 276:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** static void DMA_MultiBufferSetConfig(DMA_HandleTypeDef *hdma, uint32_t SrcAddress, uint32_t DstAddr
+ 277:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** {  
+ 3198              		.loc 1 277 1
+ 3199              		.cfi_startproc
+ 3200              		@ args = 0, pretend = 0, frame = 16
+ 3201              		@ frame_needed = 1, uses_anonymous_args = 0
+ 3202              		@ link register save eliminated.
+ 3203 0000 80B4     		push	{r7}
+ 3204              		.cfi_def_cfa_offset 4
+ 3205              		.cfi_offset 7, -4
+ 3206 0002 85B0     		sub	sp, sp, #20
+ 3207              		.cfi_def_cfa_offset 24
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 62
+
+
+ 3208 0004 00AF     		add	r7, sp, #0
+ 3209              		.cfi_def_cfa_register 7
+ 3210 0006 F860     		str	r0, [r7, #12]
+ 3211 0008 B960     		str	r1, [r7, #8]
+ 3212 000a 7A60     		str	r2, [r7, #4]
+ 3213 000c 3B60     		str	r3, [r7]
+ 278:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   /* Configure DMA Stream data length */
+ 279:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   hdma->Instance->NDTR = DataLength;
+ 3214              		.loc 1 279 7
+ 3215 000e FB68     		ldr	r3, [r7, #12]
+ 3216 0010 1B68     		ldr	r3, [r3]
+ 3217              		.loc 1 279 24
+ 3218 0012 3A68     		ldr	r2, [r7]
+ 3219 0014 5A60     		str	r2, [r3, #4]
+ 280:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   
+ 281:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   /* Peripheral to Memory */
+ 282:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   if((hdma->Init.Direction) == DMA_MEMORY_TO_PERIPH)
+ 3220              		.loc 1 282 17
+ 3221 0016 FB68     		ldr	r3, [r7, #12]
+ 3222 0018 9B68     		ldr	r3, [r3, #8]
+ 3223              		.loc 1 282 5
+ 3224 001a 402B     		cmp	r3, #64
+ 3225 001c 08D1     		bne	.L546
+ 283:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   {   
+ 284:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Configure DMA Stream destination address */
+ 285:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->Instance->PAR = DstAddress;
+ 3226              		.loc 1 285 9
+ 3227 001e FB68     		ldr	r3, [r7, #12]
+ 3228 0020 1B68     		ldr	r3, [r3]
+ 3229              		.loc 1 285 25
+ 3230 0022 7A68     		ldr	r2, [r7, #4]
+ 3231 0024 9A60     		str	r2, [r3, #8]
+ 286:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     
+ 287:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Configure DMA Stream source address */
+ 288:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->Instance->M0AR = SrcAddress;
+ 3232              		.loc 1 288 9
+ 3233 0026 FB68     		ldr	r3, [r7, #12]
+ 3234 0028 1B68     		ldr	r3, [r3]
+ 3235              		.loc 1 288 26
+ 3236 002a BA68     		ldr	r2, [r7, #8]
+ 3237 002c DA60     		str	r2, [r3, #12]
+ 289:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   }
+ 290:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   /* Memory to Peripheral */
+ 291:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   else
+ 292:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   {
+ 293:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Configure DMA Stream source address */
+ 294:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->Instance->PAR = SrcAddress;
+ 295:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     
+ 296:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     /* Configure DMA Stream destination address */
+ 297:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     hdma->Instance->M0AR = DstAddress;
+ 298:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   }
+ 299:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c **** }
+ 3238              		.loc 1 299 1
+ 3239 002e 07E0     		b	.L548
+ 3240              	.L546:
+ 294:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     
+ 3241              		.loc 1 294 9
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 63
+
+
+ 3242 0030 FB68     		ldr	r3, [r7, #12]
+ 3243 0032 1B68     		ldr	r3, [r3]
+ 294:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****     
+ 3244              		.loc 1 294 25
+ 3245 0034 BA68     		ldr	r2, [r7, #8]
+ 3246 0036 9A60     		str	r2, [r3, #8]
+ 297:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   }
+ 3247              		.loc 1 297 9
+ 3248 0038 FB68     		ldr	r3, [r7, #12]
+ 3249 003a 1B68     		ldr	r3, [r3]
+ 297:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c ****   }
+ 3250              		.loc 1 297 26
+ 3251 003c 7A68     		ldr	r2, [r7, #4]
+ 3252 003e DA60     		str	r2, [r3, #12]
+ 3253              	.L548:
+ 3254              		.loc 1 299 1
+ 3255 0040 00BF     		nop
+ 3256 0042 1437     		adds	r7, r7, #20
+ 3257              		.cfi_def_cfa_offset 4
+ 3258 0044 BD46     		mov	sp, r7
+ 3259              		.cfi_def_cfa_register 13
+ 3260              		@ sp needed
+ 3261 0046 5DF8047B 		ldr	r7, [sp], #4
+ 3262 004a 7047     		bx	lr
+ 3263              		.cfi_endproc
+ 3264              	.LFE137:
+ 3266              		.text
+ 3267              	.Letext0:
+ 3268              		.file 2 "C:\\ST\\STM32CubeIDE_2.2.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools
+ 3269              		.file 3 "C:\\ST\\STM32CubeIDE_2.2.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools
+ 3270              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h"
+ 3271              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 3272              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 3273              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma_ex.h"
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 64
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32f4xx_hal_dma_ex.c
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:21     .text.HAL_DMAEx_MultiBufferStart:00000000 $t
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:27     .text.HAL_DMAEx_MultiBufferStart:00000000 HAL_DMAEx_MultiBufferStart
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:3196   .text.DMA_MultiBufferSetConfig:00000000 DMA_MultiBufferSetConfig
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:140    .text.HAL_DMAEx_MultiBufferStart_IT:00000000 $t
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:146    .text.HAL_DMAEx_MultiBufferStart_IT:00000000 HAL_DMAEx_MultiBufferStart_IT
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:627    .text.HAL_DMAEx_MultiBufferStart_IT:000002e0 $d
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:645    .text.HAL_DMAEx_MultiBufferStart_IT:00000320 $t
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:1043   .text.HAL_DMAEx_MultiBufferStart_IT:00000580 $d
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:1061   .text.HAL_DMAEx_MultiBufferStart_IT:000005c0 $t
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:1459   .text.HAL_DMAEx_MultiBufferStart_IT:00000820 $d
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:1477   .text.HAL_DMAEx_MultiBufferStart_IT:00000860 $t
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:1876   .text.HAL_DMAEx_MultiBufferStart_IT:00000ac0 $d
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:1894   .text.HAL_DMAEx_MultiBufferStart_IT:00000b00 $t
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:2287   .text.HAL_DMAEx_MultiBufferStart_IT:00000d58 $d
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:2306   .text.HAL_DMAEx_MultiBufferStart_IT:00000d9c $t
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:2720   .text.HAL_DMAEx_MultiBufferStart_IT:00001008 $d
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:2738   .text.HAL_DMAEx_MultiBufferStart_IT:00001048 $t
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:3114   .text.HAL_DMAEx_MultiBufferStart_IT:00001254 $d
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:3133   .text.HAL_DMAEx_ChangeMemory:00000000 $t
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:3139   .text.HAL_DMAEx_ChangeMemory:00000000 HAL_DMAEx_ChangeMemory
+C:\Users\35082\AppData\Local\Temp\cctBSFi0.s:3191   .text.DMA_MultiBufferSetConfig:00000000 $t
+                           .group:00000000 wm4.0.2598bc52667a3ce4d071a17afee60ac2
+                           .group:00000000 wm4.stm32f4xx_hal_conf.h.25.673594e78803818f48666a231886f24f
+                           .group:00000000 wm4.stm32f4xx.h.38.63e3ea23bd63a94457417730025259b6
+                           .group:00000000 wm4.stm32f407xx.h.34.dfd2ea1697b5c77f46734fce8e0379c1
+                           .group:00000000 wm4._newlib_version.h.4.0eb654b64686e2bd29646258853f6c22
+                           .group:00000000 wm4.features.h.33.d554620bb17bd3b714c3fb5c268772bc
+                           .group:00000000 wm4._default_types.h.15.247e5cd201eca3442cbf5404108c4935
+                           .group:00000000 wm4._intsup.h.10.48bafbb683905c4daa4565a85aeeb264
+                           .group:00000000 wm4._stdint.h.10.c24fa3af3bc1706662bb5593a907e841
+                           .group:00000000 wm4.stdint.h.23.d53047a68f4a85177f80b422d52785ed
+                           .group:00000000 wm4.cmsis_version.h.32.0ac195c83bb4537824e6ad1c47474b79
+                           .group:00000000 wm4.core_cm4.h.66.e4ff136c4a17abc46741866f64f8e729
+                           .group:00000000 wm4.cmsis_gcc.h.26.498d0ad17a45fc9ef20fdc01caf02259
+                           .group:00000000 wm4.core_cm4.h.174.62be9b4588d49bed18171771001331df
+                           .group:00000000 wm4.mpu_armv7.h.32.83326921a797fa9d6f70449916b4b839
+                           .group:00000000 wm4.stm32f407xx.h.906.60dfcdc14667d2b8ca294c8641b79c1f
+                           .group:00000000 wm4.stm32f4xx.h.195.a4b8bf80f37cc96981498656ffe5f588
+                           .group:00000000 wm4.stm32_hal_legacy.h.22.8b7d303dc46a0b7ac6d3edf19ce2608d
+                           .group:00000000 wm4.stddef.h.39.811583f327f35b0df7808fda70b062a0
+                           .group:00000000 wm4.stm32f4xx_hal_def.h.58.3cb484e92e5ccf2e55312a4714e27917
+                           .group:00000000 wm4.stm32f4xx_hal_rcc_ex.h.20.3588b33cbc2d8eaea18dcc0a51ba534e
+                           .group:00000000 wm4.stm32f4xx_hal_rcc.h.106.0887cf5d985ae88e345b0aed0ceb4729
+                           .group:00000000 wm4.stm32f4xx_hal_gpio.h.21.22da6a14b6049d6ac156577be74df1d7
+                           .group:00000000 wm4.stm32f4xx_hal_gpio_ex.h.21.5c361dc23c602df6957f759e97bb04e8
+                           .group:00000000 wm4.stm32f4xx_hal_gpio.h.254.d7e07832f748fe8bcb575db0b8373592
+                           .group:00000000 wm4.stm32f4xx_hal_exti.h.21.2e6a083d2f10670d92690e210e558965
+                           .group:00000000 wm4.stm32f4xx_hal_dma.h.21.8e4b1421c914345c23be719e5e528779
+                           .group:00000000 wm4.stm32f4xx_hal_dma.h.720.ac2d7eef74792e4026acc4d2923c5da4
+                           .group:00000000 wm4.stm32f4xx_hal_cortex.h.20.03673e4f79386680bf73ba399c19306b
+                           .group:00000000 wm4.stm32f4xx_hal_flash.h.20.ec5bcab1c918231d2275f2879d222ca1
+                           .group:00000000 wm4.stm32f4xx_hal_flash_ex.h.20.afe8d377ee912b60be4308c043f975e7
+                           .group:00000000 wm4.stm32f4xx_hal_flash.h.361.23bc19b9eac79b0956d913651841ede8
+                           .group:00000000 wm4.stm32f4xx_hal_pwr.h.20.1905a0783a9c83adefd7df0c4b501e40
+                           .group:00000000 wm4.stm32f4xx_hal_pwr_ex.h.20.6b992e55c4d669f613af1cd1aee9dd45
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cctBSFi0.s 			page 65
+
+
+                           .group:00000000 wm4.stm32f4xx_hal_pwr.h.338.debc0a4a62ba54688e63ab53dd99c4ea
+                           .group:00000000 wm4.stm32f4xx_hal_tim.h.21.c31cbc03c25f07a932427770396c59d2
+                           .group:00000000 wm4.stm32f4xx_hal_tim_ex.h.21.336ec3ea573067322e3a1cdb2bd54345
+                           .group:00000000 wm4.stm32f4xx_hal.h.71.3d2372f37daccf74f8a3fdda314d6583
+
+NO UNDEFINED SYMBOLS

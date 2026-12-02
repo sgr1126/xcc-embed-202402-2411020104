@@ -1,0 +1,193 @@
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cchhuXro.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"app_time.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/app_time.c"
+  20              		.section	.bss.s_millis,"aw",%nobits
+  21              		.align	2
+  24              	s_millis:
+  25 0000 00000000 		.space	4
+  26              		.section	.text.App_Time_Init,"ax",%progbits
+  27              		.align	1
+  28              		.global	App_Time_Init
+  29              		.syntax unified
+  30              		.thumb
+  31              		.thumb_func
+  33              	App_Time_Init:
+  34              	.LFB0:
+   1:Core/Src/app_time.c **** /**
+   2:Core/Src/app_time.c ****   ******************************************************************************
+   3:Core/Src/app_time.c ****   * @file    app_time.c
+   4:Core/Src/app_time.c ****   * @brief   1 ms application counter, incremented from the TIM6 interrupt.
+   5:Core/Src/app_time.c ****   ******************************************************************************
+   6:Core/Src/app_time.c ****   */
+   7:Core/Src/app_time.c **** #include "app_time.h"
+   8:Core/Src/app_time.c **** 
+   9:Core/Src/app_time.c **** /* A 32-bit aligned word is read and written atomically on Cortex-M4, so the
+  10:Core/Src/app_time.c ****    main loop needs no critical section to read it. */
+  11:Core/Src/app_time.c **** static volatile uint32_t s_millis;
+  12:Core/Src/app_time.c **** 
+  13:Core/Src/app_time.c **** void App_Time_Init(void)
+  14:Core/Src/app_time.c **** {
+  35              		.loc 1 14 1
+  36              		.cfi_startproc
+  37              		@ args = 0, pretend = 0, frame = 0
+  38              		@ frame_needed = 1, uses_anonymous_args = 0
+  39              		@ link register save eliminated.
+  40 0000 80B4     		push	{r7}
+  41              		.cfi_def_cfa_offset 4
+  42              		.cfi_offset 7, -4
+  43 0002 00AF     		add	r7, sp, #0
+  44              		.cfi_def_cfa_register 7
+  15:Core/Src/app_time.c ****   s_millis = 0U;
+  45              		.loc 1 15 12
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cchhuXro.s 			page 2
+
+
+  46 0004 034B     		ldr	r3, .L2
+  47 0006 0022     		movs	r2, #0
+  48 0008 1A60     		str	r2, [r3]
+  16:Core/Src/app_time.c **** }
+  49              		.loc 1 16 1
+  50 000a 00BF     		nop
+  51 000c BD46     		mov	sp, r7
+  52              		.cfi_def_cfa_register 13
+  53              		@ sp needed
+  54 000e 5DF8047B 		ldr	r7, [sp], #4
+  55 0012 7047     		bx	lr
+  56              	.L3:
+  57              		.align	2
+  58              	.L2:
+  59 0014 00000000 		.word	s_millis
+  60              		.cfi_endproc
+  61              	.LFE0:
+  63              		.section	.text.App_Time_Tick,"ax",%progbits
+  64              		.align	1
+  65              		.global	App_Time_Tick
+  66              		.syntax unified
+  67              		.thumb
+  68              		.thumb_func
+  70              	App_Time_Tick:
+  71              	.LFB1:
+  17:Core/Src/app_time.c **** 
+  18:Core/Src/app_time.c **** void App_Time_Tick(void)
+  19:Core/Src/app_time.c **** {
+  72              		.loc 1 19 1
+  73              		.cfi_startproc
+  74              		@ args = 0, pretend = 0, frame = 0
+  75              		@ frame_needed = 1, uses_anonymous_args = 0
+  76              		@ link register save eliminated.
+  77 0000 80B4     		push	{r7}
+  78              		.cfi_def_cfa_offset 4
+  79              		.cfi_offset 7, -4
+  80 0002 00AF     		add	r7, sp, #0
+  81              		.cfi_def_cfa_register 7
+  20:Core/Src/app_time.c ****   s_millis++;
+  82              		.loc 1 20 11
+  83 0004 044B     		ldr	r3, .L5
+  84 0006 1B68     		ldr	r3, [r3]
+  85 0008 0133     		adds	r3, r3, #1
+  86 000a 034A     		ldr	r2, .L5
+  87 000c 1360     		str	r3, [r2]
+  21:Core/Src/app_time.c **** }
+  88              		.loc 1 21 1
+  89 000e 00BF     		nop
+  90 0010 BD46     		mov	sp, r7
+  91              		.cfi_def_cfa_register 13
+  92              		@ sp needed
+  93 0012 5DF8047B 		ldr	r7, [sp], #4
+  94 0016 7047     		bx	lr
+  95              	.L6:
+  96              		.align	2
+  97              	.L5:
+  98 0018 00000000 		.word	s_millis
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cchhuXro.s 			page 3
+
+
+  99              		.cfi_endproc
+ 100              	.LFE1:
+ 102              		.section	.text.App_Time_Millis,"ax",%progbits
+ 103              		.align	1
+ 104              		.global	App_Time_Millis
+ 105              		.syntax unified
+ 106              		.thumb
+ 107              		.thumb_func
+ 109              	App_Time_Millis:
+ 110              	.LFB2:
+  22:Core/Src/app_time.c **** 
+  23:Core/Src/app_time.c **** uint32_t App_Time_Millis(void)
+  24:Core/Src/app_time.c **** {
+ 111              		.loc 1 24 1
+ 112              		.cfi_startproc
+ 113              		@ args = 0, pretend = 0, frame = 0
+ 114              		@ frame_needed = 1, uses_anonymous_args = 0
+ 115              		@ link register save eliminated.
+ 116 0000 80B4     		push	{r7}
+ 117              		.cfi_def_cfa_offset 4
+ 118              		.cfi_offset 7, -4
+ 119 0002 00AF     		add	r7, sp, #0
+ 120              		.cfi_def_cfa_register 7
+  25:Core/Src/app_time.c ****   return s_millis;
+ 121              		.loc 1 25 10
+ 122 0004 034B     		ldr	r3, .L9
+ 123 0006 1B68     		ldr	r3, [r3]
+  26:Core/Src/app_time.c **** }
+ 124              		.loc 1 26 1
+ 125 0008 1846     		mov	r0, r3
+ 126 000a BD46     		mov	sp, r7
+ 127              		.cfi_def_cfa_register 13
+ 128              		@ sp needed
+ 129 000c 5DF8047B 		ldr	r7, [sp], #4
+ 130 0010 7047     		bx	lr
+ 131              	.L10:
+ 132 0012 00BF     		.align	2
+ 133              	.L9:
+ 134 0014 00000000 		.word	s_millis
+ 135              		.cfi_endproc
+ 136              	.LFE2:
+ 138              		.text
+ 139              	.Letext0:
+ 140              		.file 2 "C:\\ST\\STM32CubeIDE_2.2.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools
+ 141              		.file 3 "C:\\ST\\STM32CubeIDE_2.2.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools
+ARM GAS  C:\Users\35082\AppData\Local\Temp\cchhuXro.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 app_time.c
+C:\Users\35082\AppData\Local\Temp\cchhuXro.s:21     .bss.s_millis:00000000 $d
+C:\Users\35082\AppData\Local\Temp\cchhuXro.s:24     .bss.s_millis:00000000 s_millis
+C:\Users\35082\AppData\Local\Temp\cchhuXro.s:27     .text.App_Time_Init:00000000 $t
+C:\Users\35082\AppData\Local\Temp\cchhuXro.s:33     .text.App_Time_Init:00000000 App_Time_Init
+C:\Users\35082\AppData\Local\Temp\cchhuXro.s:59     .text.App_Time_Init:00000014 $d
+C:\Users\35082\AppData\Local\Temp\cchhuXro.s:64     .text.App_Time_Tick:00000000 $t
+C:\Users\35082\AppData\Local\Temp\cchhuXro.s:70     .text.App_Time_Tick:00000000 App_Time_Tick
+C:\Users\35082\AppData\Local\Temp\cchhuXro.s:98     .text.App_Time_Tick:00000018 $d
+C:\Users\35082\AppData\Local\Temp\cchhuXro.s:103    .text.App_Time_Millis:00000000 $t
+C:\Users\35082\AppData\Local\Temp\cchhuXro.s:109    .text.App_Time_Millis:00000000 App_Time_Millis
+C:\Users\35082\AppData\Local\Temp\cchhuXro.s:134    .text.App_Time_Millis:00000014 $d
+                           .group:00000000 wm4.0.2598bc52667a3ce4d071a17afee60ac2
+                           .group:00000000 wm4._newlib_version.h.4.0eb654b64686e2bd29646258853f6c22
+                           .group:00000000 wm4.features.h.33.d554620bb17bd3b714c3fb5c268772bc
+                           .group:00000000 wm4._default_types.h.15.247e5cd201eca3442cbf5404108c4935
+                           .group:00000000 wm4._intsup.h.10.48bafbb683905c4daa4565a85aeeb264
+                           .group:00000000 wm4._stdint.h.10.c24fa3af3bc1706662bb5593a907e841
+                           .group:00000000 wm4.stdint.h.23.d53047a68f4a85177f80b422d52785ed
+
+NO UNDEFINED SYMBOLS

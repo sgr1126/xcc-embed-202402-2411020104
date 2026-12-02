@@ -1,0 +1,557 @@
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccSV54g6.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tim.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/tim.c"
+  20              		.global	htim6
+  21              		.section	.bss.htim6,"aw",%nobits
+  22              		.align	2
+  25              	htim6:
+  26 0000 00000000 		.space	72
+  26      00000000 
+  26      00000000 
+  26      00000000 
+  26      00000000 
+  27              		.global	htim10
+  28              		.section	.bss.htim10,"aw",%nobits
+  29              		.align	2
+  32              	htim10:
+  33 0000 00000000 		.space	72
+  33      00000000 
+  33      00000000 
+  33      00000000 
+  33      00000000 
+  34              		.section	.text.MX_TIM6_Init,"ax",%progbits
+  35              		.align	1
+  36              		.global	MX_TIM6_Init
+  37              		.syntax unified
+  38              		.thumb
+  39              		.thumb_func
+  41              	MX_TIM6_Init:
+  42              	.LFB134:
+   1:Core/Src/tim.c **** /* USER CODE BEGIN Header */
+   2:Core/Src/tim.c **** /**
+   3:Core/Src/tim.c ****   ******************************************************************************
+   4:Core/Src/tim.c ****   * @file    tim.c
+   5:Core/Src/tim.c ****   * @brief   This file provides code for the configuration
+   6:Core/Src/tim.c ****   *          of the TIM instances.
+   7:Core/Src/tim.c ****   ******************************************************************************
+   8:Core/Src/tim.c ****   */
+   9:Core/Src/tim.c **** /* USER CODE END Header */
+  10:Core/Src/tim.c **** /* Includes ------------------------------------------------------------------*/
+  11:Core/Src/tim.c **** #include "tim.h"
+  12:Core/Src/tim.c **** 
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccSV54g6.s 			page 2
+
+
+  13:Core/Src/tim.c **** /* USER CODE BEGIN 0 */
+  14:Core/Src/tim.c **** 
+  15:Core/Src/tim.c **** /* USER CODE END 0 */
+  16:Core/Src/tim.c **** 
+  17:Core/Src/tim.c **** TIM_HandleTypeDef htim6;
+  18:Core/Src/tim.c **** TIM_HandleTypeDef htim10;
+  19:Core/Src/tim.c **** 
+  20:Core/Src/tim.c **** /* TIM6 init function */
+  21:Core/Src/tim.c **** void MX_TIM6_Init(void)
+  22:Core/Src/tim.c **** {
+  43              		.loc 1 22 1
+  44              		.cfi_startproc
+  45              		@ args = 0, pretend = 0, frame = 8
+  46              		@ frame_needed = 1, uses_anonymous_args = 0
+  47 0000 80B5     		push	{r7, lr}
+  48              		.cfi_def_cfa_offset 8
+  49              		.cfi_offset 7, -8
+  50              		.cfi_offset 14, -4
+  51 0002 82B0     		sub	sp, sp, #8
+  52              		.cfi_def_cfa_offset 16
+  53 0004 00AF     		add	r7, sp, #0
+  54              		.cfi_def_cfa_register 7
+  23:Core/Src/tim.c **** 
+  24:Core/Src/tim.c ****   /* USER CODE BEGIN TIM6_Init 0 */
+  25:Core/Src/tim.c **** 
+  26:Core/Src/tim.c ****   /* USER CODE END TIM6_Init 0 */
+  27:Core/Src/tim.c **** 
+  28:Core/Src/tim.c ****   TIM_MasterConfigTypeDef sMasterConfig = {0};
+  55              		.loc 1 28 27
+  56 0006 3B46     		mov	r3, r7
+  57 0008 0022     		movs	r2, #0
+  58 000a 1A60     		str	r2, [r3]
+  59 000c 5A60     		str	r2, [r3, #4]
+  29:Core/Src/tim.c **** 
+  30:Core/Src/tim.c ****   /* USER CODE BEGIN TIM6_Init 1 */
+  31:Core/Src/tim.c **** 
+  32:Core/Src/tim.c ****   /* USER CODE END TIM6_Init 1 */
+  33:Core/Src/tim.c ****   htim6.Instance = TIM6;
+  60              		.loc 1 33 18
+  61 000e 164B     		ldr	r3, .L5
+  62 0010 164A     		ldr	r2, .L5+4
+  63 0012 1A60     		str	r2, [r3]
+  34:Core/Src/tim.c ****   htim6.Init.Prescaler = 83;
+  64              		.loc 1 34 24
+  65 0014 144B     		ldr	r3, .L5
+  66 0016 5322     		movs	r2, #83
+  67 0018 5A60     		str	r2, [r3, #4]
+  35:Core/Src/tim.c ****   htim6.Init.CounterMode = TIM_COUNTERMODE_UP;
+  68              		.loc 1 35 26
+  69 001a 134B     		ldr	r3, .L5
+  70 001c 0022     		movs	r2, #0
+  71 001e 9A60     		str	r2, [r3, #8]
+  36:Core/Src/tim.c ****   htim6.Init.Period = 999;
+  72              		.loc 1 36 21
+  73 0020 114B     		ldr	r3, .L5
+  74 0022 40F2E732 		movw	r2, #999
+  75 0026 DA60     		str	r2, [r3, #12]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccSV54g6.s 			page 3
+
+
+  37:Core/Src/tim.c ****   htim6.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  76              		.loc 1 37 28
+  77 0028 0F4B     		ldr	r3, .L5
+  78 002a 0022     		movs	r2, #0
+  79 002c 1A61     		str	r2, [r3, #16]
+  38:Core/Src/tim.c ****   htim6.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
+  80              		.loc 1 38 32
+  81 002e 0E4B     		ldr	r3, .L5
+  82 0030 8022     		movs	r2, #128
+  83 0032 9A61     		str	r2, [r3, #24]
+  39:Core/Src/tim.c ****   if (HAL_TIM_Base_Init(&htim6) != HAL_OK)
+  84              		.loc 1 39 7
+  85 0034 0C48     		ldr	r0, .L5
+  86 0036 FFF7FEFF 		bl	HAL_TIM_Base_Init
+  87 003a 0346     		mov	r3, r0
+  88              		.loc 1 39 6 discriminator 1
+  89 003c 002B     		cmp	r3, #0
+  90 003e 01D0     		beq	.L2
+  40:Core/Src/tim.c ****   {
+  41:Core/Src/tim.c ****     Error_Handler();
+  91              		.loc 1 41 5
+  92 0040 FFF7FEFF 		bl	Error_Handler
+  93              	.L2:
+  42:Core/Src/tim.c ****   }
+  43:Core/Src/tim.c ****   sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  94              		.loc 1 43 37
+  95 0044 0023     		movs	r3, #0
+  96 0046 3B60     		str	r3, [r7]
+  44:Core/Src/tim.c ****   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  97              		.loc 1 44 33
+  98 0048 0023     		movs	r3, #0
+  99 004a 7B60     		str	r3, [r7, #4]
+  45:Core/Src/tim.c ****   if (HAL_TIMEx_MasterConfigSynchronization(&htim6, &sMasterConfig) != HAL_OK)
+ 100              		.loc 1 45 7
+ 101 004c 3B46     		mov	r3, r7
+ 102 004e 1946     		mov	r1, r3
+ 103 0050 0548     		ldr	r0, .L5
+ 104 0052 FFF7FEFF 		bl	HAL_TIMEx_MasterConfigSynchronization
+ 105 0056 0346     		mov	r3, r0
+ 106              		.loc 1 45 6 discriminator 1
+ 107 0058 002B     		cmp	r3, #0
+ 108 005a 01D0     		beq	.L4
+  46:Core/Src/tim.c ****   {
+  47:Core/Src/tim.c ****     Error_Handler();
+ 109              		.loc 1 47 5
+ 110 005c FFF7FEFF 		bl	Error_Handler
+ 111              	.L4:
+  48:Core/Src/tim.c ****   }
+  49:Core/Src/tim.c ****   /* USER CODE BEGIN TIM6_Init 2 */
+  50:Core/Src/tim.c **** 
+  51:Core/Src/tim.c ****   /* USER CODE END TIM6_Init 2 */
+  52:Core/Src/tim.c **** 
+  53:Core/Src/tim.c **** }
+ 112              		.loc 1 53 1
+ 113 0060 00BF     		nop
+ 114 0062 0837     		adds	r7, r7, #8
+ 115              		.cfi_def_cfa_offset 8
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccSV54g6.s 			page 4
+
+
+ 116 0064 BD46     		mov	sp, r7
+ 117              		.cfi_def_cfa_register 13
+ 118              		@ sp needed
+ 119 0066 80BD     		pop	{r7, pc}
+ 120              	.L6:
+ 121              		.align	2
+ 122              	.L5:
+ 123 0068 00000000 		.word	htim6
+ 124 006c 00100040 		.word	1073745920
+ 125              		.cfi_endproc
+ 126              	.LFE134:
+ 128              		.section	.text.MX_TIM10_Init,"ax",%progbits
+ 129              		.align	1
+ 130              		.global	MX_TIM10_Init
+ 131              		.syntax unified
+ 132              		.thumb
+ 133              		.thumb_func
+ 135              	MX_TIM10_Init:
+ 136              	.LFB135:
+  54:Core/Src/tim.c **** 
+  55:Core/Src/tim.c **** /* TIM10 init function */
+  56:Core/Src/tim.c **** void MX_TIM10_Init(void)
+  57:Core/Src/tim.c **** {
+ 137              		.loc 1 57 1
+ 138              		.cfi_startproc
+ 139              		@ args = 0, pretend = 0, frame = 32
+ 140              		@ frame_needed = 1, uses_anonymous_args = 0
+ 141 0000 80B5     		push	{r7, lr}
+ 142              		.cfi_def_cfa_offset 8
+ 143              		.cfi_offset 7, -8
+ 144              		.cfi_offset 14, -4
+ 145 0002 88B0     		sub	sp, sp, #32
+ 146              		.cfi_def_cfa_offset 40
+ 147 0004 00AF     		add	r7, sp, #0
+ 148              		.cfi_def_cfa_register 7
+  58:Core/Src/tim.c **** 
+  59:Core/Src/tim.c ****   /* USER CODE BEGIN TIM10_Init 0 */
+  60:Core/Src/tim.c **** 
+  61:Core/Src/tim.c ****   /* USER CODE END TIM10_Init 0 */
+  62:Core/Src/tim.c **** 
+  63:Core/Src/tim.c ****   TIM_OC_InitTypeDef sConfigOC = {0};
+ 149              		.loc 1 63 22
+ 150 0006 3B1D     		adds	r3, r7, #4
+ 151 0008 0022     		movs	r2, #0
+ 152 000a 1A60     		str	r2, [r3]
+ 153 000c 5A60     		str	r2, [r3, #4]
+ 154 000e 9A60     		str	r2, [r3, #8]
+ 155 0010 DA60     		str	r2, [r3, #12]
+ 156 0012 1A61     		str	r2, [r3, #16]
+ 157 0014 5A61     		str	r2, [r3, #20]
+ 158 0016 9A61     		str	r2, [r3, #24]
+  64:Core/Src/tim.c **** 
+  65:Core/Src/tim.c ****   /* USER CODE BEGIN TIM10_Init 1 */
+  66:Core/Src/tim.c **** 
+  67:Core/Src/tim.c ****   /* USER CODE END TIM10_Init 1 */
+  68:Core/Src/tim.c ****   htim10.Instance = TIM10;
+ 159              		.loc 1 68 19
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccSV54g6.s 			page 5
+
+
+ 160 0018 1A4B     		ldr	r3, .L10
+ 161 001a 1B4A     		ldr	r2, .L10+4
+ 162 001c 1A60     		str	r2, [r3]
+  69:Core/Src/tim.c ****   htim10.Init.Prescaler = 20;
+ 163              		.loc 1 69 25
+ 164 001e 194B     		ldr	r3, .L10
+ 165 0020 1422     		movs	r2, #20
+ 166 0022 5A60     		str	r2, [r3, #4]
+  70:Core/Src/tim.c ****   htim10.Init.CounterMode = TIM_COUNTERMODE_UP;
+ 167              		.loc 1 70 27
+ 168 0024 174B     		ldr	r3, .L10
+ 169 0026 0022     		movs	r2, #0
+ 170 0028 9A60     		str	r2, [r3, #8]
+  71:Core/Src/tim.c ****   htim10.Init.Period = 799;
+ 171              		.loc 1 71 22
+ 172 002a 164B     		ldr	r3, .L10
+ 173 002c 40F21F32 		movw	r2, #799
+ 174 0030 DA60     		str	r2, [r3, #12]
+  72:Core/Src/tim.c ****   htim10.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+ 175              		.loc 1 72 29
+ 176 0032 144B     		ldr	r3, .L10
+ 177 0034 0022     		movs	r2, #0
+ 178 0036 1A61     		str	r2, [r3, #16]
+  73:Core/Src/tim.c ****   htim10.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
+ 179              		.loc 1 73 33
+ 180 0038 124B     		ldr	r3, .L10
+ 181 003a 8022     		movs	r2, #128
+ 182 003c 9A61     		str	r2, [r3, #24]
+  74:Core/Src/tim.c ****   if (HAL_TIM_PWM_Init(&htim10) != HAL_OK)
+ 183              		.loc 1 74 7
+ 184 003e 1148     		ldr	r0, .L10
+ 185 0040 FFF7FEFF 		bl	HAL_TIM_PWM_Init
+ 186 0044 0346     		mov	r3, r0
+ 187              		.loc 1 74 6 discriminator 1
+ 188 0046 002B     		cmp	r3, #0
+ 189 0048 01D0     		beq	.L8
+  75:Core/Src/tim.c ****   {
+  76:Core/Src/tim.c ****     Error_Handler();
+ 190              		.loc 1 76 5
+ 191 004a FFF7FEFF 		bl	Error_Handler
+ 192              	.L8:
+  77:Core/Src/tim.c ****   }
+  78:Core/Src/tim.c ****   sConfigOC.OCMode = TIM_OCMODE_PWM1;
+ 193              		.loc 1 78 20
+ 194 004e 6023     		movs	r3, #96
+ 195 0050 7B60     		str	r3, [r7, #4]
+  79:Core/Src/tim.c ****   sConfigOC.Pulse = 0;
+ 196              		.loc 1 79 19
+ 197 0052 0023     		movs	r3, #0
+ 198 0054 BB60     		str	r3, [r7, #8]
+  80:Core/Src/tim.c ****   sConfigOC.OCPolarity = TIM_OCPOLARITY_LOW;
+ 199              		.loc 1 80 24
+ 200 0056 0223     		movs	r3, #2
+ 201 0058 FB60     		str	r3, [r7, #12]
+  81:Core/Src/tim.c ****   sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+ 202              		.loc 1 81 24
+ 203 005a 0023     		movs	r3, #0
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccSV54g6.s 			page 6
+
+
+ 204 005c 7B61     		str	r3, [r7, #20]
+  82:Core/Src/tim.c ****   if (HAL_TIM_PWM_ConfigChannel(&htim10, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
+ 205              		.loc 1 82 7
+ 206 005e 3B1D     		adds	r3, r7, #4
+ 207 0060 0022     		movs	r2, #0
+ 208 0062 1946     		mov	r1, r3
+ 209 0064 0748     		ldr	r0, .L10
+ 210 0066 FFF7FEFF 		bl	HAL_TIM_PWM_ConfigChannel
+ 211 006a 0346     		mov	r3, r0
+ 212              		.loc 1 82 6 discriminator 1
+ 213 006c 002B     		cmp	r3, #0
+ 214 006e 01D0     		beq	.L9
+  83:Core/Src/tim.c ****   {
+  84:Core/Src/tim.c ****     Error_Handler();
+ 215              		.loc 1 84 5
+ 216 0070 FFF7FEFF 		bl	Error_Handler
+ 217              	.L9:
+  85:Core/Src/tim.c ****   }
+  86:Core/Src/tim.c ****   /* USER CODE BEGIN TIM10_Init 2 */
+  87:Core/Src/tim.c **** 
+  88:Core/Src/tim.c ****   /* USER CODE END TIM10_Init 2 */
+  89:Core/Src/tim.c ****   HAL_TIM_MspPostInit(&htim10);
+ 218              		.loc 1 89 3
+ 219 0074 0348     		ldr	r0, .L10
+ 220 0076 FFF7FEFF 		bl	HAL_TIM_MspPostInit
+  90:Core/Src/tim.c **** 
+  91:Core/Src/tim.c **** }
+ 221              		.loc 1 91 1
+ 222 007a 00BF     		nop
+ 223 007c 2037     		adds	r7, r7, #32
+ 224              		.cfi_def_cfa_offset 8
+ 225 007e BD46     		mov	sp, r7
+ 226              		.cfi_def_cfa_register 13
+ 227              		@ sp needed
+ 228 0080 80BD     		pop	{r7, pc}
+ 229              	.L11:
+ 230 0082 00BF     		.align	2
+ 231              	.L10:
+ 232 0084 00000000 		.word	htim10
+ 233 0088 00440140 		.word	1073824768
+ 234              		.cfi_endproc
+ 235              	.LFE135:
+ 237              		.section	.text.HAL_TIM_MspPostInit,"ax",%progbits
+ 238              		.align	1
+ 239              		.global	HAL_TIM_MspPostInit
+ 240              		.syntax unified
+ 241              		.thumb
+ 242              		.thumb_func
+ 244              	HAL_TIM_MspPostInit:
+ 245              	.LFB136:
+  92:Core/Src/tim.c **** 
+  93:Core/Src/tim.c **** /* USER CODE BEGIN 1 */
+  94:Core/Src/tim.c **** 
+  95:Core/Src/tim.c **** /* USER CODE END 1 */
+  96:Core/Src/tim.c **** 
+  97:Core/Src/tim.c **** /**
+  98:Core/Src/tim.c ****   * @brief  Initializes the GPIO used by a timer output channel.
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccSV54g6.s 			page 7
+
+
+  99:Core/Src/tim.c ****   * @note   PF6 is switched to AF3 (TIM10_CH1) here, after the PWM channel has
+ 100:Core/Src/tim.c ****   *         been configured, so the pin never glitches with an undefined level.
+ 101:Core/Src/tim.c ****   */
+ 102:Core/Src/tim.c **** void HAL_TIM_MspPostInit(TIM_HandleTypeDef *htim)
+ 103:Core/Src/tim.c **** {
+ 246              		.loc 1 103 1
+ 247              		.cfi_startproc
+ 248              		@ args = 0, pretend = 0, frame = 32
+ 249              		@ frame_needed = 1, uses_anonymous_args = 0
+ 250 0000 80B5     		push	{r7, lr}
+ 251              		.cfi_def_cfa_offset 8
+ 252              		.cfi_offset 7, -8
+ 253              		.cfi_offset 14, -4
+ 254 0002 88B0     		sub	sp, sp, #32
+ 255              		.cfi_def_cfa_offset 40
+ 256 0004 00AF     		add	r7, sp, #0
+ 257              		.cfi_def_cfa_register 7
+ 258 0006 7860     		str	r0, [r7, #4]
+ 104:Core/Src/tim.c ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
+ 259              		.loc 1 104 20
+ 260 0008 07F10C03 		add	r3, r7, #12
+ 261 000c 0022     		movs	r2, #0
+ 262 000e 1A60     		str	r2, [r3]
+ 263 0010 5A60     		str	r2, [r3, #4]
+ 264 0012 9A60     		str	r2, [r3, #8]
+ 265 0014 DA60     		str	r2, [r3, #12]
+ 266 0016 1A61     		str	r2, [r3, #16]
+ 105:Core/Src/tim.c **** 
+ 106:Core/Src/tim.c ****   if (htim->Instance == TIM10)
+ 267              		.loc 1 106 11
+ 268 0018 7B68     		ldr	r3, [r7, #4]
+ 269 001a 1B68     		ldr	r3, [r3]
+ 270              		.loc 1 106 6
+ 271 001c 124A     		ldr	r2, .L15
+ 272 001e 9342     		cmp	r3, r2
+ 273 0020 1DD1     		bne	.L14
+ 274              	.LBB2:
+ 107:Core/Src/tim.c ****   {
+ 108:Core/Src/tim.c ****     /* USER CODE BEGIN TIM10_MspPostInit 0 */
+ 109:Core/Src/tim.c **** 
+ 110:Core/Src/tim.c ****     /* USER CODE END TIM10_MspPostInit 0 */
+ 111:Core/Src/tim.c **** 
+ 112:Core/Src/tim.c ****     __HAL_RCC_GPIOF_CLK_ENABLE();
+ 275              		.loc 1 112 5
+ 276 0022 0023     		movs	r3, #0
+ 277 0024 BB60     		str	r3, [r7, #8]
+ 278 0026 114B     		ldr	r3, .L15+4
+ 279 0028 1B6B     		ldr	r3, [r3, #48]
+ 280 002a 104A     		ldr	r2, .L15+4
+ 281 002c 43F02003 		orr	r3, r3, #32
+ 282 0030 1363     		str	r3, [r2, #48]
+ 283 0032 0E4B     		ldr	r3, .L15+4
+ 284 0034 1B6B     		ldr	r3, [r3, #48]
+ 285 0036 03F02003 		and	r3, r3, #32
+ 286 003a BB60     		str	r3, [r7, #8]
+ 287 003c BB68     		ldr	r3, [r7, #8]
+ 288              	.LBE2:
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccSV54g6.s 			page 8
+
+
+ 113:Core/Src/tim.c ****     /**TIM10 GPIO Configuration
+ 114:Core/Src/tim.c ****     PF6     ------> TIM10_CH1
+ 115:Core/Src/tim.c ****     */
+ 116:Core/Src/tim.c ****     GPIO_InitStruct.Pin = GPIO_PIN_6;
+ 289              		.loc 1 116 25
+ 290 003e 4023     		movs	r3, #64
+ 291 0040 FB60     		str	r3, [r7, #12]
+ 117:Core/Src/tim.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 292              		.loc 1 117 26
+ 293 0042 0223     		movs	r3, #2
+ 294 0044 3B61     		str	r3, [r7, #16]
+ 118:Core/Src/tim.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 295              		.loc 1 118 26
+ 296 0046 0023     		movs	r3, #0
+ 297 0048 7B61     		str	r3, [r7, #20]
+ 119:Core/Src/tim.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+ 298              		.loc 1 119 27
+ 299 004a 0323     		movs	r3, #3
+ 300 004c BB61     		str	r3, [r7, #24]
+ 120:Core/Src/tim.c ****     GPIO_InitStruct.Alternate = GPIO_AF3_TIM10;
+ 301              		.loc 1 120 31
+ 302 004e 0323     		movs	r3, #3
+ 303 0050 FB61     		str	r3, [r7, #28]
+ 121:Core/Src/tim.c ****     HAL_GPIO_Init(GPIOF, &GPIO_InitStruct);
+ 304              		.loc 1 121 5
+ 305 0052 07F10C03 		add	r3, r7, #12
+ 306 0056 1946     		mov	r1, r3
+ 307 0058 0548     		ldr	r0, .L15+8
+ 308 005a FFF7FEFF 		bl	HAL_GPIO_Init
+ 309              	.L14:
+ 122:Core/Src/tim.c **** 
+ 123:Core/Src/tim.c ****     /* USER CODE BEGIN TIM10_MspPostInit 1 */
+ 124:Core/Src/tim.c **** 
+ 125:Core/Src/tim.c ****     /* USER CODE END TIM10_MspPostInit 1 */
+ 126:Core/Src/tim.c ****   }
+ 127:Core/Src/tim.c **** }
+ 310              		.loc 1 127 1
+ 311 005e 00BF     		nop
+ 312 0060 2037     		adds	r7, r7, #32
+ 313              		.cfi_def_cfa_offset 8
+ 314 0062 BD46     		mov	sp, r7
+ 315              		.cfi_def_cfa_register 13
+ 316              		@ sp needed
+ 317 0064 80BD     		pop	{r7, pc}
+ 318              	.L16:
+ 319 0066 00BF     		.align	2
+ 320              	.L15:
+ 321 0068 00440140 		.word	1073824768
+ 322 006c 00380240 		.word	1073887232
+ 323 0070 00140240 		.word	1073878016
+ 324              		.cfi_endproc
+ 325              	.LFE136:
+ 327              		.text
+ 328              	.Letext0:
+ 329              		.file 2 "C:\\ST\\STM32CubeIDE_2.2.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools
+ 330              		.file 3 "C:\\ST\\STM32CubeIDE_2.2.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools
+ 331              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h"
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccSV54g6.s 			page 9
+
+
+ 332              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 333              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ 334              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 335              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h"
+ 336              		.file 9 "Core/Inc/tim.h"
+ 337              		.file 10 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h"
+ 338              		.file 11 "Core/Inc/main.h"
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccSV54g6.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tim.c
+C:\Users\35082\AppData\Local\Temp\ccSV54g6.s:25     .bss.htim6:00000000 htim6
+C:\Users\35082\AppData\Local\Temp\ccSV54g6.s:22     .bss.htim6:00000000 $d
+C:\Users\35082\AppData\Local\Temp\ccSV54g6.s:32     .bss.htim10:00000000 htim10
+C:\Users\35082\AppData\Local\Temp\ccSV54g6.s:29     .bss.htim10:00000000 $d
+C:\Users\35082\AppData\Local\Temp\ccSV54g6.s:35     .text.MX_TIM6_Init:00000000 $t
+C:\Users\35082\AppData\Local\Temp\ccSV54g6.s:41     .text.MX_TIM6_Init:00000000 MX_TIM6_Init
+C:\Users\35082\AppData\Local\Temp\ccSV54g6.s:123    .text.MX_TIM6_Init:00000068 $d
+C:\Users\35082\AppData\Local\Temp\ccSV54g6.s:129    .text.MX_TIM10_Init:00000000 $t
+C:\Users\35082\AppData\Local\Temp\ccSV54g6.s:135    .text.MX_TIM10_Init:00000000 MX_TIM10_Init
+C:\Users\35082\AppData\Local\Temp\ccSV54g6.s:244    .text.HAL_TIM_MspPostInit:00000000 HAL_TIM_MspPostInit
+C:\Users\35082\AppData\Local\Temp\ccSV54g6.s:232    .text.MX_TIM10_Init:00000084 $d
+C:\Users\35082\AppData\Local\Temp\ccSV54g6.s:238    .text.HAL_TIM_MspPostInit:00000000 $t
+C:\Users\35082\AppData\Local\Temp\ccSV54g6.s:321    .text.HAL_TIM_MspPostInit:00000068 $d
+                           .group:00000000 wm4.0.1fce17fde5f626c77a20b375b2dcd01d
+                           .group:00000000 wm4.stm32f4xx_hal_conf.h.25.673594e78803818f48666a231886f24f
+                           .group:00000000 wm4.stm32f4xx.h.38.63e3ea23bd63a94457417730025259b6
+                           .group:00000000 wm4.stm32f407xx.h.34.dfd2ea1697b5c77f46734fce8e0379c1
+                           .group:00000000 wm4._newlib_version.h.4.0eb654b64686e2bd29646258853f6c22
+                           .group:00000000 wm4.features.h.33.d554620bb17bd3b714c3fb5c268772bc
+                           .group:00000000 wm4._default_types.h.15.247e5cd201eca3442cbf5404108c4935
+                           .group:00000000 wm4._intsup.h.10.48bafbb683905c4daa4565a85aeeb264
+                           .group:00000000 wm4._stdint.h.10.c24fa3af3bc1706662bb5593a907e841
+                           .group:00000000 wm4.stdint.h.23.d53047a68f4a85177f80b422d52785ed
+                           .group:00000000 wm4.cmsis_version.h.32.0ac195c83bb4537824e6ad1c47474b79
+                           .group:00000000 wm4.core_cm4.h.66.e4ff136c4a17abc46741866f64f8e729
+                           .group:00000000 wm4.cmsis_gcc.h.26.498d0ad17a45fc9ef20fdc01caf02259
+                           .group:00000000 wm4.core_cm4.h.174.62be9b4588d49bed18171771001331df
+                           .group:00000000 wm4.mpu_armv7.h.32.83326921a797fa9d6f70449916b4b839
+                           .group:00000000 wm4.stm32f407xx.h.906.60dfcdc14667d2b8ca294c8641b79c1f
+                           .group:00000000 wm4.stm32f4xx.h.195.a4b8bf80f37cc96981498656ffe5f588
+                           .group:00000000 wm4.stm32_hal_legacy.h.22.8b7d303dc46a0b7ac6d3edf19ce2608d
+                           .group:00000000 wm4.stddef.h.39.811583f327f35b0df7808fda70b062a0
+                           .group:00000000 wm4.stm32f4xx_hal_def.h.58.3cb484e92e5ccf2e55312a4714e27917
+                           .group:00000000 wm4.stm32f4xx_hal_rcc_ex.h.20.3588b33cbc2d8eaea18dcc0a51ba534e
+                           .group:00000000 wm4.stm32f4xx_hal_rcc.h.106.0887cf5d985ae88e345b0aed0ceb4729
+                           .group:00000000 wm4.stm32f4xx_hal_gpio.h.21.22da6a14b6049d6ac156577be74df1d7
+                           .group:00000000 wm4.stm32f4xx_hal_gpio_ex.h.21.5c361dc23c602df6957f759e97bb04e8
+                           .group:00000000 wm4.stm32f4xx_hal_gpio.h.254.d7e07832f748fe8bcb575db0b8373592
+                           .group:00000000 wm4.stm32f4xx_hal_exti.h.21.2e6a083d2f10670d92690e210e558965
+                           .group:00000000 wm4.stm32f4xx_hal_dma.h.21.8e4b1421c914345c23be719e5e528779
+                           .group:00000000 wm4.stm32f4xx_hal_dma.h.720.ac2d7eef74792e4026acc4d2923c5da4
+                           .group:00000000 wm4.stm32f4xx_hal_cortex.h.20.03673e4f79386680bf73ba399c19306b
+                           .group:00000000 wm4.stm32f4xx_hal_flash.h.20.ec5bcab1c918231d2275f2879d222ca1
+                           .group:00000000 wm4.stm32f4xx_hal_flash_ex.h.20.afe8d377ee912b60be4308c043f975e7
+                           .group:00000000 wm4.stm32f4xx_hal_flash.h.361.23bc19b9eac79b0956d913651841ede8
+                           .group:00000000 wm4.stm32f4xx_hal_pwr.h.20.1905a0783a9c83adefd7df0c4b501e40
+                           .group:00000000 wm4.stm32f4xx_hal_pwr_ex.h.20.6b992e55c4d669f613af1cd1aee9dd45
+                           .group:00000000 wm4.stm32f4xx_hal_pwr.h.338.debc0a4a62ba54688e63ab53dd99c4ea
+                           .group:00000000 wm4.stm32f4xx_hal_tim.h.21.c31cbc03c25f07a932427770396c59d2
+                           .group:00000000 wm4.stm32f4xx_hal_tim_ex.h.21.336ec3ea573067322e3a1cdb2bd54345
+                           .group:00000000 wm4.stm32f4xx_hal.h.71.3d2372f37daccf74f8a3fdda314d6583
+
+UNDEFINED SYMBOLS
+HAL_TIM_Base_Init
+Error_Handler
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccSV54g6.s 			page 11
+
+
+HAL_TIMEx_MasterConfigSynchronization
+HAL_TIM_PWM_Init
+HAL_TIM_PWM_ConfigChannel
+HAL_GPIO_Init

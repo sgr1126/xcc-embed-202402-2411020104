@@ -1,0 +1,898 @@
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"app_led.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/app_led.c"
+  20              		.section	.bss.s_mode,"aw",%nobits
+  23              	s_mode:
+  24 0000 00       		.space	1
+  25              		.section	.bss.s_compare,"aw",%nobits
+  26              		.align	1
+  29              	s_compare:
+  30 0000 0000     		.space	2
+  31              		.section	.bss.s_breath_up,"aw",%nobits
+  34              	s_breath_up:
+  35 0000 00       		.space	1
+  36              		.section	.bss.s_last_step_ms,"aw",%nobits
+  37              		.align	2
+  40              	s_last_step_ms:
+  41 0000 00000000 		.space	4
+  42              		.section	.bss.s_blink_on,"aw",%nobits
+  45              	s_blink_on:
+  46 0000 00       		.space	1
+  47              		.section	.text.Led_WriteCompare,"ax",%progbits
+  48              		.align	1
+  49              		.syntax unified
+  50              		.thumb
+  51              		.thumb_func
+  53              	Led_WriteCompare:
+  54              	.LFB134:
+   1:Core/Src/app_led.c **** /**
+   2:Core/Src/app_led.c ****   ******************************************************************************
+   3:Core/Src/app_led.c ****   * @file    app_led.c
+   4:Core/Src/app_led.c ****   * @brief   Steady / blink / breathe on TIM10_CH1, all time driven.
+   5:Core/Src/app_led.c ****   ******************************************************************************
+   6:Core/Src/app_led.c ****   */
+   7:Core/Src/app_led.c **** #include "main.h"
+   8:Core/Src/app_led.c **** #include "app_led.h"
+   9:Core/Src/app_led.c **** #include "app_config.h"
+  10:Core/Src/app_led.c **** #include "app_time.h"
+  11:Core/Src/app_led.c **** #include "tim.h"
+  12:Core/Src/app_led.c **** 
+  13:Core/Src/app_led.c **** static AppLedMode s_mode;
+  14:Core/Src/app_led.c **** static uint16_t   s_compare;
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 2
+
+
+  15:Core/Src/app_led.c **** static uint8_t    s_breath_up;
+  16:Core/Src/app_led.c **** static uint32_t   s_last_step_ms;
+  17:Core/Src/app_led.c **** static uint8_t    s_blink_on;
+  18:Core/Src/app_led.c **** 
+  19:Core/Src/app_led.c **** /** @brief Write CCR1; 800 is allowed even though ARR is 799 (always active). */
+  20:Core/Src/app_led.c **** static void Led_WriteCompare(uint16_t value)
+  21:Core/Src/app_led.c **** {
+  55              		.loc 1 21 1
+  56              		.cfi_startproc
+  57              		@ args = 0, pretend = 0, frame = 8
+  58              		@ frame_needed = 1, uses_anonymous_args = 0
+  59              		@ link register save eliminated.
+  60 0000 80B4     		push	{r7}
+  61              		.cfi_def_cfa_offset 4
+  62              		.cfi_offset 7, -4
+  63 0002 83B0     		sub	sp, sp, #12
+  64              		.cfi_def_cfa_offset 16
+  65 0004 00AF     		add	r7, sp, #0
+  66              		.cfi_def_cfa_register 7
+  67 0006 0346     		mov	r3, r0
+  68 0008 FB80     		strh	r3, [r7, #6]	@ movhi
+  22:Core/Src/app_led.c ****   s_compare = value;
+  69              		.loc 1 22 13
+  70 000a 064A     		ldr	r2, .L2
+  71 000c FB88     		ldrh	r3, [r7, #6]	@ movhi
+  72 000e 1380     		strh	r3, [r2]	@ movhi
+  23:Core/Src/app_led.c ****   __HAL_TIM_SET_COMPARE(&htim10, TIM_CHANNEL_1, value);
+  73              		.loc 1 23 3
+  74 0010 054B     		ldr	r3, .L2+4
+  75 0012 1B68     		ldr	r3, [r3]
+  76 0014 FA88     		ldrh	r2, [r7, #6]
+  77 0016 5A63     		str	r2, [r3, #52]
+  24:Core/Src/app_led.c **** }
+  78              		.loc 1 24 1
+  79 0018 00BF     		nop
+  80 001a 0C37     		adds	r7, r7, #12
+  81              		.cfi_def_cfa_offset 4
+  82 001c BD46     		mov	sp, r7
+  83              		.cfi_def_cfa_register 13
+  84              		@ sp needed
+  85 001e 5DF8047B 		ldr	r7, [sp], #4
+  86 0022 7047     		bx	lr
+  87              	.L3:
+  88              		.align	2
+  89              	.L2:
+  90 0024 00000000 		.word	s_compare
+  91 0028 00000000 		.word	htim10
+  92              		.cfi_endproc
+  93              	.LFE134:
+  95              		.section	.text.Led_EnterMode,"ax",%progbits
+  96              		.align	1
+  97              		.syntax unified
+  98              		.thumb
+  99              		.thumb_func
+ 101              	Led_EnterMode:
+ 102              	.LFB135:
+  25:Core/Src/app_led.c **** 
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 3
+
+
+  26:Core/Src/app_led.c **** /** @brief Reset brightness, direction and timing base for the new mode. */
+  27:Core/Src/app_led.c **** static void Led_EnterMode(AppLedMode mode)
+  28:Core/Src/app_led.c **** {
+ 103              		.loc 1 28 1
+ 104              		.cfi_startproc
+ 105              		@ args = 0, pretend = 0, frame = 16
+ 106              		@ frame_needed = 1, uses_anonymous_args = 0
+ 107 0000 80B5     		push	{r7, lr}
+ 108              		.cfi_def_cfa_offset 8
+ 109              		.cfi_offset 7, -8
+ 110              		.cfi_offset 14, -4
+ 111 0002 84B0     		sub	sp, sp, #16
+ 112              		.cfi_def_cfa_offset 24
+ 113 0004 00AF     		add	r7, sp, #0
+ 114              		.cfi_def_cfa_register 7
+ 115 0006 0346     		mov	r3, r0
+ 116 0008 FB71     		strb	r3, [r7, #7]
+  29:Core/Src/app_led.c ****   uint32_t now = App_Time_Millis();
+ 117              		.loc 1 29 18
+ 118 000a FFF7FEFF 		bl	App_Time_Millis
+ 119 000e F860     		str	r0, [r7, #12]
+  30:Core/Src/app_led.c **** 
+  31:Core/Src/app_led.c ****   s_mode = mode;
+ 120              		.loc 1 31 10
+ 121 0010 114A     		ldr	r2, .L10
+ 122 0012 FB79     		ldrb	r3, [r7, #7]
+ 123 0014 1370     		strb	r3, [r2]
+  32:Core/Src/app_led.c ****   s_last_step_ms = now;
+ 124              		.loc 1 32 18
+ 125 0016 114A     		ldr	r2, .L10+4
+ 126 0018 FB68     		ldr	r3, [r7, #12]
+ 127 001a 1360     		str	r3, [r2]
+  33:Core/Src/app_led.c **** 
+  34:Core/Src/app_led.c ****   switch (mode)
+ 128              		.loc 1 34 3
+ 129 001c FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 130 001e 012B     		cmp	r3, #1
+ 131 0020 02D0     		beq	.L5
+ 132 0022 022B     		cmp	r3, #2
+ 133 0024 08D0     		beq	.L6
+ 134 0026 0EE0     		b	.L9
+ 135              	.L5:
+  35:Core/Src/app_led.c ****   {
+  36:Core/Src/app_led.c ****     case APP_LED_BLINK:
+  37:Core/Src/app_led.c ****       s_blink_on = 1U;
+ 136              		.loc 1 37 18
+ 137 0028 0D4B     		ldr	r3, .L10+8
+ 138 002a 0122     		movs	r2, #1
+ 139 002c 1A70     		strb	r2, [r3]
+  38:Core/Src/app_led.c ****       Led_WriteCompare(APP_PWM_MAX);      /* start lit, then toggle */
+ 140              		.loc 1 38 7
+ 141 002e 4FF44870 		mov	r0, #800
+ 142 0032 FFF7FEFF 		bl	Led_WriteCompare
+  39:Core/Src/app_led.c ****       break;
+ 143              		.loc 1 39 7
+ 144 0036 0BE0     		b	.L8
+ 145              	.L6:
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 4
+
+
+  40:Core/Src/app_led.c **** 
+  41:Core/Src/app_led.c ****     case APP_LED_BREATH:
+  42:Core/Src/app_led.c ****       s_breath_up = 1U;
+ 146              		.loc 1 42 19
+ 147 0038 0A4B     		ldr	r3, .L10+12
+ 148 003a 0122     		movs	r2, #1
+ 149 003c 1A70     		strb	r2, [r3]
+  43:Core/Src/app_led.c ****       Led_WriteCompare(0U);               /* start dark and rise */
+ 150              		.loc 1 43 7
+ 151 003e 0020     		movs	r0, #0
+ 152 0040 FFF7FEFF 		bl	Led_WriteCompare
+  44:Core/Src/app_led.c ****       break;
+ 153              		.loc 1 44 7
+ 154 0044 04E0     		b	.L8
+ 155              	.L9:
+  45:Core/Src/app_led.c **** 
+  46:Core/Src/app_led.c ****     case APP_LED_STEADY:
+  47:Core/Src/app_led.c ****     default:
+  48:Core/Src/app_led.c ****       Led_WriteCompare(APP_PWM_MAX);
+ 156              		.loc 1 48 7
+ 157 0046 4FF44870 		mov	r0, #800
+ 158 004a FFF7FEFF 		bl	Led_WriteCompare
+  49:Core/Src/app_led.c ****       break;
+ 159              		.loc 1 49 7
+ 160 004e 00BF     		nop
+ 161              	.L8:
+  50:Core/Src/app_led.c ****   }
+  51:Core/Src/app_led.c **** }
+ 162              		.loc 1 51 1
+ 163 0050 00BF     		nop
+ 164 0052 1037     		adds	r7, r7, #16
+ 165              		.cfi_def_cfa_offset 8
+ 166 0054 BD46     		mov	sp, r7
+ 167              		.cfi_def_cfa_register 13
+ 168              		@ sp needed
+ 169 0056 80BD     		pop	{r7, pc}
+ 170              	.L11:
+ 171              		.align	2
+ 172              	.L10:
+ 173 0058 00000000 		.word	s_mode
+ 174 005c 00000000 		.word	s_last_step_ms
+ 175 0060 00000000 		.word	s_blink_on
+ 176 0064 00000000 		.word	s_breath_up
+ 177              		.cfi_endproc
+ 178              	.LFE135:
+ 180              		.section	.text.App_Led_Init,"ax",%progbits
+ 181              		.align	1
+ 182              		.global	App_Led_Init
+ 183              		.syntax unified
+ 184              		.thumb
+ 185              		.thumb_func
+ 187              	App_Led_Init:
+ 188              	.LFB136:
+  52:Core/Src/app_led.c **** 
+  53:Core/Src/app_led.c **** void App_Led_Init(void)
+  54:Core/Src/app_led.c **** {
+ 189              		.loc 1 54 1
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 5
+
+
+ 190              		.cfi_startproc
+ 191              		@ args = 0, pretend = 0, frame = 0
+ 192              		@ frame_needed = 1, uses_anonymous_args = 0
+ 193 0000 80B5     		push	{r7, lr}
+ 194              		.cfi_def_cfa_offset 8
+ 195              		.cfi_offset 7, -8
+ 196              		.cfi_offset 14, -4
+ 197 0002 00AF     		add	r7, sp, #0
+ 198              		.cfi_def_cfa_register 7
+  55:Core/Src/app_led.c ****   s_breath_up = 1U;
+ 199              		.loc 1 55 15
+ 200 0004 084B     		ldr	r3, .L13
+ 201 0006 0122     		movs	r2, #1
+ 202 0008 1A70     		strb	r2, [r3]
+  56:Core/Src/app_led.c ****   s_blink_on = 1U;
+ 203              		.loc 1 56 14
+ 204 000a 084B     		ldr	r3, .L13+4
+ 205 000c 0122     		movs	r2, #1
+ 206 000e 1A70     		strb	r2, [r3]
+  57:Core/Src/app_led.c ****   s_compare = 0U;
+ 207              		.loc 1 57 13
+ 208 0010 074B     		ldr	r3, .L13+8
+ 209 0012 0022     		movs	r2, #0
+ 210 0014 1A80     		strh	r2, [r3]	@ movhi
+  58:Core/Src/app_led.c **** 
+  59:Core/Src/app_led.c ****   (void)HAL_TIM_PWM_Start(&htim10, TIM_CHANNEL_1);
+ 211              		.loc 1 59 9
+ 212 0016 0021     		movs	r1, #0
+ 213 0018 0648     		ldr	r0, .L13+12
+ 214 001a FFF7FEFF 		bl	HAL_TIM_PWM_Start
+  60:Core/Src/app_led.c **** 
+  61:Core/Src/app_led.c ****   Led_EnterMode(APP_LED_STEADY);
+ 215              		.loc 1 61 3
+ 216 001e 0020     		movs	r0, #0
+ 217 0020 FFF7FEFF 		bl	Led_EnterMode
+  62:Core/Src/app_led.c **** }
+ 218              		.loc 1 62 1
+ 219 0024 00BF     		nop
+ 220 0026 80BD     		pop	{r7, pc}
+ 221              	.L14:
+ 222              		.align	2
+ 223              	.L13:
+ 224 0028 00000000 		.word	s_breath_up
+ 225 002c 00000000 		.word	s_blink_on
+ 226 0030 00000000 		.word	s_compare
+ 227 0034 00000000 		.word	htim10
+ 228              		.cfi_endproc
+ 229              	.LFE136:
+ 231              		.section	.text.App_Led_Task,"ax",%progbits
+ 232              		.align	1
+ 233              		.global	App_Led_Task
+ 234              		.syntax unified
+ 235              		.thumb
+ 236              		.thumb_func
+ 238              	App_Led_Task:
+ 239              	.LFB137:
+  63:Core/Src/app_led.c **** 
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 6
+
+
+  64:Core/Src/app_led.c **** void App_Led_Task(void)
+  65:Core/Src/app_led.c **** {
+ 240              		.loc 1 65 1
+ 241              		.cfi_startproc
+ 242              		@ args = 0, pretend = 0, frame = 8
+ 243              		@ frame_needed = 1, uses_anonymous_args = 0
+ 244 0000 80B5     		push	{r7, lr}
+ 245              		.cfi_def_cfa_offset 8
+ 246              		.cfi_offset 7, -8
+ 247              		.cfi_offset 14, -4
+ 248 0002 82B0     		sub	sp, sp, #8
+ 249              		.cfi_def_cfa_offset 16
+ 250 0004 00AF     		add	r7, sp, #0
+ 251              		.cfi_def_cfa_register 7
+  66:Core/Src/app_led.c ****   uint32_t now = App_Time_Millis();
+ 252              		.loc 1 66 18
+ 253 0006 FFF7FEFF 		bl	App_Time_Millis
+ 254 000a 7860     		str	r0, [r7, #4]
+  67:Core/Src/app_led.c ****   uint32_t elapsed = (uint32_t)(now - s_last_step_ms);
+ 255              		.loc 1 67 22
+ 256 000c 314B     		ldr	r3, .L30
+ 257 000e 1B68     		ldr	r3, [r3]
+ 258              		.loc 1 67 12
+ 259 0010 7A68     		ldr	r2, [r7, #4]
+ 260 0012 D31A     		subs	r3, r2, r3
+ 261 0014 3B60     		str	r3, [r7]
+  68:Core/Src/app_led.c **** 
+  69:Core/Src/app_led.c ****   switch (s_mode)
+ 262              		.loc 1 69 3
+ 263 0016 304B     		ldr	r3, .L30+4
+ 264 0018 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 265 001a 012B     		cmp	r3, #1
+ 266 001c 02D0     		beq	.L16
+ 267 001e 022B     		cmp	r3, #2
+ 268 0020 1DD0     		beq	.L17
+  70:Core/Src/app_led.c ****   {
+  71:Core/Src/app_led.c ****     case APP_LED_BLINK:
+  72:Core/Src/app_led.c ****       if (elapsed >= APP_BLINK_HALF_MS)
+  73:Core/Src/app_led.c ****       {
+  74:Core/Src/app_led.c ****         s_last_step_ms = now;
+  75:Core/Src/app_led.c ****         s_blink_on = (s_blink_on != 0U) ? 0U : 1U;
+  76:Core/Src/app_led.c ****         Led_WriteCompare((s_blink_on != 0U) ? APP_PWM_MAX : 0U);
+  77:Core/Src/app_led.c ****       }
+  78:Core/Src/app_led.c ****       break;
+  79:Core/Src/app_led.c **** 
+  80:Core/Src/app_led.c ****     case APP_LED_BREATH:
+  81:Core/Src/app_led.c ****       if (elapsed >= APP_BREATH_INTERVAL_MS)
+  82:Core/Src/app_led.c ****       {
+  83:Core/Src/app_led.c ****         /* Keep the 5 ms rhythm even if the loop was late by a little. */
+  84:Core/Src/app_led.c ****         s_last_step_ms = now;
+  85:Core/Src/app_led.c **** 
+  86:Core/Src/app_led.c ****         if (s_breath_up != 0U)
+  87:Core/Src/app_led.c ****         {
+  88:Core/Src/app_led.c ****           if ((uint16_t)(s_compare + APP_BREATH_STEP) >= APP_PWM_MAX)
+  89:Core/Src/app_led.c ****           {
+  90:Core/Src/app_led.c ****             Led_WriteCompare(APP_PWM_MAX);
+  91:Core/Src/app_led.c ****             s_breath_up = 0U;
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 7
+
+
+  92:Core/Src/app_led.c ****           }
+  93:Core/Src/app_led.c ****           else
+  94:Core/Src/app_led.c ****           {
+  95:Core/Src/app_led.c ****             Led_WriteCompare((uint16_t)(s_compare + APP_BREATH_STEP));
+  96:Core/Src/app_led.c ****           }
+  97:Core/Src/app_led.c ****         }
+  98:Core/Src/app_led.c ****         else
+  99:Core/Src/app_led.c ****         {
+ 100:Core/Src/app_led.c ****           if (s_compare <= APP_BREATH_STEP)
+ 101:Core/Src/app_led.c ****           {
+ 102:Core/Src/app_led.c ****             Led_WriteCompare(0U);
+ 103:Core/Src/app_led.c ****             s_breath_up = 1U;
+ 104:Core/Src/app_led.c ****           }
+ 105:Core/Src/app_led.c ****           else
+ 106:Core/Src/app_led.c ****           {
+ 107:Core/Src/app_led.c ****             Led_WriteCompare((uint16_t)(s_compare - APP_BREATH_STEP));
+ 108:Core/Src/app_led.c ****           }
+ 109:Core/Src/app_led.c ****         }
+ 110:Core/Src/app_led.c ****       }
+ 111:Core/Src/app_led.c ****       break;
+ 112:Core/Src/app_led.c **** 
+ 113:Core/Src/app_led.c ****     case APP_LED_STEADY:
+ 114:Core/Src/app_led.c ****     default:
+ 115:Core/Src/app_led.c ****       /* Nothing to do: CCR1 stays at APP_PWM_MAX. */
+ 116:Core/Src/app_led.c ****       break;
+ 269              		.loc 1 116 7
+ 270 0022 53E0     		b	.L22
+ 271              	.L16:
+  72:Core/Src/app_led.c ****       {
+ 272              		.loc 1 72 10
+ 273 0024 3B68     		ldr	r3, [r7]
+ 274 0026 B3F5FA7F 		cmp	r3, #500
+ 275 002a 4CD3     		bcc	.L27
+  74:Core/Src/app_led.c ****         s_blink_on = (s_blink_on != 0U) ? 0U : 1U;
+ 276              		.loc 1 74 24
+ 277 002c 294A     		ldr	r2, .L30
+ 278 002e 7B68     		ldr	r3, [r7, #4]
+ 279 0030 1360     		str	r3, [r2]
+  75:Core/Src/app_led.c ****         Led_WriteCompare((s_blink_on != 0U) ? APP_PWM_MAX : 0U);
+ 280              		.loc 1 75 46
+ 281 0032 2A4B     		ldr	r3, .L30+8
+ 282 0034 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 283 0036 002B     		cmp	r3, #0
+ 284 0038 0CBF     		ite	eq
+ 285 003a 0123     		moveq	r3, #1
+ 286 003c 0023     		movne	r3, #0
+ 287 003e DBB2     		uxtb	r3, r3
+ 288 0040 1A46     		mov	r2, r3
+  75:Core/Src/app_led.c ****         Led_WriteCompare((s_blink_on != 0U) ? APP_PWM_MAX : 0U);
+ 289              		.loc 1 75 20
+ 290 0042 264B     		ldr	r3, .L30+8
+ 291 0044 1A70     		strb	r2, [r3]
+  76:Core/Src/app_led.c ****       }
+ 292              		.loc 1 76 38
+ 293 0046 254B     		ldr	r3, .L30+8
+ 294 0048 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+  76:Core/Src/app_led.c ****       }
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 8
+
+
+ 295              		.loc 1 76 9
+ 296 004a 002B     		cmp	r3, #0
+ 297 004c 02D0     		beq	.L20
+  76:Core/Src/app_led.c ****       }
+ 298              		.loc 1 76 9 is_stmt 0 discriminator 1
+ 299 004e 4FF44873 		mov	r3, #800
+ 300 0052 00E0     		b	.L21
+ 301              	.L20:
+  76:Core/Src/app_led.c ****       }
+ 302              		.loc 1 76 9 discriminator 2
+ 303 0054 0023     		movs	r3, #0
+ 304              	.L21:
+  76:Core/Src/app_led.c ****       }
+ 305              		.loc 1 76 9 discriminator 4
+ 306 0056 1846     		mov	r0, r3
+ 307 0058 FFF7FEFF 		bl	Led_WriteCompare
+  78:Core/Src/app_led.c **** 
+ 308              		.loc 1 78 7 is_stmt 1
+ 309 005c 33E0     		b	.L27
+ 310              	.L17:
+  81:Core/Src/app_led.c ****       {
+ 311              		.loc 1 81 10
+ 312 005e 3B68     		ldr	r3, [r7]
+ 313 0060 042B     		cmp	r3, #4
+ 314 0062 32D9     		bls	.L28
+  84:Core/Src/app_led.c **** 
+ 315              		.loc 1 84 24
+ 316 0064 1B4A     		ldr	r2, .L30
+ 317 0066 7B68     		ldr	r3, [r7, #4]
+ 318 0068 1360     		str	r3, [r2]
+  86:Core/Src/app_led.c ****         {
+ 319              		.loc 1 86 25
+ 320 006a 1D4B     		ldr	r3, .L30+12
+ 321 006c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+  86:Core/Src/app_led.c ****         {
+ 322              		.loc 1 86 12
+ 323 006e 002B     		cmp	r3, #0
+ 324 0070 16D0     		beq	.L24
+  88:Core/Src/app_led.c ****           {
+ 325              		.loc 1 88 15
+ 326 0072 1C4B     		ldr	r3, .L30+16
+ 327 0074 1B88     		ldrh	r3, [r3]
+ 328 0076 0433     		adds	r3, r3, #4
+ 329 0078 9BB2     		uxth	r3, r3
+  88:Core/Src/app_led.c ****           {
+ 330              		.loc 1 88 14
+ 331 007a B3F5487F 		cmp	r3, #800
+ 332 007e 07D3     		bcc	.L25
+  90:Core/Src/app_led.c ****             s_breath_up = 0U;
+ 333              		.loc 1 90 13
+ 334 0080 4FF44870 		mov	r0, #800
+ 335 0084 FFF7FEFF 		bl	Led_WriteCompare
+  91:Core/Src/app_led.c ****           }
+ 336              		.loc 1 91 25
+ 337 0088 154B     		ldr	r3, .L30+12
+ 338 008a 0022     		movs	r2, #0
+ 339 008c 1A70     		strb	r2, [r3]
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 9
+
+
+ 111:Core/Src/app_led.c **** 
+ 340              		.loc 1 111 7
+ 341 008e 1CE0     		b	.L28
+ 342              	.L25:
+  95:Core/Src/app_led.c ****           }
+ 343              		.loc 1 95 13
+ 344 0090 144B     		ldr	r3, .L30+16
+ 345 0092 1B88     		ldrh	r3, [r3]
+  95:Core/Src/app_led.c ****           }
+ 346              		.loc 1 95 30
+ 347 0094 0433     		adds	r3, r3, #4
+ 348 0096 9BB2     		uxth	r3, r3
+  95:Core/Src/app_led.c ****           }
+ 349              		.loc 1 95 13
+ 350 0098 1846     		mov	r0, r3
+ 351 009a FFF7FEFF 		bl	Led_WriteCompare
+ 111:Core/Src/app_led.c **** 
+ 352              		.loc 1 111 7
+ 353 009e 14E0     		b	.L28
+ 354              	.L24:
+ 100:Core/Src/app_led.c ****           {
+ 355              		.loc 1 100 25
+ 356 00a0 104B     		ldr	r3, .L30+16
+ 357 00a2 1B88     		ldrh	r3, [r3]
+ 100:Core/Src/app_led.c ****           {
+ 358              		.loc 1 100 14
+ 359 00a4 042B     		cmp	r3, #4
+ 360 00a6 06D8     		bhi	.L26
+ 102:Core/Src/app_led.c ****             s_breath_up = 1U;
+ 361              		.loc 1 102 13
+ 362 00a8 0020     		movs	r0, #0
+ 363 00aa FFF7FEFF 		bl	Led_WriteCompare
+ 103:Core/Src/app_led.c ****           }
+ 364              		.loc 1 103 25
+ 365 00ae 0C4B     		ldr	r3, .L30+12
+ 366 00b0 0122     		movs	r2, #1
+ 367 00b2 1A70     		strb	r2, [r3]
+ 111:Core/Src/app_led.c **** 
+ 368              		.loc 1 111 7
+ 369 00b4 09E0     		b	.L28
+ 370              	.L26:
+ 107:Core/Src/app_led.c ****           }
+ 371              		.loc 1 107 13
+ 372 00b6 0B4B     		ldr	r3, .L30+16
+ 373 00b8 1B88     		ldrh	r3, [r3]
+ 107:Core/Src/app_led.c ****           }
+ 374              		.loc 1 107 30
+ 375 00ba 043B     		subs	r3, r3, #4
+ 376 00bc 9BB2     		uxth	r3, r3
+ 107:Core/Src/app_led.c ****           }
+ 377              		.loc 1 107 13
+ 378 00be 1846     		mov	r0, r3
+ 379 00c0 FFF7FEFF 		bl	Led_WriteCompare
+ 111:Core/Src/app_led.c **** 
+ 380              		.loc 1 111 7
+ 381 00c4 01E0     		b	.L28
+ 382              	.L27:
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 10
+
+
+  78:Core/Src/app_led.c **** 
+ 383              		.loc 1 78 7
+ 384 00c6 00BF     		nop
+ 385 00c8 00E0     		b	.L29
+ 386              	.L28:
+ 111:Core/Src/app_led.c **** 
+ 387              		.loc 1 111 7
+ 388 00ca 00BF     		nop
+ 389              	.L22:
+ 390              	.L29:
+ 117:Core/Src/app_led.c ****   }
+ 118:Core/Src/app_led.c **** }
+ 391              		.loc 1 118 1
+ 392 00cc 00BF     		nop
+ 393 00ce 0837     		adds	r7, r7, #8
+ 394              		.cfi_def_cfa_offset 8
+ 395 00d0 BD46     		mov	sp, r7
+ 396              		.cfi_def_cfa_register 13
+ 397              		@ sp needed
+ 398 00d2 80BD     		pop	{r7, pc}
+ 399              	.L31:
+ 400              		.align	2
+ 401              	.L30:
+ 402 00d4 00000000 		.word	s_last_step_ms
+ 403 00d8 00000000 		.word	s_mode
+ 404 00dc 00000000 		.word	s_blink_on
+ 405 00e0 00000000 		.word	s_breath_up
+ 406 00e4 00000000 		.word	s_compare
+ 407              		.cfi_endproc
+ 408              	.LFE137:
+ 410              		.section	.text.App_Led_NextMode,"ax",%progbits
+ 411              		.align	1
+ 412              		.global	App_Led_NextMode
+ 413              		.syntax unified
+ 414              		.thumb
+ 415              		.thumb_func
+ 417              	App_Led_NextMode:
+ 418              	.LFB138:
+ 119:Core/Src/app_led.c **** 
+ 120:Core/Src/app_led.c **** void App_Led_NextMode(void)
+ 121:Core/Src/app_led.c **** {
+ 419              		.loc 1 121 1
+ 420              		.cfi_startproc
+ 421              		@ args = 0, pretend = 0, frame = 8
+ 422              		@ frame_needed = 1, uses_anonymous_args = 0
+ 423 0000 80B5     		push	{r7, lr}
+ 424              		.cfi_def_cfa_offset 8
+ 425              		.cfi_offset 7, -8
+ 426              		.cfi_offset 14, -4
+ 427 0002 82B0     		sub	sp, sp, #8
+ 428              		.cfi_def_cfa_offset 16
+ 429 0004 00AF     		add	r7, sp, #0
+ 430              		.cfi_def_cfa_register 7
+ 122:Core/Src/app_led.c ****   AppLedMode next = (AppLedMode)((s_mode + 1U) % APP_LED_MODE_COUNT);
+ 431              		.loc 1 122 42
+ 432 0006 0A4B     		ldr	r3, .L33
+ 433 0008 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 11
+
+
+ 434 000a 591C     		adds	r1, r3, #1
+ 435              		.loc 1 122 48
+ 436 000c 094B     		ldr	r3, .L33+4
+ 437 000e A3FB0123 		umull	r2, r3, r3, r1
+ 438 0012 5A08     		lsrs	r2, r3, #1
+ 439 0014 1346     		mov	r3, r2
+ 440 0016 5B00     		lsls	r3, r3, #1
+ 441 0018 1344     		add	r3, r3, r2
+ 442 001a CA1A     		subs	r2, r1, r3
+ 443              		.loc 1 122 14
+ 444 001c 1346     		mov	r3, r2
+ 445 001e FB71     		strb	r3, [r7, #7]
+ 123:Core/Src/app_led.c ****   Led_EnterMode(next);
+ 446              		.loc 1 123 3
+ 447 0020 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 448 0022 1846     		mov	r0, r3
+ 449 0024 FFF7FEFF 		bl	Led_EnterMode
+ 124:Core/Src/app_led.c **** }
+ 450              		.loc 1 124 1
+ 451 0028 00BF     		nop
+ 452 002a 0837     		adds	r7, r7, #8
+ 453              		.cfi_def_cfa_offset 8
+ 454 002c BD46     		mov	sp, r7
+ 455              		.cfi_def_cfa_register 13
+ 456              		@ sp needed
+ 457 002e 80BD     		pop	{r7, pc}
+ 458              	.L34:
+ 459              		.align	2
+ 460              	.L33:
+ 461 0030 00000000 		.word	s_mode
+ 462 0034 ABAAAAAA 		.word	-1431655765
+ 463              		.cfi_endproc
+ 464              	.LFE138:
+ 466              		.section	.text.App_Led_GetMode,"ax",%progbits
+ 467              		.align	1
+ 468              		.global	App_Led_GetMode
+ 469              		.syntax unified
+ 470              		.thumb
+ 471              		.thumb_func
+ 473              	App_Led_GetMode:
+ 474              	.LFB139:
+ 125:Core/Src/app_led.c **** 
+ 126:Core/Src/app_led.c **** AppLedMode App_Led_GetMode(void)
+ 127:Core/Src/app_led.c **** {
+ 475              		.loc 1 127 1
+ 476              		.cfi_startproc
+ 477              		@ args = 0, pretend = 0, frame = 0
+ 478              		@ frame_needed = 1, uses_anonymous_args = 0
+ 479              		@ link register save eliminated.
+ 480 0000 80B4     		push	{r7}
+ 481              		.cfi_def_cfa_offset 4
+ 482              		.cfi_offset 7, -4
+ 483 0002 00AF     		add	r7, sp, #0
+ 484              		.cfi_def_cfa_register 7
+ 128:Core/Src/app_led.c ****   return s_mode;
+ 485              		.loc 1 128 10
+ 486 0004 034B     		ldr	r3, .L37
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 12
+
+
+ 487 0006 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 129:Core/Src/app_led.c **** }
+ 488              		.loc 1 129 1
+ 489 0008 1846     		mov	r0, r3
+ 490 000a BD46     		mov	sp, r7
+ 491              		.cfi_def_cfa_register 13
+ 492              		@ sp needed
+ 493 000c 5DF8047B 		ldr	r7, [sp], #4
+ 494 0010 7047     		bx	lr
+ 495              	.L38:
+ 496 0012 00BF     		.align	2
+ 497              	.L37:
+ 498 0014 00000000 		.word	s_mode
+ 499              		.cfi_endproc
+ 500              	.LFE139:
+ 502              		.section	.text.App_Led_GetCompare,"ax",%progbits
+ 503              		.align	1
+ 504              		.global	App_Led_GetCompare
+ 505              		.syntax unified
+ 506              		.thumb
+ 507              		.thumb_func
+ 509              	App_Led_GetCompare:
+ 510              	.LFB140:
+ 130:Core/Src/app_led.c **** 
+ 131:Core/Src/app_led.c **** uint16_t App_Led_GetCompare(void)
+ 132:Core/Src/app_led.c **** {
+ 511              		.loc 1 132 1
+ 512              		.cfi_startproc
+ 513              		@ args = 0, pretend = 0, frame = 0
+ 514              		@ frame_needed = 1, uses_anonymous_args = 0
+ 515              		@ link register save eliminated.
+ 516 0000 80B4     		push	{r7}
+ 517              		.cfi_def_cfa_offset 4
+ 518              		.cfi_offset 7, -4
+ 519 0002 00AF     		add	r7, sp, #0
+ 520              		.cfi_def_cfa_register 7
+ 133:Core/Src/app_led.c ****   return s_compare;
+ 521              		.loc 1 133 10
+ 522 0004 034B     		ldr	r3, .L41
+ 523 0006 1B88     		ldrh	r3, [r3]
+ 134:Core/Src/app_led.c **** }
+ 524              		.loc 1 134 1
+ 525 0008 1846     		mov	r0, r3
+ 526 000a BD46     		mov	sp, r7
+ 527              		.cfi_def_cfa_register 13
+ 528              		@ sp needed
+ 529 000c 5DF8047B 		ldr	r7, [sp], #4
+ 530 0010 7047     		bx	lr
+ 531              	.L42:
+ 532 0012 00BF     		.align	2
+ 533              	.L41:
+ 534 0014 00000000 		.word	s_compare
+ 535              		.cfi_endproc
+ 536              	.LFE140:
+ 538              		.section	.rodata
+ 539              		.align	2
+ 540              	.LC0:
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 13
+
+
+ 541 0000 424C494E 		.ascii	"BLINK\000"
+ 541      4B00
+ 542 0006 0000     		.align	2
+ 543              	.LC1:
+ 544 0008 42524541 		.ascii	"BREATH\000"
+ 544      544800
+ 545 000f 00       		.align	2
+ 546              	.LC2:
+ 547 0010 53544541 		.ascii	"STEADY\000"
+ 547      445900
+ 548              		.section	.text.App_Led_GetModeName,"ax",%progbits
+ 549              		.align	1
+ 550              		.global	App_Led_GetModeName
+ 551              		.syntax unified
+ 552              		.thumb
+ 553              		.thumb_func
+ 555              	App_Led_GetModeName:
+ 556              	.LFB141:
+ 135:Core/Src/app_led.c **** 
+ 136:Core/Src/app_led.c **** const char *App_Led_GetModeName(void)
+ 137:Core/Src/app_led.c **** {
+ 557              		.loc 1 137 1
+ 558              		.cfi_startproc
+ 559              		@ args = 0, pretend = 0, frame = 0
+ 560              		@ frame_needed = 1, uses_anonymous_args = 0
+ 561              		@ link register save eliminated.
+ 562 0000 80B4     		push	{r7}
+ 563              		.cfi_def_cfa_offset 4
+ 564              		.cfi_offset 7, -4
+ 565 0002 00AF     		add	r7, sp, #0
+ 566              		.cfi_def_cfa_register 7
+ 138:Core/Src/app_led.c ****   switch (s_mode)
+ 567              		.loc 1 138 3
+ 568 0004 084B     		ldr	r3, .L49
+ 569 0006 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 570 0008 012B     		cmp	r3, #1
+ 571 000a 02D0     		beq	.L44
+ 572 000c 022B     		cmp	r3, #2
+ 573 000e 02D0     		beq	.L45
+ 574 0010 03E0     		b	.L48
+ 575              	.L44:
+ 139:Core/Src/app_led.c ****   {
+ 140:Core/Src/app_led.c ****     case APP_LED_BLINK:  return "BLINK";
+ 576              		.loc 1 140 33
+ 577 0012 064B     		ldr	r3, .L49+4
+ 578 0014 02E0     		b	.L47
+ 579              	.L45:
+ 141:Core/Src/app_led.c ****     case APP_LED_BREATH: return "BREATH";
+ 580              		.loc 1 141 33
+ 581 0016 064B     		ldr	r3, .L49+8
+ 582 0018 00E0     		b	.L47
+ 583              	.L48:
+ 142:Core/Src/app_led.c ****     default:             return "STEADY";
+ 584              		.loc 1 142 33
+ 585 001a 064B     		ldr	r3, .L49+12
+ 586              	.L47:
+ 143:Core/Src/app_led.c ****   }
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 14
+
+
+ 144:Core/Src/app_led.c **** }
+ 587              		.loc 1 144 1
+ 588 001c 1846     		mov	r0, r3
+ 589 001e BD46     		mov	sp, r7
+ 590              		.cfi_def_cfa_register 13
+ 591              		@ sp needed
+ 592 0020 5DF8047B 		ldr	r7, [sp], #4
+ 593 0024 7047     		bx	lr
+ 594              	.L50:
+ 595 0026 00BF     		.align	2
+ 596              	.L49:
+ 597 0028 00000000 		.word	s_mode
+ 598 002c 00000000 		.word	.LC0
+ 599 0030 08000000 		.word	.LC1
+ 600 0034 10000000 		.word	.LC2
+ 601              		.cfi_endproc
+ 602              	.LFE141:
+ 604              		.text
+ 605              	.Letext0:
+ 606              		.file 2 "C:\\ST\\STM32CubeIDE_2.2.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools
+ 607              		.file 3 "C:\\ST\\STM32CubeIDE_2.2.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools
+ 608              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h"
+ 609              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 610              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 611              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h"
+ 612              		.file 8 "Core/Inc/app_led.h"
+ 613              		.file 9 "Core/Inc/tim.h"
+ 614              		.file 10 "Core/Inc/app_time.h"
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 15
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 app_led.c
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:23     .bss.s_mode:00000000 s_mode
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:24     .bss.s_mode:00000000 $d
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:26     .bss.s_compare:00000000 $d
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:29     .bss.s_compare:00000000 s_compare
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:34     .bss.s_breath_up:00000000 s_breath_up
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:35     .bss.s_breath_up:00000000 $d
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:37     .bss.s_last_step_ms:00000000 $d
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:40     .bss.s_last_step_ms:00000000 s_last_step_ms
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:45     .bss.s_blink_on:00000000 s_blink_on
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:46     .bss.s_blink_on:00000000 $d
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:48     .text.Led_WriteCompare:00000000 $t
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:53     .text.Led_WriteCompare:00000000 Led_WriteCompare
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:90     .text.Led_WriteCompare:00000024 $d
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:96     .text.Led_EnterMode:00000000 $t
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:101    .text.Led_EnterMode:00000000 Led_EnterMode
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:173    .text.Led_EnterMode:00000058 $d
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:181    .text.App_Led_Init:00000000 $t
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:187    .text.App_Led_Init:00000000 App_Led_Init
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:224    .text.App_Led_Init:00000028 $d
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:232    .text.App_Led_Task:00000000 $t
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:238    .text.App_Led_Task:00000000 App_Led_Task
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:402    .text.App_Led_Task:000000d4 $d
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:411    .text.App_Led_NextMode:00000000 $t
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:417    .text.App_Led_NextMode:00000000 App_Led_NextMode
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:461    .text.App_Led_NextMode:00000030 $d
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:467    .text.App_Led_GetMode:00000000 $t
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:473    .text.App_Led_GetMode:00000000 App_Led_GetMode
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:498    .text.App_Led_GetMode:00000014 $d
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:503    .text.App_Led_GetCompare:00000000 $t
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:509    .text.App_Led_GetCompare:00000000 App_Led_GetCompare
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:534    .text.App_Led_GetCompare:00000014 $d
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:539    .rodata:00000000 $d
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:549    .text.App_Led_GetModeName:00000000 $t
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:555    .text.App_Led_GetModeName:00000000 App_Led_GetModeName
+C:\Users\35082\AppData\Local\Temp\ccKikgBE.s:597    .text.App_Led_GetModeName:00000028 $d
+                           .group:00000000 wm4.0.2598bc52667a3ce4d071a17afee60ac2
+                           .group:00000000 wm4.stm32f4xx_hal_conf.h.25.673594e78803818f48666a231886f24f
+                           .group:00000000 wm4.stm32f4xx.h.38.63e3ea23bd63a94457417730025259b6
+                           .group:00000000 wm4.stm32f407xx.h.34.dfd2ea1697b5c77f46734fce8e0379c1
+                           .group:00000000 wm4._newlib_version.h.4.0eb654b64686e2bd29646258853f6c22
+                           .group:00000000 wm4.features.h.33.d554620bb17bd3b714c3fb5c268772bc
+                           .group:00000000 wm4._default_types.h.15.247e5cd201eca3442cbf5404108c4935
+                           .group:00000000 wm4._intsup.h.10.48bafbb683905c4daa4565a85aeeb264
+                           .group:00000000 wm4._stdint.h.10.c24fa3af3bc1706662bb5593a907e841
+                           .group:00000000 wm4.stdint.h.23.d53047a68f4a85177f80b422d52785ed
+                           .group:00000000 wm4.cmsis_version.h.32.0ac195c83bb4537824e6ad1c47474b79
+                           .group:00000000 wm4.core_cm4.h.66.e4ff136c4a17abc46741866f64f8e729
+                           .group:00000000 wm4.cmsis_gcc.h.26.498d0ad17a45fc9ef20fdc01caf02259
+                           .group:00000000 wm4.core_cm4.h.174.62be9b4588d49bed18171771001331df
+                           .group:00000000 wm4.mpu_armv7.h.32.83326921a797fa9d6f70449916b4b839
+                           .group:00000000 wm4.stm32f407xx.h.906.60dfcdc14667d2b8ca294c8641b79c1f
+                           .group:00000000 wm4.stm32f4xx.h.195.a4b8bf80f37cc96981498656ffe5f588
+                           .group:00000000 wm4.stm32_hal_legacy.h.22.8b7d303dc46a0b7ac6d3edf19ce2608d
+                           .group:00000000 wm4.stddef.h.39.811583f327f35b0df7808fda70b062a0
+                           .group:00000000 wm4.stm32f4xx_hal_def.h.58.3cb484e92e5ccf2e55312a4714e27917
+ARM GAS  C:\Users\35082\AppData\Local\Temp\ccKikgBE.s 			page 16
+
+
+                           .group:00000000 wm4.stm32f4xx_hal_rcc_ex.h.20.3588b33cbc2d8eaea18dcc0a51ba534e
+                           .group:00000000 wm4.stm32f4xx_hal_rcc.h.106.0887cf5d985ae88e345b0aed0ceb4729
+                           .group:00000000 wm4.stm32f4xx_hal_gpio.h.21.22da6a14b6049d6ac156577be74df1d7
+                           .group:00000000 wm4.stm32f4xx_hal_gpio_ex.h.21.5c361dc23c602df6957f759e97bb04e8
+                           .group:00000000 wm4.stm32f4xx_hal_gpio.h.254.d7e07832f748fe8bcb575db0b8373592
+                           .group:00000000 wm4.stm32f4xx_hal_exti.h.21.2e6a083d2f10670d92690e210e558965
+                           .group:00000000 wm4.stm32f4xx_hal_dma.h.21.8e4b1421c914345c23be719e5e528779
+                           .group:00000000 wm4.stm32f4xx_hal_dma.h.720.ac2d7eef74792e4026acc4d2923c5da4
+                           .group:00000000 wm4.stm32f4xx_hal_cortex.h.20.03673e4f79386680bf73ba399c19306b
+                           .group:00000000 wm4.stm32f4xx_hal_flash.h.20.ec5bcab1c918231d2275f2879d222ca1
+                           .group:00000000 wm4.stm32f4xx_hal_flash_ex.h.20.afe8d377ee912b60be4308c043f975e7
+                           .group:00000000 wm4.stm32f4xx_hal_flash.h.361.23bc19b9eac79b0956d913651841ede8
+                           .group:00000000 wm4.stm32f4xx_hal_pwr.h.20.1905a0783a9c83adefd7df0c4b501e40
+                           .group:00000000 wm4.stm32f4xx_hal_pwr_ex.h.20.6b992e55c4d669f613af1cd1aee9dd45
+                           .group:00000000 wm4.stm32f4xx_hal_pwr.h.338.debc0a4a62ba54688e63ab53dd99c4ea
+                           .group:00000000 wm4.stm32f4xx_hal_tim.h.21.c31cbc03c25f07a932427770396c59d2
+                           .group:00000000 wm4.stm32f4xx_hal_tim_ex.h.21.336ec3ea573067322e3a1cdb2bd54345
+                           .group:00000000 wm4.stm32f4xx_hal.h.71.3d2372f37daccf74f8a3fdda314d6583
+                           .group:00000000 wm4.app_config.h.18.d4005597259963dc2bd5662e042f00fb
+
+UNDEFINED SYMBOLS
+htim10
+App_Time_Millis
+HAL_TIM_PWM_Start
